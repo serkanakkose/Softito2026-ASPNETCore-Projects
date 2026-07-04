@@ -1,0 +1,51 @@
+@model List<ProjectDdFirst.Models.Rental>
+
+@{
+    ViewData["Title"] = "Kiralamalar";
+}
+
+<div class="page-section">
+    <h2><i class="bi bi-file-earmark-text-fill"></i> Kiralama Listesi</h2>
+    <a asp-action="Create" class="btn-burn">
+        <i class="bi bi-plus-circle"></i> Yeni Kiralama
+    </a>
+</div>
+
+<table class="table-elite">
+    <thead>
+        <tr>
+            <th>Musteri</th>
+            <th>Arac</th>
+            <th>Baslangic</th>
+            <th>Bitis</th>
+            <th>Toplam</th>
+            <th style="text-align:right;">Islemler</th>
+        </tr>
+    </thead>
+    <tbody>
+        @foreach (var item in Model)
+        {
+            <tr>
+                <td>
+                    <i class="bi bi-person-circle text-muted"></i>
+                    <strong>@item.Customer.FirstName @item.Customer.LastName</strong>
+                </td>
+                <td>
+                    <i class="bi bi-car-front" style="color:var(--burn);"></i>
+                    @item.Car.Brand.BrandName - @item.Car.Model
+                </td>
+                <td><i class="bi bi-calendar3 text-muted"></i> @item.StartDate.ToShortDateString()</td>
+                <td><i class="bi bi-calendar3 text-muted"></i> @item.EndDate.ToShortDateString()</td>
+                <td><span class="price-tag">@item.TotalPrice TL</span></td>
+                <td style="text-align:right;">
+                    <a asp-action="Edit" asp-route-id="@item.RentalId" class="btn-action btn-edit">
+                        <i class="bi bi-pencil"></i> Duzenle
+                    </a>
+                    <a asp-action="Delete" asp-route-id="@item.RentalId" class="btn-action btn-del">
+                        <i class="bi bi-trash"></i> Sil
+                    </a>
+                </td>
+            </tr>
+        }
+    </tbody>
+</table>

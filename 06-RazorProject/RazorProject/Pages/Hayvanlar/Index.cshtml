@@ -1,0 +1,64 @@
+@page
+@model RazorProject.Pages.Hayvanlar.IndexModel
+
+@{
+    ViewData["Title"] = "Hayvanlar";
+}
+
+<div class="pet-page-header">
+    <h2><i class="bi bi-emoji-smile-fill"></i> Sevimli Dostlar</h2>
+    <a class="btn-pet" href="/Hayvanlar/Create">
+        <i class="bi bi-plus-circle-fill"></i> Yeni Hayvan Ekle
+    </a>
+</div>
+
+<table class="pet-table">
+    <thead>
+        <tr>
+            <th>ID</th>
+            <th>Sahip ID</th>
+            <th>Hayvan Adi</th>
+            <th>Tur</th>
+            <th>Cins</th>
+            <th>Yas</th>
+            <th style="text-align:right;">Islemler</th>
+        </tr>
+    </thead>
+    <tbody>
+        @foreach (var item in Model.listele)
+        {
+            string icon = item.Tur?.ToLower() switch
+            {
+                var t when t != null && t.Contains("kopek") => "bi-emoji-laughing-fill",
+                var t when t != null && t.Contains("kedi")  => "bi-emoji-heart-eyes-fill",
+                var t when t != null && t.Contains("kus")   => "bi-tree-fill",
+                _ => "bi-emoji-smile-fill"
+            };
+
+            <tr>
+                <td><strong>#@item.Id</strong></td>
+                <td><span class="btn-warm" style="cursor:default;">#@item.SahipId</span></td>
+                <td>
+                    <i class="bi @icon" style="color:var(--primary);font-size:1.2rem;"></i>
+                    <strong style="margin-left:0.4rem;">@item.HayvanAdi</strong>
+                </td>
+                <td>
+                    <span style="background:var(--peach);color:var(--text-dark);padding:0.3rem 0.8rem;border-radius:20px;font-weight:600;font-size:0.85rem;">
+                        @item.Tur
+                    </span>
+                </td>
+                <td>@item.Cins</td>
+                <td><strong style="color:var(--orange);">@item.Yas yas</strong></td>
+                <td style="text-align:right;">
+                    <a class="btn-warm" href="/Hayvanlar/Edit?ID=@item.Id">
+                        <i class="bi bi-pencil"></i> Duzenle
+                    </a>
+                    <a class="btn-danger-soft" href="/Hayvanlar/Delete?ID=@item.Id"
+                       onclick="return confirm('Silmek istediginize emin misiniz?')">
+                        <i class="bi bi-trash"></i> Sil
+                    </a>
+                </td>
+            </tr>
+        }
+    </tbody>
+</table>

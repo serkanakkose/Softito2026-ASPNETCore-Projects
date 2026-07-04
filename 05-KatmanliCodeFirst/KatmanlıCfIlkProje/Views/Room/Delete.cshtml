@@ -1,0 +1,17 @@
+@model Room
+@{
+    ViewData["Title"] = "Oda Sil";
+}
+
+<h2>Oda Sil</h2>
+
+<form method="post">
+    <input type="hidden" asp-for="RoomId" />
+
+    <div class="alert alert-danger">
+        <b>@Model.RoomNumber - @Model.RoomType</b> silinsin mi?
+    </div>
+
+    <button class="btn btn-danger">Sil</button>
+    <a asp-action="Index" class="btn btn-secondary">İptal</a>
+</form>

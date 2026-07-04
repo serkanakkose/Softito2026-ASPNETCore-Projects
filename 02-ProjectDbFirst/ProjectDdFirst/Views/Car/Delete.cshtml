@@ -1,0 +1,14 @@
+﻿@model ProjectDdFirst.Models.Car
+
+<h2>Araç Sil</h2>
+
+<form method="post">
+
+    <input type="hidden" asp-for="CarId" />
+
+    <div class="alert alert-danger">
+        <b>@Model.Model</b> silinsin mi?
+    </div>
+
+    <button class="btn btn-danger">Sil</button>
+</form>

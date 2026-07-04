@@ -1,0 +1,52 @@
+@model IEnumerable<DpperProjectMVC.Models.UserModel>
+
+@{
+    ViewData["Title"] = "Kullanicilar";
+}
+
+<div class="topbar">
+    <div>
+        <h2 class="topbar-title"><i class="bi bi-people-fill" style="color: var(--primary);"></i> Kullanicilar</h2>
+        <p class="topbar-subtitle">Sistem kullanicilarini yonet</p>
+    </div>
+    <a class="btn btn-soft-primary" href="/User/EY">
+        <i class="bi bi-plus-circle"></i> Yeni Kullanici
+    </a>
+</div>
+
+<div class="card-soft p-0">
+    <table class="table table-soft mb-0">
+        <thead>
+            <tr>
+                <th>ID</th>
+                <th>Ad Soyad</th>
+                <th>Email</th>
+                <th>Telefon</th>
+                <th style="width: 180px;">Islemler</th>
+            </tr>
+        </thead>
+        <tbody>
+            @foreach (var item in Model)
+            {
+                <tr>
+                    <td><strong>#@item.UserId</strong></td>
+                    <td>
+                        <i class="bi bi-person-circle" style="color: var(--primary); font-size: 1.2rem;"></i>
+                        @item.FullName
+                    </td>
+                    <td><i class="bi bi-envelope text-muted"></i> @item.Email</td>
+                    <td><i class="bi bi-telephone text-muted"></i> @item.Phone</td>
+                    <td>
+                        <a class="btn btn-soft-warning" href="/User/EY/@item.UserId">
+                            <i class="bi bi-pencil"></i> Duzenle
+                        </a>
+                        <a class="btn btn-soft-danger" href="/User/Delete/@item.UserId"
+                           onclick="return confirm('Silmek istediginize emin misiniz?')">
+                            <i class="bi bi-trash"></i> Sil
+                        </a>
+                    </td>
+                </tr>
+            }
+        </tbody>
+    </table>
+</div>

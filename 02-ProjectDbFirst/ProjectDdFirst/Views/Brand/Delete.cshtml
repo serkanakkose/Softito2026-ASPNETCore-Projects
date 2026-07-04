@@ -1,0 +1,25 @@
+﻿@model ProjectDdFirst.Models.Brand
+
+<h2>Marka Sil</h2>
+
+<form method="post">
+
+    <input type="hidden"
+           asp-for="BrandId" />
+
+    <div class="alert alert-danger">
+        <strong>@Model.BrandName</strong>
+        markasını silmek istediğinize emin misiniz?
+    </div>
+
+    <button type="submit"
+            class="btn btn-danger">
+        Sil
+    </button>
+
+    <a asp-action="Index"
+       class="btn btn-secondary">
+        Vazgeç
+    </a>
+
+</form>

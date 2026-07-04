@@ -1,0 +1,55 @@
+@model List<Category>
+
+@{
+    ViewData["Title"] = "Akımlar";
+}
+
+<div class="page-section">
+    <h2><i class="bi bi-tags-fill"></i> Sanat Akımları</h2>
+    <a asp-action="Create" class="btn-gold">
+        <i class="bi bi-plus-circle"></i> Yeni Akım
+    </a>
+</div>
+
+<div class="card-elite mb-3">
+    <form method="get" class="d-flex gap-2">
+        <input type="text" name="searchString" value="@ViewBag.CurrentFilter"
+               class="form-control" placeholder="Akım adı ara..." />
+        <button class="btn-gold"><i class="bi bi-search"></i> Ara</button>
+    </form>
+</div>
+
+<table class="table-elite">
+    <thead>
+        <tr>
+            <th>ID</th>
+            <th>Akım Adı</th>
+            <th>Açıklama</th>
+            <th>Eser Sayısı</th>
+            <th style="text-align:right;">İşlemler</th>
+        </tr>
+    </thead>
+    <tbody>
+        @foreach (var item in Model)
+        {
+            <tr>
+                <td><strong>#@item.CategoryId</strong></td>
+                <td><strong style="font-size:1.05rem;color:var(--plum);font-family:'Playfair Display',serif;">@item.Name</strong></td>
+                <td><span class="text-muted">@item.Description</span></td>
+                <td>
+                    <span style="background:var(--amethyst);color:white;padding:0.3rem 0.8rem;border-radius:4px;font-size:0.85rem;font-weight:700;">
+                        <i class="bi bi-image"></i> @item.Artworks.Count
+                    </span>
+                </td>
+                <td style="text-align:right;">
+                    <a asp-action="Edit" asp-route-id="@item.CategoryId" class="btn-action btn-edit">
+                        <i class="bi bi-pencil"></i> Düzenle
+                    </a>
+                    <a asp-action="Delete" asp-route-id="@item.CategoryId" class="btn-action btn-del">
+                        <i class="bi bi-trash"></i> Sil
+                    </a>
+                </td>
+            </tr>
+        }
+    </tbody>
+</table>

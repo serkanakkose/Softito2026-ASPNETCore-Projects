@@ -1,0 +1,85 @@
+@model IEnumerable<MountainClubMVC.Models.Equipments>
+
+@{
+    ViewData["Title"] = "Equipments";
+}
+
+<div class="page-card">
+    <div class="page-header">
+        <div>
+            <h2><i class="bi bi-backpack-fill"></i> Ekipmanlar</h2>
+            <p>Tirmanis ekipmanlari envanteri</p>
+        </div>
+        <a href="/Equipments/Create" class="btn-sunset">
+            <i class="bi bi-plus-circle-fill"></i> Yeni Ekipman Ekle
+        </a>
+    </div>
+
+    <div class="table-responsive">
+        <table class="data-table">
+            <thead>
+                <tr>
+                    <th>ID</th>
+                    <th>Ekipman</th>
+                    <th>Marka</th>
+                    <th>Stok</th>
+                    <th>Fiyat</th>
+                    <th style="text-align: right;">Islemler</th>
+                </tr>
+            </thead>
+            <tbody>
+                @foreach (var e in Model)
+                {
+                    <tr>
+                        <td><strong>#@e.EquipmentId</strong></td>
+                        <td>
+                            <span class="icon-circle stone" style="width:36px;height:36px;font-size:0.9rem;">
+                                <i class="bi bi-box-seam-fill"></i>
+                            </span>
+                            <strong style="margin-left: 0.5rem;">@e.EquipmentName</strong>
+                        </td>
+                        <td>
+                            <span style="background: var(--cream); padding: 0.3rem 0.8rem; border-radius: 8px; font-weight: 500;">
+                                @e.Brand
+                            </span>
+                        </td>
+                        <td>
+                            @if (e.StockQuantity > 50)
+                            {
+                                <span class="difficulty-badge" style="background: #d1fae5; color: #059669;">
+                                    <i class="bi bi-check-circle"></i> @e.StockQuantity adet
+                                </span>
+                            }
+                            else if (e.StockQuantity > 20)
+                            {
+                                <span class="difficulty-badge orta">
+                                    <i class="bi bi-exclamation-circle"></i> @e.StockQuantity adet
+                                </span>
+                            }
+                            else
+                            {
+                                <span class="difficulty-badge zor">
+                                    <i class="bi bi-exclamation-triangle"></i> @e.StockQuantity adet
+                                </span>
+                            }
+                        </td>
+                        <td>
+                            <strong style="color: var(--sunset); font-size: 1.05rem;">
+                                @e.Price.ToString("N2") TL
+                            </strong>
+                        </td>
+                        <td style="text-align: right;">
+                            <a href="/Equipments/Edit/@e.EquipmentId" class="btn-action-edit">
+                                <i class="bi bi-pencil"></i> Duzenle
+                            </a>
+                            <a href="/Equipments/Delete/@e.EquipmentId" class="btn-action-delete"
+                               onclick="return confirm('Bu ekipmani silmek istediginize emin misiniz?')">
+                                <i class="bi bi-trash"></i> Sil
+                            </a>
+                        </td>
+                    </tr>
+                }
+            </tbody>
+        </table>
+    </div>
+</div>

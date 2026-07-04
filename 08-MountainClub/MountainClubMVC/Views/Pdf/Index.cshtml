@@ -1,0 +1,21 @@
+@{
+    ViewData["Title"] = "PDF Çıktı";
+}
+<div class="container py-4">
+    <h2 class="mb-4"><i class="bi bi-file-earmark-pdf-fill text-danger"></i> PDF Rapor Çıktıları</h2>
+
+    <div class="card shadow-sm">
+        <div class="card-body">
+            <div class="d-flex align-items-center gap-3">
+                <i class="bi bi-triangle-fill text-primary" style="font-size:2.4rem;"></i>
+                <div class="flex-grow-1">
+                    <h5 class="mb-1">Dağ Listesi</h5>
+                    <p class="text-muted mb-0 small">Sistemdeki tüm dağların PDF çıktısı (yükseklik sıralı)</p>
+                </div>
+                <a asp-action="MountainsPdf" class="btn btn-primary">
+                    <i class="bi bi-download"></i> PDF İndir
+                </a>
+            </div>
+        </div>
+    </div>
+</div>

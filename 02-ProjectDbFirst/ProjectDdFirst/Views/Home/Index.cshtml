@@ -1,0 +1,153 @@
+@{
+    ViewData["Title"] = "Dashboard";
+}
+
+<!-- HERO + SLIDESHOW -->
+<div class="hero">
+    <div class="hero-slides">
+        <div class="hero-slide active" style="background-image: url('https://images.unsplash.com/photo-1503376780353-7e6692767b70?w=1920&q=85');"></div>
+        <div class="hero-slide"        style="background-image: url('https://images.unsplash.com/photo-1492144534655-ae79c964c9d7?w=1920&q=85');"></div>
+        <div class="hero-slide"        style="background-image: url('https://images.unsplash.com/photo-1555215695-3004980ad54e?w=1920&q=85');"></div>
+        <div class="hero-slide"        style="background-image: url('https://images.unsplash.com/photo-1503736334956-4c8f8e92946d?w=1920&q=85');"></div>
+        <div class="hero-slide"        style="background-image: url('https://images.unsplash.com/photo-1502877338535-766e1452684a?w=1920&q=85');"></div>
+    </div>
+
+    <div class="hero-overlay"></div>
+
+    <div class="hero-content">
+        <span class="tag"><i class="bi bi-fire"></i> Premium Fleet</span>
+        <h1>Yollarin <span>Krali</span> Olun</h1>
+        <p>Lyks otomobil filomuzla unutulmaz bir surus deneyimi. En premium markalar, en uygun fiyatlarla.</p>
+        <div style="display: flex; gap: 1rem;">
+            <a href="/Car/Index" class="btn-burn"><i class="bi bi-car-front-fill"></i> Araclari Gor</a>
+            <a href="/Rental/Index" class="btn-ghost"><i class="bi bi-file-earmark-text"></i> Kiralamalar</a>
+        </div>
+    </div>
+
+    <div class="hero-stats">
+        <div class="hero-stat">
+            <h3>@ViewBag.CarCount</h3>
+            <span>Arac</span>
+        </div>
+        <div class="hero-stat">
+            <h3>@ViewBag.BrandCount</h3>
+            <span>Marka</span>
+        </div>
+        <div class="hero-stat">
+            <h3>@ViewBag.RentalCount</h3>
+            <span>Kiralama</span>
+        </div>
+    </div>
+
+    <div class="hero-dots">
+        <button class="hero-dot active" data-index="0"></button>
+        <button class="hero-dot" data-index="1"></button>
+        <button class="hero-dot" data-index="2"></button>
+        <button class="hero-dot" data-index="3"></button>
+        <button class="hero-dot" data-index="4"></button>
+    </div>
+</div>
+
+<!-- STAT CARDS -->
+<div class="row g-3 mb-4">
+    <div class="col-md-3 col-sm-6">
+        <div class="stat-card cars">
+            <div class="icon"><i class="bi bi-car-front-fill"></i></div>
+            <h3>@ViewBag.CarCount</h3>
+            <div class="label">Toplam Arac</div>
+        </div>
+    </div>
+    <div class="col-md-3 col-sm-6">
+        <div class="stat-card brands">
+            <div class="icon"><i class="bi bi-award-fill"></i></div>
+            <h3>@ViewBag.BrandCount</h3>
+            <div class="label">Marka</div>
+        </div>
+    </div>
+    <div class="col-md-3 col-sm-6">
+        <div class="stat-card customers">
+            <div class="icon"><i class="bi bi-people-fill"></i></div>
+            <h3>@ViewBag.CustomerCount</h3>
+            <div class="label">Musteri</div>
+        </div>
+    </div>
+    <div class="col-md-3 col-sm-6">
+        <div class="stat-card rentals">
+            <div class="icon"><i class="bi bi-file-earmark-text-fill"></i></div>
+            <h3>@ViewBag.RentalCount</h3>
+            <div class="label">Kiralama</div>
+        </div>
+    </div>
+</div>
+
+<!-- 2 COLUMNS -->
+<div class="row g-4">
+    <div class="col-md-6">
+        <div class="card-elite h-100">
+            <div class="card-elite-header">
+                <h4><i class="bi bi-trophy-fill"></i> En Pahali 3 Arac</h4>
+                <a href="/Reports/MostExpensiveCars" class="btn-burn" style="font-size: 0.75rem; padding: 0.5rem 1rem;">Tumu</a>
+            </div>
+            @foreach (var car in (List<ProjectDdFirst.Models.Car>)ViewBag.MostExpensiveCars)
+            {
+                <div class="d-flex align-items-center gap-3 mb-3 pb-3" style="border-bottom: 1px solid #ececec;">
+                    <partial name="_BrandLogo" model="@car.Brand?.BrandName" />
+                    <div class="flex-grow-1">
+                        <h6 style="margin:0;font-weight:700;color:var(--text-dark);">@car.Brand?.BrandName @car.Model</h6>
+                        <small class="text-muted"><i class="bi bi-calendar3"></i> @car.Year</small>
+                    </div>
+                    <span class="price-tag">@car.DailyPrice.ToString("N0") TL/gun</span>
+                </div>
+            }
+        </div>
+    </div>
+
+    <div class="col-md-6">
+        <div class="card-elite h-100">
+            <div class="card-elite-header">
+                <h4><i class="bi bi-clock-history"></i> Son Kiralamalar</h4>
+                <a href="/Rental/Index" class="btn-burn" style="font-size: 0.75rem; padding: 0.5rem 1rem;">Tumu</a>
+            </div>
+            @foreach (var r in (List<ProjectDdFirst.Models.Rental>)ViewBag.LatestRentals)
+            {
+                <div class="d-flex align-items-center gap-3 mb-3 pb-3" style="border-bottom: 1px solid #ececec;">
+                    <div style="width:42px;height:42px;background:linear-gradient(135deg,var(--burn),var(--fire));border-radius:50%;display:flex;align-items:center;justify-content:center;color:white;font-weight:700;flex-shrink:0;">
+                        @r.Customer?.FirstName?[0]
+                    </div>
+                    <div class="flex-grow-1">
+                        <h6 style="margin:0;font-weight:700;color:var(--text-dark);">@r.Customer?.FirstName @r.Customer?.LastName</h6>
+                        <small class="text-muted d-inline-flex align-items-center gap-2" style="margin-top:0.2rem;">
+                            <partial name="_BrandLogo" model="@r.Car?.Brand?.BrandName"
+                                     view-data='new ViewDataDictionary(ViewData) { ["size"] = "sm" }' />
+                            @r.Car?.Brand?.BrandName @r.Car?.Model
+                        </small>
+                    </div>
+                    <small class="text-muted">@r.StartDate.ToString("dd MMM")</small>
+                </div>
+            }
+        </div>
+    </div>
+</div>
+
+@section Scripts {
+    <script>
+        (function () {
+            const slides = document.querySelectorAll('.hero-slide');
+            const dots = document.querySelectorAll('.hero-dot');
+            let i = 0;
+            function go(n) {
+                slides[i].classList.remove('active');
+                dots[i].classList.remove('active');
+                i = n;
+                slides[i].classList.add('active');
+                dots[i].classList.add('active');
+            }
+            dots.forEach(d => d.addEventListener('click', function () {
+                go(parseInt(this.dataset.index));
+                clearInterval(t);
+                t = setInterval(() => go((i+1) % slides.length), 5000);
+            }));
+            let t = setInterval(() => go((i+1) % slides.length), 5000);
+        })();
+    </script>
+}

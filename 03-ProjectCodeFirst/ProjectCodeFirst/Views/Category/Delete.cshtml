@@ -1,0 +1,26 @@
+@model Category
+
+@{
+    ViewData["Title"] = "Akım Sil";
+}
+
+<div class="page-section">
+    <h2 style="color:#dc2626;"><i class="bi bi-exclamation-triangle-fill"></i> Akım Sil</h2>
+</div>
+
+<div class="card-elite">
+    <p>Bu akımı silmek istediğinizden emin misiniz?</p>
+    <dl>
+        <dt>Adı</dt><dd><strong>@Model.Name</strong></dd>
+        <dt>Açıklama</dt><dd>@Model.Description</dd>
+        <dt>Bağlı Eser Sayısı</dt><dd><span class="badge-cat">@Model.Artworks.Count</span></dd>
+    </dl>
+
+    <form method="post">
+        <input type="hidden" asp-for="CategoryId" />
+        <button type="submit" class="btn-action btn-del" style="padding:0.7rem 1.4rem;font-size:0.9rem;">
+            <i class="bi bi-trash"></i> Evet, Sil
+        </button>
+        <a asp-action="Index" class="btn-ghost" style="color:var(--plum);border-color:var(--amethyst);">İptal</a>
+    </form>
+</div>

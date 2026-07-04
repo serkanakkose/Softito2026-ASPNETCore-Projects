@@ -1,0 +1,50 @@
+@model IEnumerable<DpperProjectMVC.Models.ProjectModel>
+
+@{
+    ViewData["Title"] = "Projeler";
+}
+
+<div class="topbar">
+    <div>
+        <h2 class="topbar-title"><i class="bi bi-folder-fill" style="color: var(--pink);"></i> Projeler</h2>
+        <p class="topbar-subtitle">Aktif projeleri yonet</p>
+    </div>
+    <a class="btn btn-soft-primary" href="/Project/EY">
+        <i class="bi bi-plus-circle"></i> Yeni Proje
+    </a>
+</div>
+
+<div class="card-soft p-0">
+    <table class="table table-soft mb-0">
+        <thead>
+            <tr>
+                <th>ID</th>
+                <th>Proje Adi</th>
+                <th>Aciklama</th>
+                <th style="width: 180px;">Islemler</th>
+            </tr>
+        </thead>
+        <tbody>
+            @foreach (var item in Model)
+            {
+                <tr>
+                    <td><strong>#@item.ProjectId</strong></td>
+                    <td>
+                        <i class="bi bi-folder2-open" style="color: var(--pink); font-size: 1.2rem;"></i>
+                        <strong>@item.ProjectName</strong>
+                    </td>
+                    <td class="text-muted">@item.Description</td>
+                    <td>
+                        <a class="btn btn-soft-warning" href="/Project/EY/@item.ProjectId">
+                            <i class="bi bi-pencil"></i> Duzenle
+                        </a>
+                        <a class="btn btn-soft-danger" href="/Project/Delete/@item.ProjectId"
+                           onclick="return confirm('Silmek istediginize emin misiniz?')">
+                            <i class="bi bi-trash"></i> Sil
+                        </a>
+                    </td>
+                </tr>
+            }
+        </tbody>
+    </table>
+</div>

@@ -1,0 +1,219 @@
+@{
+    ViewData["Title"] = "Anasayfa";
+}
+
+<!-- HERO + SLIDESHOW -->
+<div class="hero">
+
+    <!-- ARKA PLAN SLIDESHOW -->
+    <div class="hero-slides">
+        <div class="hero-slide active"
+             style="background-image: url('https://images.unsplash.com/photo-1506905925346-21bda4d32df4?w=1920&q=85');"></div>
+        <div class="hero-slide"
+             style="background-image: url('https://images.unsplash.com/photo-1486870591958-9b9d0d1dda99?w=1920&q=85');"></div>
+        <div class="hero-slide"
+             style="background-image: url('https://images.unsplash.com/photo-1454496522488-7a8e488e8606?w=1920&q=85');"></div>
+        <div class="hero-slide"
+             style="background-image: url('https://images.unsplash.com/photo-1469474968028-56623f02e42e?w=1920&q=85');"></div>
+        <div class="hero-slide"
+             style="background-image: url('https://images.unsplash.com/photo-1551632811-561732d1e306?w=1920&q=85');"></div>
+    </div>
+
+    <!-- KARARTMA OVERLAY -->
+    <div class="hero-overlay"></div>
+
+    <!-- KAYDIRMA NOKTALARI -->
+    <div class="hero-dots">
+        <button class="hero-dot active" data-index="0" aria-label="Everest"></button>
+        <button class="hero-dot" data-index="1" aria-label="Agri Dagi"></button>
+        <button class="hero-dot" data-index="2" aria-label="K2"></button>
+        <button class="hero-dot" data-index="3" aria-label="Kilimanjaro"></button>
+        <button class="hero-dot" data-index="4" aria-label="Mont Blanc"></button>
+    </div>
+
+    <!-- CAPTION (HANGI DAG?) -->
+    <div class="hero-caption">
+        <i class="bi bi-camera-fill"></i>
+        <span id="hero-caption-text">Everest — Nepal/Tibet (8848m)</span>
+    </div>
+
+    <!-- METIN ICERIK -->
+    <div class="hero-content">
+        <span class="badge-hero"><i class="bi bi-stars"></i> Welcome</span>
+        <h1>Zirvelere Hosgeldin, Maceraci!</h1>
+        <p>Mountain Club ile dunyanin en yuksek zirvelerini, en cesur dagcilarini ve unutulmaz kesiflerini tek bir platformda kesfet.</p>
+
+        <div class="hero-buttons">
+            <a href="/Expeditions/Index" class="btn-hero btn-hero-primary">
+                <i class="bi bi-flag-fill"></i> Kesifleri Gor
+            </a>
+            <a href="/Mountains/Index" class="btn-hero btn-hero-ghost">
+                <i class="bi bi-triangle"></i> Daglari Kesfet
+            </a>
+        </div>
+    </div>
+
+</div>
+
+@if (ViewBag.ApiError == true)
+{
+    <div class="api-alert">
+        <strong><i class="bi bi-exclamation-triangle-fill"></i> Uyari:</strong>
+        API'ye baglanilamadi. Lutfen MountainClubApi projesinin calistigindan emin olun (port 7293).
+    </div>
+}
+
+<!-- STAT CARDS -->
+<div class="row g-3 mb-4">
+    <div class="col-md-3 col-sm-6">
+        <div class="stat-card climber">
+            <span class="icon"><i class="bi bi-people-fill"></i></span>
+            <h3>@ViewBag.ClimberCount</h3>
+            <div class="label">Dagci</div>
+        </div>
+    </div>
+
+    <div class="col-md-3 col-sm-6">
+        <div class="stat-card mountain">
+            <span class="icon"><i class="bi bi-triangle-fill"></i></span>
+            <h3>@ViewBag.MountainCount</h3>
+            <div class="label">Dag</div>
+        </div>
+    </div>
+
+    <div class="col-md-3 col-sm-6">
+        <div class="stat-card expedition">
+            <span class="icon"><i class="bi bi-flag-fill"></i></span>
+            <h3>@ViewBag.ExpeditionCount</h3>
+            <div class="label">Kesif</div>
+        </div>
+    </div>
+
+    <div class="col-md-3 col-sm-6">
+        <div class="stat-card equipment">
+            <span class="icon"><i class="bi bi-backpack-fill"></i></span>
+            <h3>@ViewBag.EquipmentCount</h3>
+            <div class="label">Ekipman</div>
+        </div>
+    </div>
+</div>
+
+<!-- 2 COLUMNS: TOP MOUNTAINS + UPCOMING EXPEDITIONS -->
+<div class="row g-4">
+
+    <!-- TOP 3 MOUNTAINS -->
+    <div class="col-md-6">
+        <div class="page-card h-100">
+            <div class="d-flex justify-content-between align-items-center mb-4">
+                <h4 style="color: var(--text-dark); font-weight: 700; margin: 0;">
+                    <i class="bi bi-trophy-fill" style="color: var(--sunset);"></i>
+                    En Yuksek 3 Dag
+                </h4>
+                <a href="/Mountains/Index" class="btn-mountain">
+                    <i class="bi bi-arrow-right"></i> Tumu
+                </a>
+            </div>
+
+            @foreach (var m in (List<MountainClubMVC.Models.Mountains>)ViewBag.TopMountains)
+            {
+                var difficultyClass = m.DifficultyLevel?.ToLower().Replace(" ", "-");
+                <div class="d-flex align-items-center gap-3 mb-3 pb-3" style="border-bottom: 1px solid var(--border);">
+                    <span class="icon-circle blue">
+                        <i class="bi bi-triangle-fill"></i>
+                    </span>
+                    <div class="flex-grow-1">
+                        <h6 class="mb-1" style="color: var(--text-dark); font-weight: 700;">@m.MountainName</h6>
+                        <small class="text-muted">
+                            <i class="bi bi-geo-alt"></i> @m.Country &nbsp;&nbsp;
+                            <i class="bi bi-arrow-up"></i> @m.Height m
+                        </small>
+                    </div>
+                    <span class="difficulty-badge @difficultyClass">@m.DifficultyLevel</span>
+                </div>
+            }
+        </div>
+    </div>
+
+    <!-- UPCOMING EXPEDITIONS -->
+    <div class="col-md-6">
+        <div class="page-card h-100">
+            <div class="d-flex justify-content-between align-items-center mb-4">
+                <h4 style="color: var(--text-dark); font-weight: 700; margin: 0;">
+                    <i class="bi bi-calendar-event-fill" style="color: var(--sunset);"></i>
+                    Yaklasan Kesifler
+                </h4>
+                <a href="/Expeditions/Index" class="btn-mountain">
+                    <i class="bi bi-arrow-right"></i> Tumu
+                </a>
+            </div>
+
+            @foreach (var e in (List<MountainClubMVC.Models.Expeditions>)ViewBag.RecentExpeditions)
+            {
+                <div class="d-flex align-items-center gap-3 mb-3 pb-3" style="border-bottom: 1px solid var(--border);">
+                    <span class="icon-circle orange">
+                        <i class="bi bi-flag-fill"></i>
+                    </span>
+                    <div class="flex-grow-1">
+                        <h6 class="mb-1" style="color: var(--text-dark); font-weight: 700;">@e.ExpeditionName</h6>
+                        <small class="text-muted">
+                            <i class="bi bi-geo-alt"></i> @e.Region &nbsp;&nbsp;
+                            <i class="bi bi-calendar3"></i> @e.ExpeditionDate.ToString("dd MMM yyyy") &nbsp;&nbsp;
+                            <i class="bi bi-people"></i> @e.ParticipantCount kisi
+                        </small>
+                    </div>
+                </div>
+            }
+        </div>
+    </div>
+
+</div>
+
+@section Scripts {
+    <script>
+        (function () {
+            const slides   = document.querySelectorAll('.hero-slide');
+            const dots     = document.querySelectorAll('.hero-dot');
+            const caption  = document.getElementById('hero-caption-text');
+
+            const captions = [
+                'Everest — Nepal/Tibet (8848m)',
+                'Agri Dagi — Turkiye (5137m)',
+                'K2 — Pakistan/Cin (8611m)',
+                'Kilimanjaro — Tanzanya (5895m)',
+                'Mont Blanc — Fransa/Italya (4808m)'
+            ];
+
+            let currentIndex = 0;
+            const totalSlides = slides.length;
+
+            function goToSlide(index) {
+                slides[currentIndex].classList.remove('active');
+                dots[currentIndex].classList.remove('active');
+
+                currentIndex = index;
+
+                slides[currentIndex].classList.add('active');
+                dots[currentIndex].classList.add('active');
+                caption.textContent = captions[currentIndex];
+            }
+
+            function nextSlide() {
+                goToSlide((currentIndex + 1) % totalSlides);
+            }
+
+            // Manuel kontrol — noktalara tiklayinca
+            dots.forEach(dot => {
+                dot.addEventListener('click', function () {
+                    const idx = parseInt(this.dataset.index, 10);
+                    goToSlide(idx);
+                    // Otomatik gecisi yeniden baslat
+                    clearInterval(timer);
+                    timer = setInterval(nextSlide, 5000);
+                });
+            });
+
+            // Otomatik gecis (5 saniyede bir)
+            let timer = setInterval(nextSlide, 5000);
+        })();
+    </script>
+}

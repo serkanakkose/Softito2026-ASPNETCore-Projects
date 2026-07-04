@@ -1,0 +1,44 @@
+@model IEnumerable<DpperProjectMVC.Models.TaskModel>
+
+@{
+    ViewData["Title"] = "Tum Gorevler";
+}
+
+<div class="topbar">
+    <div>
+        <h2 class="topbar-title"><i class="bi bi-list-ul" style="color: var(--primary);"></i> Tum Gorevler</h2>
+        <p class="topbar-subtitle">@Model.Count() gorev listelendi</p>
+    </div>
+    <a class="btn btn-soft-secondary" href="/Rapor/Index">
+        <i class="bi bi-arrow-left"></i> Raporlara Don
+    </a>
+</div>
+
+<div class="card-soft p-0">
+    <table class="table table-soft mb-0">
+        <thead>
+            <tr>
+                <th>ID</th>
+                <th>Baslik</th>
+                <th>Aciklama</th>
+                <th>Kullanici</th>
+                <th>Proje</th>
+                <th>Durum</th>
+            </tr>
+        </thead>
+        <tbody>
+            @foreach (var item in Model)
+            {
+                var statusClass = item.StatusName?.ToLower().Replace(" ", "-");
+                <tr>
+                    <td><strong>#@item.TaskId</strong></td>
+                    <td><strong>@item.TaskTitle</strong></td>
+                    <td class="text-muted">@item.TaskDescription</td>
+                    <td><i class="bi bi-person-circle" style="color: var(--primary);"></i> @item.FullName</td>
+                    <td><i class="bi bi-folder2" style="color: var(--pink);"></i> @item.ProjectName</td>
+                    <td><span class="badge-soft @statusClass">@item.StatusName</span></td>
+                </tr>
+            }
+        </tbody>
+    </table>
+</div>

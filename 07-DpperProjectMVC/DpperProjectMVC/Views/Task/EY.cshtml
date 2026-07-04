@@ -1,0 +1,74 @@
+@using DpperProjectMVC.Models
+@model DpperProjectMVC.Models.TaskModel
+
+@{
+    ViewData["Title"] = (Model != null && Model.TaskId > 0) ? "Gorev Guncelle" : "Yeni Gorev";
+}
+
+<div class="topbar">
+    <div>
+        <h2 class="topbar-title">
+            <i class="bi bi-check2-square" style="color: var(--primary);"></i>
+            @ViewData["Title"]
+        </h2>
+        <p class="topbar-subtitle">Gorev bilgilerini doldurun</p>
+    </div>
+    <a class="btn btn-soft-secondary" href="/Task/Index">
+        <i class="bi bi-arrow-left"></i> Geri Don
+    </a>
+</div>
+
+<div class="card-soft form-soft" style="max-width: 700px;">
+    <form method="post">
+        <input type="hidden" asp-for="TaskId" />
+
+        <div class="mb-3">
+            <label class="form-label"><i class="bi bi-card-heading"></i> Baslik</label>
+            <input type="text" class="form-control" asp-for="TaskTitle" placeholder="Ornek: Anasayfa tasarimi" />
+        </div>
+
+        <div class="mb-3">
+            <label class="form-label"><i class="bi bi-card-text"></i> Aciklama</label>
+            <textarea class="form-control" rows="3" asp-for="TaskDescription" placeholder="Gorevin detayini yazin..."></textarea>
+        </div>
+
+        <div class="row g-3">
+            <div class="col-md-4 mb-3">
+                <label class="form-label"><i class="bi bi-person"></i> Kullanici</label>
+                <select class="form-select" asp-for="UserId">
+                    <option value="">-- Sec --</option>
+                    @foreach (var u in (IEnumerable<UserModel>)ViewBag.Users)
+                    {
+                        <option value="@u.UserId">@u.FullName</option>
+                    }
+                </select>
+            </div>
+
+            <div class="col-md-4 mb-3">
+                <label class="form-label"><i class="bi bi-folder"></i> Proje</label>
+                <select class="form-select" asp-for="ProjectId">
+                    <option value="">-- Sec --</option>
+                    @foreach (var p in (IEnumerable<ProjectModel>)ViewBag.Projects)
+                    {
+                        <option value="@p.ProjectId">@p.ProjectName</option>
+                    }
+                </select>
+            </div>
+
+            <div class="col-md-4 mb-4">
+                <label class="form-label"><i class="bi bi-flag"></i> Durum</label>
+                <select class="form-select" asp-for="StatusId">
+                    <option value="">-- Sec --</option>
+                    @foreach (var s in (IEnumerable<StatusModel>)ViewBag.Statuses)
+                    {
+                        <option value="@s.StatusId">@s.StatusName</option>
+                    }
+                </select>
+            </div>
+        </div>
+
+        <button type="submit" class="btn btn-soft-primary">
+            <i class="bi bi-check-lg"></i> Kaydet
+        </button>
+    </form>
+</div>

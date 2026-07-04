@@ -1,0 +1,23 @@
+@model Kategori
+@{ ViewData["Title"] = "Yeni Kategori"; }
+
+<div class="page-head">
+    <h2><i class="bi bi-plus-circle"></i> Yeni Kategori</h2>
+</div>
+
+<div class="ecz-card form-ecz">
+    <form asp-action="Create" method="post">
+        @Html.AntiForgeryToken()
+        <div class="mb-3">
+            <label asp-for="Ad" class="form-label"></label>
+            <input asp-for="Ad" class="form-control" />
+            <span asp-validation-for="Ad" class="text-danger"></span>
+        </div>
+        <div class="mb-3">
+            <label asp-for="Aciklama" class="form-label"></label>
+            <textarea asp-for="Aciklama" class="form-control" rows="3"></textarea>
+        </div>
+        <button type="submit" class="btn-ecz-primary"><i class="bi bi-check-circle"></i> Kaydet</button>
+        <a asp-action="Index" class="btn btn-outline-secondary">Geri</a>
+    </form>
+</div>

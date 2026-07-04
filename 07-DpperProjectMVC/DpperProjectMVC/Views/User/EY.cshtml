@@ -1,0 +1,43 @@
+@model DpperProjectMVC.Models.UserModel
+
+@{
+    ViewData["Title"] = (Model != null && Model.UserId > 0) ? "Kullanici Guncelle" : "Yeni Kullanici";
+}
+
+<div class="topbar">
+    <div>
+        <h2 class="topbar-title">
+            <i class="bi bi-person-plus-fill" style="color: var(--primary);"></i>
+            @ViewData["Title"]
+        </h2>
+        <p class="topbar-subtitle">Kullanici bilgilerini doldurun</p>
+    </div>
+    <a class="btn btn-soft-secondary" href="/User/Index">
+        <i class="bi bi-arrow-left"></i> Geri Don
+    </a>
+</div>
+
+<div class="card-soft form-soft" style="max-width: 600px;">
+    <form method="post">
+        <input type="hidden" asp-for="UserId" />
+
+        <div class="mb-3">
+            <label class="form-label"><i class="bi bi-person"></i> Ad Soyad</label>
+            <input type="text" class="form-control" asp-for="FullName" placeholder="Ornek: Ahmet Yilmaz" />
+        </div>
+
+        <div class="mb-3">
+            <label class="form-label"><i class="bi bi-envelope"></i> Email</label>
+            <input type="email" class="form-control" asp-for="Email" placeholder="ornek@mail.com" />
+        </div>
+
+        <div class="mb-4">
+            <label class="form-label"><i class="bi bi-telephone"></i> Telefon</label>
+            <input type="text" class="form-control" asp-for="Phone" placeholder="05XX XXX XX XX" />
+        </div>
+
+        <button type="submit" class="btn btn-soft-primary">
+            <i class="bi bi-check-lg"></i> Kaydet
+        </button>
+    </form>
+</div>

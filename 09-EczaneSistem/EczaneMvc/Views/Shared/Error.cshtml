@@ -1,0 +1,9 @@
+@model ErrorViewModel
+@{ ViewData["Title"] = "Hata"; }
+<div class="ecz-card">
+    <h2 style="color:#dc2626;"><i class="bi bi-exclamation-triangle-fill"></i> Bir hata oluştu</h2>
+    @if (Model.ShowRequestId)
+    {
+        <p><strong>Request ID:</strong> <code>@Model.RequestId</code></p>
+    }
+</div>

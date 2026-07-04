@@ -1,0 +1,62 @@
+@{
+    ViewData["Title"] = "Raporlar";
+}
+
+<div class="luxe-page-header">
+    <div>
+        <h2><i class="bi bi-bar-chart-fill"></i> Raporlama</h2>
+        <small>Otel performans ve durum raporlari</small>
+    </div>
+</div>
+
+<div class="row g-3">
+    <div class="col-md-6 col-lg-4">
+        <a asp-action="ActiveReservations" style="text-decoration:none;">
+            <div class="luxe-card" style="cursor:pointer;transition:all 0.3s;" onmouseover="this.style.transform='translateY(-6px)'" onmouseout="this.style.transform='translateY(0)'">
+                <i class="bi bi-calendar-check-fill" style="font-size:2.5rem;color:var(--gold);"></i>
+                <h4 style="margin:1rem 0 0.5rem;color:var(--navy);">Aktif Rezervasyonlar</h4>
+                <p style="color:var(--text-light);font-size:0.85rem;margin:0;">Su anda aktif tum rezervasyonlar</p>
+            </div>
+        </a>
+    </div>
+
+    <div class="col-md-6 col-lg-4">
+        <a asp-action="AvailableRooms" style="text-decoration:none;">
+            <div class="luxe-card" style="cursor:pointer;transition:all 0.3s;" onmouseover="this.style.transform='translateY(-6px)'" onmouseout="this.style.transform='translateY(0)'">
+                <i class="bi bi-door-open-fill" style="font-size:2.5rem;color:var(--gold);"></i>
+                <h4 style="margin:1rem 0 0.5rem;color:var(--navy);">Musait Odalar</h4>
+                <p style="color:var(--text-light);font-size:0.85rem;margin:0;">Bos olan tum odalar</p>
+            </div>
+        </a>
+    </div>
+
+    <div class="col-md-6 col-lg-4">
+        <a asp-action="ReservationDetails" style="text-decoration:none;">
+            <div class="luxe-card" style="cursor:pointer;transition:all 0.3s;" onmouseover="this.style.transform='translateY(-6px)'" onmouseout="this.style.transform='translateY(0)'">
+                <i class="bi bi-list-ul" style="font-size:2.5rem;color:var(--gold);"></i>
+                <h4 style="margin:1rem 0 0.5rem;color:var(--navy);">Tum Detaylar</h4>
+                <p style="color:var(--text-light);font-size:0.85rem;margin:0;">Tum rezervasyon detaylari</p>
+            </div>
+        </a>
+    </div>
+
+    <div class="col-md-6 col-lg-4">
+        <a asp-action="ReservationsByRoomType" style="text-decoration:none;">
+            <div class="luxe-card" style="cursor:pointer;transition:all 0.3s;" onmouseover="this.style.transform='translateY(-6px)'" onmouseout="this.style.transform='translateY(0)'">
+                <i class="bi bi-collection-fill" style="font-size:2.5rem;color:var(--gold);"></i>
+                <h4 style="margin:1rem 0 0.5rem;color:var(--navy);">Oda Tipine Gore</h4>
+                <p style="color:var(--text-light);font-size:0.85rem;margin:0;">Tip bazli rezervasyon raporu</p>
+            </div>
+        </a>
+    </div>
+
+    <div class="col-md-6 col-lg-4">
+        <a asp-action="SuiteReservations" style="text-decoration:none;">
+            <div class="luxe-card" style="cursor:pointer;transition:all 0.3s;" onmouseover="this.style.transform='translateY(-6px)'" onmouseout="this.style.transform='translateY(0)'">
+                <i class="bi bi-gem" style="font-size:2.5rem;color:var(--gold);"></i>
+                <h4 style="margin:1rem 0 0.5rem;color:var(--navy);">Suite Rezervasyonlari</h4>
+                <p style="color:var(--text-light);font-size:0.85rem;margin:0;">Premium suite kayitlari</p>
+            </div>
+        </a>
+    </div>
+</div>

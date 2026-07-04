@@ -1,0 +1,45 @@
+﻿@model ProjectDdFirst.Models.Car
+
+<h2>Araç Güncelle</h2>
+
+<form method="post">
+
+    <input type="hidden" asp-for="CarId" />
+
+    <div class="mb-2">
+        <label>Model</label>
+        <input asp-for="Model" class="form-control" />
+    </div>
+
+    <div class="mb-2">
+        <label>Yıl</label>
+        <input asp-for="Year" class="form-control" />
+    </div>
+
+    <div class="mb-2">
+        <label>Fiyat</label>
+        <input asp-for="DailyPrice" class="form-control" />
+    </div>
+
+    <div class="mb-2">
+        <label>Marka</label>
+        <select asp-for="BrandId" class="form-control">
+            @foreach (var brand in ViewBag.Brands)
+            {
+                <option value="@brand.BrandId">@brand.BrandName</option>
+            }
+        </select>
+    </div>
+
+    <div class="mb-2">
+        <label>Kategori</label>
+        <select asp-for="CategoryId" class="form-control">
+            @foreach (var cat in ViewBag.Categories)
+            {
+                <option value="@cat.CategoryId">@cat.CategoryName</option>
+            }
+        </select>
+    </div>
+
+    <button class="btn btn-primary">Güncelle</button>
+</form>

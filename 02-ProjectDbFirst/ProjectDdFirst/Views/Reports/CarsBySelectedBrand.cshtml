@@ -1,0 +1,50 @@
+@model List<Car>
+@{
+    ViewData["Title"] = "Markaya Gore Araclar";
+    var brand = Model?.FirstOrDefault()?.Brand?.BrandName ?? "";
+}
+
+<div class="page-section">
+    <h2>
+        <i class="bi bi-award-fill"></i>
+        @if (!string.IsNullOrEmpty(brand))
+        {
+            <partial name="_BrandLogo" model="@brand"
+                     view-data='new ViewDataDictionary(ViewData) { ["size"] = "lg" }' />
+        }
+        <span style="margin-left:0.6rem;">@brand Araclari</span>
+    </h2>
+    <a asp-controller="Reports" asp-action="Index" class="btn-ghost" style="background:var(--steel);color:white;border-color:var(--steel);">
+        <i class="bi bi-arrow-left"></i> Geri Don
+    </a>
+</div>
+
+<table class="table-elite">
+    <thead>
+        <tr>
+            <th style="width:120px;">Logo</th>
+            <th>Marka</th>
+            <th>Model</th>
+            <th>Kategori</th>
+            <th>Gunluk Fiyat</th>
+        </tr>
+    </thead>
+    <tbody>
+        @foreach (var item in Model)
+        {
+            <tr>
+                <td>
+                    <partial name="_BrandLogo" model="@item.Brand?.BrandName"
+                             view-data='new ViewDataDictionary(ViewData) { ["size"] = "lg" }' />
+                </td>
+                <td><strong style="color:var(--text-dark);">@item.Brand?.BrandName</strong></td>
+                <td>
+                    <i class="bi bi-car-front" style="color:var(--burn);"></i>
+                    <strong style="margin-left:0.4rem;">@item.Model</strong>
+                </td>
+                <td><i class="bi bi-tag text-muted"></i> @item.Category?.CategoryName</td>
+                <td><span class="price-tag">@item.DailyPrice.ToString("N0") TL</span></td>
+            </tr>
+        }
+    </tbody>
+</table>

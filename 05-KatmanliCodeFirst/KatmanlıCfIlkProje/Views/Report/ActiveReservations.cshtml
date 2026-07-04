@@ -1,0 +1,33 @@
+@model List<Reservation>
+@{
+    ViewData["Title"] = "Aktif Rezervasyonlar";
+}
+
+<h2>Aktif Rezervasyonlar</h2>
+<p class="text-muted">Bugün ve sonrası, iptal edilmemiş rezervasyonlar</p>
+
+<table class="table table-bordered">
+    <thead class="table-dark">
+        <tr>
+            <th>Müşteri</th>
+            <th>Oda</th>
+            <th>Giriş</th>
+            <th>Çıkış</th>
+            <th>Toplam</th>
+        </tr>
+    </thead>
+    <tbody>
+        @foreach (var r in Model)
+        {
+            <tr>
+                <td>@r.Customer?.FirstName @r.Customer?.LastName</td>
+                <td>@r.Room?.RoomNumber (@r.Room?.RoomType)</td>
+                <td>@r.CheckInDate.ToShortDateString()</td>
+                <td>@r.CheckOutDate.ToShortDateString()</td>
+                <td>@r.TotalPrice.ToString("C")</td>
+            </tr>
+        }
+    </tbody>
+</table>
+
+<a asp-action="Index" class="btn btn-secondary">Geri</a>

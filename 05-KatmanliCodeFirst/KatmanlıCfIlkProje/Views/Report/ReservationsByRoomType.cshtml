@@ -1,0 +1,28 @@
+@model dynamic
+@{
+    ViewData["Title"] = "Oda Tipine Göre Rezervasyon";
+}
+
+<h2>Oda Tipine Göre Rezervasyon</h2>
+
+<table class="table table-bordered">
+    <thead class="table-dark">
+        <tr>
+            <th>Oda Tipi</th>
+            <th>Rezervasyon Sayısı</th>
+            <th>Toplam Ciro</th>
+        </tr>
+    </thead>
+    <tbody>
+        @foreach (var r in Model)
+        {
+            <tr>
+                <td>@r.RoomType</td>
+                <td>@r.RezervasyonSayisi</td>
+                <td>@(((decimal)r.ToplamCiro).ToString("C"))</td>
+            </tr>
+        }
+    </tbody>
+</table>
+
+<a asp-action="Index" class="btn btn-secondary">Geri</a>

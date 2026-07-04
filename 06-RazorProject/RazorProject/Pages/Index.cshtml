@@ -1,0 +1,366 @@
+@page
+@model IndexModel
+@{
+    ViewData["Title"] = "Anasayfa";
+}
+
+<style>
+    .bento-grid {
+        display: grid;
+        grid-template-columns: 2fr 1fr 1fr;
+        grid-template-rows: 195px 195px 195px;
+        gap: 1.2rem;
+        margin-bottom: 1.5rem;
+    }
+
+    .bento-cell {
+        background: white;
+        border-radius: 24px;
+        padding: 1.5rem;
+        box-shadow: var(--shadow);
+        border: 1px solid var(--border);
+        position: relative;
+        overflow: hidden;
+        display: flex;
+        flex-direction: column;
+    }
+
+    /* BIG HERO (col 1, row 1-2) */
+    .bento-hero {
+        grid-column: 1;
+        grid-row: 1 / span 2;
+        background:
+            linear-gradient(135deg, rgba(74,29,63,0.55), rgba(236,72,153,0.35) 50%, rgba(251,146,60,0.45)),
+            url('https://images.unsplash.com/photo-1450778869180-41d0601e046e?w=1400&q=85') center/cover;
+        color: white;
+        justify-content: space-between;
+        padding: 2rem;
+        border: none;
+    }
+
+    .bento-hero-tag {
+        background: white;
+        color: var(--primary);
+        padding: 0.35rem 0.9rem;
+        border-radius: 30px;
+        font-size: 0.7rem;
+        font-weight: 700;
+        letter-spacing: 1.5px;
+        text-transform: uppercase;
+        display: inline-flex;
+        align-items: center;
+        gap: 0.4rem;
+        width: fit-content;
+        box-shadow: 0 4px 12px rgba(0,0,0,0.2);
+    }
+
+    .bento-hero h1 {
+        font-size: 2.4rem;
+        font-weight: 800;
+        margin: 0;
+        line-height: 1.05;
+        text-shadow: 0 2px 14px rgba(0,0,0,0.35);
+    }
+
+    .bento-hero h1 span { color: var(--peach); }
+
+    .bento-hero p {
+        opacity: 0.95;
+        margin: 0.6rem 0 1rem;
+        text-shadow: 0 2px 10px rgba(0,0,0,0.3);
+        max-width: 85%;
+    }
+
+    /* MINI STATS (col 2 & 3, row 1) */
+    .bento-stat-mini {
+        color: white;
+        border: none;
+        background: linear-gradient(135deg, var(--primary), var(--rose));
+        padding: 1.4rem;
+        justify-content: space-between;
+    }
+    .bento-stat-mini.orange { background: linear-gradient(135deg, var(--orange), #f59e0b); }
+    .bento-stat-mini.teal { background: linear-gradient(135deg, var(--teal), #06b6d4); }
+
+    .bento-stat-mini .label {
+        font-size: 0.7rem;
+        text-transform: uppercase;
+        letter-spacing: 2px;
+        opacity: 0.9;
+        font-weight: 700;
+        display: flex;
+        align-items: center;
+        gap: 0.4rem;
+    }
+
+    .bento-stat-mini .value {
+        font-size: 2.6rem;
+        font-weight: 800;
+        line-height: 1;
+        font-family: 'Segoe UI', sans-serif;
+    }
+    .bento-stat-mini .value small { font-size: 0.9rem; opacity: 0.8; font-weight: 600; margin-left: 0.3rem; }
+
+    /* WIDE ACTION (col 2-3, row 2) */
+    .bento-action {
+        grid-column: 2 / span 2;
+        grid-row: 2;
+        background: linear-gradient(135deg, var(--warm), var(--peach));
+        border: none;
+        flex-direction: row;
+        align-items: center;
+        gap: 1rem;
+    }
+
+    .bento-action .icon {
+        width: 64px;
+        height: 64px;
+        background: linear-gradient(135deg, var(--primary), var(--rose));
+        border-radius: 18px;
+        color: white;
+        font-size: 1.7rem;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        flex-shrink: 0;
+        box-shadow: 0 8px 18px rgba(236,72,153,0.3);
+    }
+
+    .bento-action h3 {
+        margin: 0;
+        color: var(--text-dark);
+        font-weight: 800;
+        font-size: 1.15rem;
+    }
+
+    .bento-action p { margin: 0.2rem 0 0; color: var(--text); font-size: 0.85rem; }
+
+    .bento-action .btn-pet { margin-left: auto; flex-shrink: 0; }
+
+    /* MODULES (row 3, 3 cells) */
+    .bento-module {
+        grid-row: 3;
+        cursor: pointer;
+        transition: all 0.25s;
+        background: white;
+        text-decoration: none;
+    }
+    .bento-module:hover {
+        transform: translateY(-4px);
+        box-shadow: var(--shadow-lg);
+    }
+    .bento-module .icon-circle {
+        width: 48px;
+        height: 48px;
+        border-radius: 14px;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        color: white;
+        font-size: 1.3rem;
+    }
+    .bento-module h4 {
+        margin: 0.7rem 0 0.2rem;
+        color: var(--text-dark);
+        font-weight: 700;
+        font-size: 1.05rem;
+    }
+    .bento-module small { color: var(--text-light); font-size: 0.78rem; }
+
+    .bento-module .arrow {
+        margin-top: auto;
+        text-align: right;
+        color: var(--primary);
+        font-size: 1.4rem;
+    }
+
+    /* APPOINTMENTS BAND */
+    .bento-band {
+        background: white;
+        border-radius: 24px;
+        padding: 1.5rem;
+        box-shadow: var(--shadow);
+        border: 1px solid var(--border);
+    }
+
+    .bento-band-header {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        margin-bottom: 1rem;
+    }
+
+    .bento-band-header h3 {
+        margin: 0;
+        color: var(--text-dark);
+        font-weight: 700;
+        font-size: 1.1rem;
+        display: flex;
+        align-items: center;
+        gap: 0.6rem;
+    }
+
+    .bento-band-header h3 i { color: var(--primary); }
+
+    .bento-band-scroll {
+        display: flex;
+        gap: 1rem;
+        overflow-x: auto;
+        padding-bottom: 0.5rem;
+        scrollbar-width: thin;
+    }
+    .bento-band-scroll::-webkit-scrollbar { height: 6px; }
+    .bento-band-scroll::-webkit-scrollbar-thumb { background: var(--peach); border-radius: 3px; }
+
+    .bento-band-item {
+        flex: 0 0 230px;
+        background: var(--warm);
+        border-radius: 16px;
+        padding: 1rem 1.2rem;
+        border-left: 4px solid var(--primary);
+    }
+    .bento-band-item.orange { border-left-color: var(--orange); }
+    .bento-band-item.teal { border-left-color: var(--teal); }
+    .bento-band-item.sky { border-left-color: var(--sky); }
+
+    .bento-band-item .who {
+        font-weight: 700;
+        color: var(--text-dark);
+        display: flex;
+        align-items: center;
+        gap: 0.4rem;
+    }
+    .bento-band-item .what {
+        font-size: 0.85rem;
+        color: var(--text);
+        margin-top: 0.3rem;
+    }
+    .bento-band-item .when {
+        font-size: 0.72rem;
+        color: var(--primary);
+        margin-top: 0.6rem;
+        font-weight: 700;
+        letter-spacing: 1px;
+        text-transform: uppercase;
+    }
+
+    @@media (max-width: 992px) {
+        .bento-grid {
+            grid-template-columns: 1fr 1fr;
+            grid-template-rows: 280px auto auto auto auto;
+            gap: 0.9rem;
+        }
+        .bento-hero { grid-column: 1 / span 2; grid-row: 1; }
+        .bento-action { grid-column: 1 / span 2; grid-row: 3; }
+        .bento-module { grid-row: auto; }
+    }
+
+    @@media (max-width: 600px) {
+        .bento-grid { grid-template-columns: 1fr; }
+        .bento-hero, .bento-action { grid-column: 1; }
+        .bento-action { flex-direction: column; text-align: center; }
+        .bento-action .btn-pet { margin-left: 0; }
+    }
+</style>
+
+<!-- BENTO MOSAIC -->
+<div class="bento-grid">
+    <!-- BIG HERO -->
+    <div class="bento-cell bento-hero">
+        <div>
+            <span class="bento-hero-tag"><i class="bi bi-heart-fill"></i> Pati Klinik</span>
+        </div>
+        <div>
+            <h1>Patilerimize<br/><span>tum kalbimizle</span></h1>
+            <p>Sevimli dostlarinizin saglik kayitlari, randevulari ve takibi tek panelden.</p>
+        </div>
+    </div>
+
+    <!-- TOP-RIGHT MINI STATS -->
+    <div class="bento-cell bento-stat-mini">
+        <span class="label"><i class="bi bi-people-fill"></i> Sahip</span>
+        <div class="value">12<small>kisi</small></div>
+    </div>
+
+    <div class="bento-cell bento-stat-mini orange">
+        <span class="label"><i class="bi bi-emoji-smile-fill"></i> Hayvan</span>
+        <div class="value">28<small>canli</small></div>
+    </div>
+
+    <!-- WIDE ACTION -->
+    <div class="bento-cell bento-action">
+        <div class="icon"><i class="bi bi-clipboard2-pulse-fill"></i></div>
+        <div>
+            <h3>Yeni Muayene Kaydi</h3>
+            <p>Sevimli dostunuz icin hemen muayene baslat.</p>
+        </div>
+        <a href="/Muayeneler/Index" class="btn-pet">
+            <i class="bi bi-plus-circle-fill"></i> Baslat
+        </a>
+    </div>
+
+    <!-- BOTTOM MODULES -->
+    <a href="/Sahipler/Index" class="bento-cell bento-module">
+        <div class="icon-circle" style="background:linear-gradient(135deg,var(--primary),var(--rose));">
+            <i class="bi bi-people-fill"></i>
+        </div>
+        <h4>Sahipler</h4>
+        <small>Hayvan sahibi kayitlari</small>
+        <div class="arrow"><i class="bi bi-arrow-right-circle-fill"></i></div>
+    </a>
+
+    <a href="/Hayvanlar/Index" class="bento-cell bento-module">
+        <div class="icon-circle" style="background:linear-gradient(135deg,var(--orange),#f59e0b);">
+            <i class="bi bi-emoji-smile-fill"></i>
+        </div>
+        <h4>Hayvanlar</h4>
+        <small>Pati dolu liste</small>
+        <div class="arrow"><i class="bi bi-arrow-right-circle-fill"></i></div>
+    </a>
+
+    <a href="/Muayeneler/Index" class="bento-cell bento-module">
+        <div class="icon-circle" style="background:linear-gradient(135deg,var(--teal),#06b6d4);">
+            <i class="bi bi-clipboard2-pulse-fill"></i>
+        </div>
+        <h4>Muayeneler</h4>
+        <small>Tum saglik kayitlari</small>
+        <div class="arrow"><i class="bi bi-arrow-right-circle-fill"></i></div>
+    </a>
+</div>
+
+<!-- HORIZONTAL SCROLL BAND -->
+<div class="bento-band">
+    <div class="bento-band-header">
+        <h3><i class="bi bi-clock-history"></i> Son Aktiviteler</h3>
+        <a href="/Muayeneler/Index" class="btn-pet">
+            <i class="bi bi-arrow-right"></i> Tumu
+        </a>
+    </div>
+    <div class="bento-band-scroll">
+        <div class="bento-band-item">
+            <div class="who"><i class="bi bi-emoji-laughing"></i> Boncuk</div>
+            <div class="what">Asi takibi + genel kontrol</div>
+            <div class="when">Bugun</div>
+        </div>
+        <div class="bento-band-item orange">
+            <div class="who"><i class="bi bi-emoji-smile-upside-down"></i> Pamuk</div>
+            <div class="what">Tirnak kesimi ve mama onerisi</div>
+            <div class="when">Dun</div>
+        </div>
+        <div class="bento-band-item teal">
+            <div class="who"><i class="bi bi-emoji-smile"></i> Karabas</div>
+            <div class="what">Yillik kontrol muayenesi</div>
+            <div class="when">2 gun once</div>
+        </div>
+        <div class="bento-band-item sky">
+            <div class="who"><i class="bi bi-emoji-wink"></i> Minnos</div>
+            <div class="what">Diyet danismanligi</div>
+            <div class="when">3 gun once</div>
+        </div>
+        <div class="bento-band-item">
+            <div class="who"><i class="bi bi-emoji-heart-eyes"></i> Sirin</div>
+            <div class="what">Asi guncellemesi</div>
+            <div class="when">1 hafta once</div>
+        </div>
+    </div>
+</div>

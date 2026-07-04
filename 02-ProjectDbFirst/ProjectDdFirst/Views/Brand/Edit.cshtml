@@ -1,0 +1,27 @@
+﻿@model ProjectDdFirst.Models.Brand
+
+<h2>Marka Güncelle</h2>
+
+<form method="post">
+
+    <input type="hidden"
+           asp-for="BrandId" />
+
+    <div class="mb-3">
+        <label>Marka Adı</label>
+
+        <input asp-for="BrandName"
+               class="form-control" />
+    </div>
+
+    <button type="submit"
+            class="btn btn-primary">
+        Güncelle
+    </button>
+
+    <a asp-action="Index"
+       class="btn btn-secondary">
+        Geri Dön
+    </a>
+
+</form>

@@ -1,0 +1,54 @@
+@model List<Sale>
+
+@{ ViewData["Title"] = "Satışlar"; }
+
+<div class="page-section">
+    <h2><i class="bi bi-cash-coin"></i> Satışlar</h2>
+    <a asp-action="Create" class="btn-gold"><i class="bi bi-plus-circle"></i> Yeni Satış</a>
+</div>
+
+<div class="card-elite mb-3">
+    <form method="get" class="d-flex gap-2">
+        <input type="text" name="searchString" value="@ViewBag.CurrentFilter"
+               class="form-control" placeholder="Alıcı adına göre ara..." />
+        <button class="btn-gold"><i class="bi bi-search"></i> Ara</button>
+    </form>
+</div>
+
+<table class="table-elite">
+    <thead>
+        <tr>
+            <th>ID</th>
+            <th>Alıcı</th>
+            <th>Eser</th>
+            <th>Sanatçı</th>
+            <th>Tarih</th>
+            <th>Satış Bedeli</th>
+            <th style="text-align:right;">İşlemler</th>
+        </tr>
+    </thead>
+    <tbody>
+        @foreach (var item in Model)
+        {
+            <tr>
+                <td><strong>#@item.SaleId</strong></td>
+                <td>
+                    <div style="display:flex;align-items:center;gap:0.6rem;">
+                        <div style="width:34px;height:34px;background:linear-gradient(135deg,var(--gold),#b78832);border-radius:50%;display:flex;align-items:center;justify-content:center;color:var(--plum);font-weight:900;font-family:'Playfair Display',serif;">
+                            @(item.BuyerName?[0])
+                        </div>
+                        <strong>@item.BuyerName</strong>
+                    </div>
+                </td>
+                <td style="font-family:'Playfair Display',serif;color:var(--plum);"><em>@item.Artwork?.Title</em></td>
+                <td>@item.Artwork?.Artist?.FullName</td>
+                <td>@item.SaleDate.ToString("dd MMM yyyy")</td>
+                <td><span class="price-tag">@item.SalePrice.ToString("N0") ₺</span></td>
+                <td style="text-align:right;">
+                    <a asp-action="Edit" asp-route-id="@item.SaleId" class="btn-action btn-edit"><i class="bi bi-pencil"></i></a>
+                    <a asp-action="Delete" asp-route-id="@item.SaleId" class="btn-action btn-del"><i class="bi bi-trash"></i></a>
+                </td>
+            </tr>
+        }
+    </tbody>
+</table>

@@ -1,0 +1,39 @@
+@model List<Car>
+@{
+    ViewData["Title"] = "En Pahali Araclar";
+}
+
+<div class="page-section">
+    <h2><i class="bi bi-trophy-fill"></i> En Pahali Araclar</h2>
+    <a asp-controller="Reports" asp-action="Index" class="btn-ghost" style="background:var(--steel);color:white;border-color:var(--steel);">
+        <i class="bi bi-arrow-left"></i> Geri Don
+    </a>
+</div>
+
+<table class="table-elite">
+    <thead>
+        <tr>
+            <th style="width:120px;">Logo</th>
+            <th>Marka</th>
+            <th>Model</th>
+            <th>Gunluk Fiyat</th>
+        </tr>
+    </thead>
+    <tbody>
+        @foreach (var item in Model)
+        {
+            <tr>
+                <td>
+                    <partial name="_BrandLogo" model="@item.Brand?.BrandName"
+                             view-data='new ViewDataDictionary(ViewData) { ["size"] = "lg" }' />
+                </td>
+                <td><strong style="color:var(--text-dark);">@item.Brand?.BrandName</strong></td>
+                <td>
+                    <i class="bi bi-car-front" style="color:var(--burn);"></i>
+                    <strong style="margin-left:0.4rem;">@item.Model</strong>
+                </td>
+                <td><span class="price-tag">@item.DailyPrice.ToString("N0") TL</span></td>
+            </tr>
+        }
+    </tbody>
+</table>

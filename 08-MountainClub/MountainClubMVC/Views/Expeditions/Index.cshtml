@@ -1,0 +1,65 @@
+@model IEnumerable<MountainClubMVC.Models.Expeditions>
+
+@{
+    ViewData["Title"] = "Expeditions";
+}
+
+<div class="page-card">
+    <div class="page-header">
+        <div>
+            <h2><i class="bi bi-flag-fill"></i> Kesifler</h2>
+            <p>Planlanan ve gerceklestirilen tirmanislar</p>
+        </div>
+        <a href="/Expeditions/Create" class="btn-sunset">
+            <i class="bi bi-plus-circle-fill"></i> Yeni Kesif Ekle
+        </a>
+    </div>
+
+    <div class="table-responsive">
+        <table class="data-table">
+            <thead>
+                <tr>
+                    <th>ID</th>
+                    <th>Kesif Adi</th>
+                    <th>Tarih</th>
+                    <th>Bolge</th>
+                    <th>Katilimci</th>
+                    <th style="text-align: right;">Islemler</th>
+                </tr>
+            </thead>
+            <tbody>
+                @foreach (var e in Model)
+                {
+                    <tr>
+                        <td><strong>#@e.ExpeditionId</strong></td>
+                        <td>
+                            <span class="icon-circle orange" style="width:36px;height:36px;font-size:0.9rem;">
+                                <i class="bi bi-flag-fill"></i>
+                            </span>
+                            <strong style="margin-left: 0.5rem;">@e.ExpeditionName</strong>
+                        </td>
+                        <td>
+                            <i class="bi bi-calendar3 text-muted"></i>
+                            <strong>@e.ExpeditionDate.ToString("dd MMM yyyy")</strong>
+                        </td>
+                        <td><i class="bi bi-geo-alt text-muted"></i> @e.Region</td>
+                        <td>
+                            <span class="difficulty-badge orta">
+                                <i class="bi bi-people-fill"></i> @e.ParticipantCount kisi
+                            </span>
+                        </td>
+                        <td style="text-align: right;">
+                            <a href="/Expeditions/Edit/@e.ExpeditionId" class="btn-action-edit">
+                                <i class="bi bi-pencil"></i> Duzenle
+                            </a>
+                            <a href="/Expeditions/Delete/@e.ExpeditionId" class="btn-action-delete"
+                               onclick="return confirm('Bu kesifi silmek istediginize emin misiniz?')">
+                                <i class="bi bi-trash"></i> Sil
+                            </a>
+                        </td>
+                    </tr>
+                }
+            </tbody>
+        </table>
+    </div>
+</div>

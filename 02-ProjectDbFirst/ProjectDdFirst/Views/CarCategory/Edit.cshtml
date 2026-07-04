@@ -1,0 +1,20 @@
+﻿@model ProjectDdFirst.Models.CarCategory
+
+<h2>Kategori Güncelle</h2>
+
+<form method="post">
+
+    <input type="hidden" asp-for="CategoryId" />
+
+    <div class="mb-3">
+        <label>Kategori Adı</label>
+
+        <input asp-for="CategoryName"
+               class="form-control" />
+    </div>
+
+    <button class="btn btn-primary">
+        Güncelle
+    </button>
+
+</form>

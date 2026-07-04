@@ -1,0 +1,41 @@
+﻿@page
+@model RazorProject.Pages.Muayeneler.CreateModel
+
+<h2>Yeni Muayene Ekle</h2>
+
+@if (!string.IsNullOrEmpty(Model.errorMessage))
+{
+    <div class="alert alert-danger">@Model.errorMessage</div>
+}
+
+@if (!string.IsNullOrEmpty(Model.successMessage))
+{
+    <div class="alert alert-success">@Model.successMessage</div>
+}
+
+<form method="post">
+
+    <div class="mb-3">
+        <label>Hayvan ID</label>
+        <input class="form-control" name="HayvanId" />
+    </div>
+
+    <div class="mb-3">
+        <label>Muayene Tarihi</label>
+        <input class="form-control" type="date" name="MuayeneTarihi" />
+    </div>
+
+    <div class="mb-3">
+        <label>Şikayet</label>
+        <input class="form-control" name="Sikayet" />
+    </div>
+
+    <div class="mb-3">
+        <label>Tedavi</label>
+        <input class="form-control" name="Tedavi" />
+    </div>
+
+    <button class="btn btn-success">Kaydet</button>
+    <a class="btn btn-secondary" href="/Muayeneler/Index">Geri</a>
+
+</form>

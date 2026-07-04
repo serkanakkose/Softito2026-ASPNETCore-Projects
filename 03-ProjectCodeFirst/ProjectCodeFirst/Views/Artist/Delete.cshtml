@@ -1,0 +1,32 @@
+@model Artist
+
+@{ ViewData["Title"] = "Sanatçı Sil"; }
+
+<div class="page-section">
+    <h2 style="color:#dc2626;"><i class="bi bi-exclamation-triangle-fill"></i> Sanatçı Sil</h2>
+</div>
+
+<div class="card-elite">
+    <p>Bu sanatçıyı silmek istediğinize emin misiniz?</p>
+    <dl>
+        <dt>Ad Soyad</dt><dd><strong style="font-family:'Playfair Display',serif;">@Model.FullName</strong></dd>
+        <dt>Milliyet</dt><dd>@Model.Nationality</dd>
+        <dt>Doğum Yılı</dt><dd>@Model.BirthYear</dd>
+        <dt>Eser Sayısı</dt><dd><span class="badge-cat">@Model.Artworks.Count</span></dd>
+    </dl>
+
+    @if (Model.Artworks.Count > 0)
+    {
+        <div class="alert alert-warning">
+            <i class="bi bi-exclamation-triangle"></i> Bu sanatçının eserleri var. Silme işlemi engellenebilir.
+        </div>
+    }
+
+    <form method="post">
+        <input type="hidden" asp-for="ArtistId" />
+        <button type="submit" class="btn-action btn-del" style="padding:0.7rem 1.4rem;font-size:0.9rem;">
+            <i class="bi bi-trash"></i> Evet, Sil
+        </button>
+        <a asp-action="Index" class="btn-ghost" style="color:var(--plum);border-color:var(--amethyst);">İptal</a>
+    </form>
+</div>

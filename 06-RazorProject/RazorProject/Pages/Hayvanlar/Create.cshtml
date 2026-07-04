@@ -1,0 +1,46 @@
+﻿@page
+@model RazorProject.Pages.Hayvanlar.CreateModel
+
+<h2>Yeni Hayvan Ekle</h2>
+
+@if (!string.IsNullOrEmpty(Model.errorMessage))
+{
+    <div class="alert alert-danger">@Model.errorMessage</div>
+}
+
+@if (!string.IsNullOrEmpty(Model.successMessage))
+{
+    <div class="alert alert-success">@Model.successMessage</div>
+}
+
+<form method="post">
+
+    <div class="mb-3">
+        <label>Sahip ID</label>
+        <input class="form-control" name="SahipId" />
+    </div>
+
+    <div class="mb-3">
+        <label>Hayvan Adı</label>
+        <input class="form-control" name="HayvanAdi" />
+    </div>
+
+    <div class="mb-3">
+        <label>Tür</label>
+        <input class="form-control" name="Tur" />
+    </div>
+
+    <div class="mb-3">
+        <label>Cins</label>
+        <input class="form-control" name="Cins" />
+    </div>
+
+    <div class="mb-3">
+        <label>Yaş</label>
+        <input class="form-control" name="Yas" type="number" />
+    </div>
+
+    <button class="btn btn-success">Kaydet</button>
+    <a class="btn btn-secondary" href="/Hayvanlar/Index">Geri</a>
+
+</form>

@@ -1,0 +1,58 @@
+@model List<ProjectDdFirst.Models.Customer>
+
+@{
+    ViewData["Title"] = "Musteriler";
+}
+
+<div class="page-section">
+    <h2><i class="bi bi-people-fill"></i> Musteri Listesi</h2>
+    <a asp-action="Create" class="btn-burn">
+        <i class="bi bi-person-plus-fill"></i> Yeni Musteri
+    </a>
+</div>
+
+<div class="card-elite mb-3">
+    <form method="get" class="d-flex gap-2">
+        <input type="text" name="searchString" value="@ViewBag.CurrentFilter"
+               class="form-control" placeholder="Isim, soyisim veya email ara..." />
+        <button class="btn-burn"><i class="bi bi-search"></i> Ara</button>
+    </form>
+</div>
+
+<table class="table-elite">
+    <thead>
+        <tr>
+            <th>ID</th>
+            <th>Ad Soyad</th>
+            <th>Email</th>
+            <th>Telefon</th>
+            <th style="text-align:right;">Islemler</th>
+        </tr>
+    </thead>
+    <tbody>
+        @foreach (var item in Model)
+        {
+            <tr>
+                <td><strong>#@item.CustomerId</strong></td>
+                <td>
+                    <div style="display:inline-flex;align-items:center;gap:0.6rem;">
+                        <div style="width:36px;height:36px;background:linear-gradient(135deg,var(--burn),var(--fire));border-radius:50%;display:flex;align-items:center;justify-content:center;color:white;font-weight:700;font-size:0.85rem;">
+                            @item.FirstName?[0]
+                        </div>
+                        <strong>@item.FirstName @item.LastName</strong>
+                    </div>
+                </td>
+                <td><i class="bi bi-envelope text-muted"></i> @item.Email</td>
+                <td><i class="bi bi-telephone text-muted"></i> @item.Phone</td>
+                <td style="text-align:right;">
+                    <a asp-action="Edit" asp-route-id="@item.CustomerId" class="btn-action btn-edit">
+                        <i class="bi bi-pencil"></i> Duzenle
+                    </a>
+                    <a asp-action="Delete" asp-route-id="@item.CustomerId" class="btn-action btn-del">
+                        <i class="bi bi-trash"></i> Sil
+                    </a>
+                </td>
+            </tr>
+        }
+    </tbody>
+</table>

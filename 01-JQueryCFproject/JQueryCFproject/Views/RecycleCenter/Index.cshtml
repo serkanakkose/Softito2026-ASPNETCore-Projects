@@ -1,0 +1,77 @@
+@{
+    ViewData["Title"] = "Geri Donusum Merkezleri";
+    Layout = "~/Views/Shared/_Layout.cshtml";
+}
+
+<div class="eco-card">
+    <div class="eco-card-header">
+        <h2><i class="bi bi-building-fill"></i> Geri Donusum Merkezleri</h2>
+        <button class="btn-eco-primary" id="btnAddCenter">
+            <i class="bi bi-plus-circle"></i> Yeni Merkez
+        </button>
+    </div>
+
+    <table class="eco-table">
+        <thead>
+            <tr>
+                <th>Merkez ID</th>
+                <th>Merkez Adi</th>
+                <th>Konum</th>
+                <th>Gunluk Kapasite</th>
+                <th style="text-align:right;">Islemler</th>
+            </tr>
+        </thead>
+        <tbody id="table_data"></tbody>
+    </table>
+</div>
+
+<!-- MODAL -->
+<div class="modal fade" id="CenterModal" tabindex="-1" aria-hidden="true">
+    <div class="modal-dialog">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h5 class="modal-title" id="centerHeading">Yeni Geri Donusum Merkezi</h5>
+                <button type="button" class="btn-close" data-bs-dismiss="modal"></button>
+            </div>
+            <div class="modal-body">
+                <form id="centerForm">
+                    <div class="form-group mb-3" id="divCenterId">
+                        <label class="form-label">Merkez ID</label>
+                        <input type="text" class="form-control" id="CenterId" disabled />
+                    </div>
+                    <div class="form-group mb-3">
+                        <label class="form-label"><i class="bi bi-building"></i> Merkez Adi</label>
+                        <input type="text" placeholder="Merkez adini girin" class="form-control" id="CenterName" autocomplete="off" />
+                    </div>
+                    <div class="form-group mb-3">
+                        <label class="form-label"><i class="bi bi-geo-alt"></i> Konum / Adres</label>
+                        <input type="text" placeholder="Sehir, Ilce" class="form-control" id="Location" autocomplete="off" />
+                    </div>
+                    <div class="form-group mb-3">
+                        <label class="form-label"><i class="bi bi-speedometer2"></i> Gunluk Kapasite (kg)</label>
+                        <input type="number" placeholder="Ornek: 1500" class="form-control" id="DailyCapacityKg" autocomplete="off" />
+                    </div>
+                </form>
+            </div>
+            <div class="modal-footer border-top-0">
+                <button class="btn-eco-primary" onclick="AddCenter();" id="AddCenter">
+                    <i class="bi bi-check-lg"></i> Kaydet
+                </button>
+                <button class="btn-eco-primary" onclick="UpdateCenter();" style="display:none" id="btnUpdate">
+                    <i class="bi bi-arrow-clockwise"></i> Guncelle
+                </button>
+                <button class="btn btn-secondary" data-bs-dismiss="modal">Kapat</button>
+            </div>
+        </div>
+    </div>
+</div>
+
+<div>
+    <input type="hidden" id="urlCenterData" value="@Url.Action("CenterList", "RecycleCenter")" />
+    <input type="hidden" id="urlAddCenter" value="@Url.Action("AddCenter", "RecycleCenter")" />
+</div>
+
+@section Scripts {
+    <script src="~/lib/jquery/dist/jquery.min.js"></script>
+    <script src="~/js/recycleCenter.js"></script>
+}

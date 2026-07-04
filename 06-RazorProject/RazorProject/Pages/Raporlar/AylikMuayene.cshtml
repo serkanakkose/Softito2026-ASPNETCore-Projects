@@ -1,0 +1,80 @@
+@page
+@model RazorProject.Pages.Raporlar.AylikMuayeneModel
+@{
+    ViewData["Title"] = "Aylik Muayene Trendi";
+}
+
+<div class="pet-page-header">
+    <h2><i class="bi bi-graph-up-arrow"></i> Aylik Muayene Trendi</h2>
+    <a href="/Raporlar/Index" class="btn-pet" style="background:linear-gradient(135deg,#9ca3af,#6b7280);">
+        <i class="bi bi-arrow-left"></i> Raporlar
+    </a>
+</div>
+
+<!-- BAR CHART -->
+<div class="pet-card mb-4">
+    <h4 style="color:var(--text-dark);margin:0 0 0.5rem;font-weight:700;">
+        <i class="bi bi-bar-chart-line-fill" style="color:var(--teal);"></i>
+        Son 12 Ay
+    </h4>
+    <p style="color:var(--text-light);margin-bottom:1.5rem;">
+        Toplam <strong style="color:var(--primary);">@Model.Toplam</strong> muayene
+    </p>
+
+    @if (Model.Liste.Count == 0)
+    {
+        <p style="color:var(--text-light);text-align:center;padding:2rem;">Son 12 ayda muayene kaydi yok.</p>
+    }
+    else
+    {
+        <div style="display:flex;align-items:flex-end;gap:0.5rem;height:240px;border-bottom:2px solid var(--peach);padding-bottom:0.5rem;">
+            @foreach (var row in Model.Liste)
+            {
+                double pct = Model.MaxAdet > 0 ? (row.Adet * 100.0 / Model.MaxAdet) : 0;
+                <div style="flex:1;display:flex;flex-direction:column;align-items:center;gap:0.4rem;height:100%;justify-content:flex-end;">
+                    <small style="font-weight:800;color:var(--text-dark);font-size:0.85rem;">@row.Adet</small>
+                    <div style="width:100%;background:linear-gradient(180deg,var(--primary),var(--rose));border-radius:8px 8px 0 0;height:@pct.ToString("F1")%;min-height:6px;transition:height 0.8s;"
+                         title="@row.AyAdi @row.Yil"></div>
+                    <small style="color:var(--text-light);font-size:0.72rem;letter-spacing:1px;">@row.AyAdi</small>
+                </div>
+            }
+        </div>
+    }
+</div>
+
+<!-- TABLO -->
+<div class="pet-card">
+    <h4 style="color:var(--text-dark);margin:0 0 1rem;font-weight:700;">
+        <i class="bi bi-table" style="color:var(--primary);"></i> Detaylar
+    </h4>
+    <table class="pet-table">
+        <thead>
+            <tr>
+                <th>Donem</th>
+                <th>Muayene Sayisi</th>
+                <th style="width:50%;">Yogunluk</th>
+            </tr>
+        </thead>
+        <tbody>
+            @foreach (var row in Model.Liste)
+            {
+                double pct = Model.MaxAdet > 0 ? (row.Adet * 100.0 / Model.MaxAdet) : 0;
+                <tr>
+                    <td>
+                        <strong style="color:var(--text-dark);">@row.AyAdi @row.Yil</strong>
+                    </td>
+                    <td>
+                        <span style="background:linear-gradient(135deg,var(--primary),var(--rose));color:white;padding:0.3rem 0.8rem;border-radius:20px;font-weight:700;">
+                            <i class="bi bi-clipboard2-pulse"></i> @row.Adet
+                        </span>
+                    </td>
+                    <td>
+                        <div style="background:var(--warm);height:10px;border-radius:5px;overflow:hidden;">
+                            <div style="background:linear-gradient(90deg,var(--primary),var(--rose));height:100%;width:@pct.ToString("F2")%;transition:width 0.6s;"></div>
+                        </div>
+                    </td>
+                </tr>
+            }
+        </tbody>
+    </table>
+</div>

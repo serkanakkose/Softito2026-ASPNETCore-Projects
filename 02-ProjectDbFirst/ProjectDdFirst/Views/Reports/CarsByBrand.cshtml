@@ -1,0 +1,43 @@
+@{
+    ViewData["Title"] = "Marka Bazli Arac Sayilari";
+    int count = 1;
+}
+
+<div class="page-section">
+    <h2><i class="bi bi-bar-chart-fill"></i> Marka Bazli Arac Sayilari</h2>
+    <a asp-controller="Reports" asp-action="Index" class="btn-ghost" style="background:var(--steel);color:white;border-color:var(--steel);">
+        <i class="bi bi-arrow-left"></i> Geri Don
+    </a>
+</div>
+
+<table class="table-elite">
+    <thead>
+        <tr>
+            <th>#</th>
+            <th style="width:120px;">Logo</th>
+            <th>Marka</th>
+            <th>Arac Sayisi</th>
+        </tr>
+    </thead>
+    <tbody>
+        @foreach (var item in ViewBag.Values)
+        {
+            <tr>
+                <td><strong>@count</strong></td>
+                <td>
+                    <partial name="_BrandLogo" model="@((string)item.BrandName)"
+                             view-data='new ViewDataDictionary(ViewData) { ["size"] = "lg" }' />
+                </td>
+                <td>
+                    <strong style="font-size:1.05rem;color:var(--text-dark);">@item.BrandName</strong>
+                </td>
+                <td>
+                    <span style="background:var(--burn);color:white;padding:0.3rem 0.9rem;border-radius:4px;font-size:0.9rem;font-weight:700;">
+                        <i class="bi bi-car-front-fill"></i> @item.CarCount arac
+                    </span>
+                </td>
+            </tr>
+            count++;
+        }
+    </tbody>
+</table>

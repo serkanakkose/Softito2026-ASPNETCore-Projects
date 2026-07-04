@@ -1,0 +1,36 @@
+﻿@page
+@model RazorProject.Pages.Sahipler.CreateModel
+
+<h2>Yeni Sahip Ekle</h2>
+
+@if (!string.IsNullOrEmpty(Model.errorMessage))
+{
+    <div class="alert alert-danger">@Model.errorMessage</div>
+}
+
+@if (!string.IsNullOrEmpty(Model.successMessage))
+{
+    <div class="alert alert-success">@Model.successMessage</div>
+}
+
+<form method="post">
+
+    <div class="mb-3">
+        <label>Ad Soyad</label>
+        <input class="form-control" name="AdSoyad" />
+    </div>
+
+    <div class="mb-3">
+        <label>Telefon</label>
+        <input class="form-control" name="Telefon" />
+    </div>
+
+    <div class="mb-3">
+        <label>Adres</label>
+        <input class="form-control" name="Adres" />
+    </div>
+
+    <button class="btn btn-success">Kaydet</button>
+    <a class="btn btn-secondary" href="/Sahipler/Index">Geri</a>
+
+</form>

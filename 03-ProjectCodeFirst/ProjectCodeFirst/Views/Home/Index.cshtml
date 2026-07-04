@@ -1,0 +1,158 @@
+@{
+    ViewData["Title"] = "Dashboard";
+}
+
+<div class="hero">
+    <div class="hero-slides">
+        <div class="hero-slide active" style="background-image: url('https://images.unsplash.com/photo-1544967082-d9d25d867d66?w=1920&q=85');"></div>
+        <div class="hero-slide"        style="background-image: url('https://images.unsplash.com/photo-1499781350541-7783f6c6a0c8?w=1920&q=85');"></div>
+        <div class="hero-slide"        style="background-image: url('https://images.unsplash.com/photo-1531058020387-3be344556be6?w=1920&q=85');"></div>
+        <div class="hero-slide"        style="background-image: url('https://images.unsplash.com/photo-1552083375-1447ce886485?w=1920&q=85');"></div>
+    </div>
+
+    <div class="hero-overlay"></div>
+
+    <div class="hero-content">
+        <span class="tag"><i class="bi bi-stars"></i> Curated Collection</span>
+        <h1>Sanat, <span>ruhu besleyendir</span></h1>
+        <p>Empresyonizmden Sürrealizme, ustaların en değerli eserlerini tek çatı altında keşfedin.</p>
+        <div style="display: flex; gap: 1rem;">
+            <a href="/Artwork/Index" class="btn-gold"><i class="bi bi-image-fill"></i> Eserleri Gör</a>
+            <a href="/Exhibition/Index" class="btn-ghost"><i class="bi bi-easel-fill"></i> Sergiler</a>
+        </div>
+    </div>
+
+    <div class="hero-stats">
+        <div class="hero-stat">
+            <h3>@ViewBag.ArtworkCount</h3>
+            <span>Eser</span>
+        </div>
+        <div class="hero-stat">
+            <h3>@ViewBag.ArtistCount</h3>
+            <span>Sanatçı</span>
+        </div>
+        <div class="hero-stat">
+            <h3>@ViewBag.SaleCount</h3>
+            <span>Satış</span>
+        </div>
+    </div>
+</div>
+
+<!-- STAT CARDS -->
+<div class="row g-3 mb-4">
+    <div class="col-md-2 col-sm-6">
+        <div class="stat-card artworks">
+            <div class="icon"><i class="bi bi-image-fill"></i></div>
+            <h3>@ViewBag.ArtworkCount</h3>
+            <div class="label">Toplam Eser</div>
+        </div>
+    </div>
+    <div class="col-md-2 col-sm-6">
+        <div class="stat-card artists">
+            <div class="icon"><i class="bi bi-person-vcard-fill"></i></div>
+            <h3>@ViewBag.ArtistCount</h3>
+            <div class="label">Sanatçı</div>
+        </div>
+    </div>
+    <div class="col-md-2 col-sm-6">
+        <div class="stat-card categories">
+            <div class="icon"><i class="bi bi-tags-fill"></i></div>
+            <h3>@ViewBag.CategoryCount</h3>
+            <div class="label">Akım</div>
+        </div>
+    </div>
+    <div class="col-md-2 col-sm-6">
+        <div class="stat-card exhibitions">
+            <div class="icon"><i class="bi bi-easel-fill"></i></div>
+            <h3>@ViewBag.ExhibitionCount</h3>
+            <div class="label">Sergi</div>
+        </div>
+    </div>
+    <div class="col-md-2 col-sm-6">
+        <div class="stat-card sales">
+            <div class="icon"><i class="bi bi-cash-coin"></i></div>
+            <h3>@ViewBag.SaleCount</h3>
+            <div class="label">Satış</div>
+        </div>
+    </div>
+    <div class="col-md-2 col-sm-6">
+        <div class="stat-card revenue">
+            <div class="icon"><i class="bi bi-graph-up-arrow"></i></div>
+            <h3>@(((decimal)ViewBag.TotalRevenue / 1_000_000m).ToString("N1"))M</h3>
+            <div class="label">Toplam Gelir</div>
+        </div>
+    </div>
+</div>
+
+<div class="row g-4">
+    <div class="col-md-6">
+        <div class="card-elite h-100">
+            <div class="card-elite-header">
+                <h4><i class="bi bi-trophy-fill"></i> En Değerli 3 Eser</h4>
+                <a href="/Reports/MostExpensiveArtworks" class="btn-gold" style="font-size: 0.72rem; padding: 0.5rem 1rem;">Tümü</a>
+            </div>
+            @foreach (var art in (List<Artwork>)ViewBag.TopArtworks)
+            {
+                <div class="d-flex align-items-center gap-3 mb-3 pb-3" style="border-bottom: 1px solid #ececec;">
+                    <div class="artwork-thumb">
+                        @if (!string.IsNullOrEmpty(art.ImageUrl))
+                        {
+                            <img src="@art.ImageUrl" alt="@art.Title" />
+                        }
+                        else
+                        {
+                            <span class="placeholder"><i class="bi bi-palette"></i></span>
+                        }
+                    </div>
+                    <div class="flex-grow-1">
+                        <h6 style="margin:0;font-weight:700;color:var(--plum);font-family:'Playfair Display',serif;">@art.Title</h6>
+                        <small class="text-muted"><i class="bi bi-person"></i> @art.Artist?.FullName · @art.Year</small>
+                    </div>
+                    <span class="price-tag">@art.EstimatedPrice.ToString("N0") ₺</span>
+                </div>
+            }
+        </div>
+    </div>
+
+    <div class="col-md-6">
+        <div class="card-elite h-100">
+            <div class="card-elite-header">
+                <h4><i class="bi bi-clock-history"></i> Son Satışlar</h4>
+                <a href="/Sale/Index" class="btn-gold" style="font-size: 0.72rem; padding: 0.5rem 1rem;">Tümü</a>
+            </div>
+            @foreach (var s in (List<Sale>)ViewBag.LatestSales)
+            {
+                <div class="d-flex align-items-center gap-3 mb-3 pb-3" style="border-bottom: 1px solid #ececec;">
+                    <div style="width:44px;height:44px;background:linear-gradient(135deg,var(--gold),#b78832);border-radius:50%;display:flex;align-items:center;justify-content:center;color:var(--plum);font-weight:900;flex-shrink:0;font-family:'Playfair Display',serif;">
+                        @(s.BuyerName?[0])
+                    </div>
+                    <div class="flex-grow-1">
+                        <h6 style="margin:0;font-weight:700;color:var(--plum);">@s.BuyerName</h6>
+                        <small class="text-muted">
+                            <i class="bi bi-palette2"></i> @s.Artwork?.Title · @s.Artwork?.Artist?.FullName
+                        </small>
+                    </div>
+                    <div class="text-end">
+                        <span class="price-tag">@s.SalePrice.ToString("N0") ₺</span>
+                        <div><small class="text-muted">@s.SaleDate.ToString("dd MMM yyyy")</small></div>
+                    </div>
+                </div>
+            }
+        </div>
+    </div>
+</div>
+
+@section Scripts {
+    <script>
+        (function () {
+            const slides = document.querySelectorAll('.hero-slide');
+            let i = 0;
+            function go(n) {
+                slides[i].classList.remove('active');
+                i = n;
+                slides[i].classList.add('active');
+            }
+            setInterval(() => go((i+1) % slides.length), 5500);
+        })();
+    </script>
+}

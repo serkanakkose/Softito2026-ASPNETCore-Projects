@@ -1,0 +1,74 @@
+@model List<Reservation>
+@{
+    ViewData["Title"] = "Rezervasyonlar";
+}
+
+<div class="luxe-page-header">
+    <div>
+        <h2><i class="bi bi-calendar-check-fill"></i> Rezervasyonlar</h2>
+        <small>Tum rezervasyon kayitlari</small>
+    </div>
+    <a asp-action="Create" class="btn-gold">
+        <i class="bi bi-plus-circle-fill"></i> Yeni Rezervasyon
+    </a>
+</div>
+
+<table class="luxe-table">
+    <thead>
+        <tr>
+            <th>ID</th>
+            <th>Misafir</th>
+            <th>Oda</th>
+            <th>Giris</th>
+            <th>Cikis</th>
+            <th>Toplam</th>
+            <th>Durum</th>
+            <th style="text-align:right;">Islemler</th>
+        </tr>
+    </thead>
+    <tbody>
+        @foreach (var item in Model)
+        {
+            <tr>
+                <td><strong style="color:var(--gold);">#@item.ReservationId</strong></td>
+                <td>
+                    <i class="bi bi-person-fill" style="color:var(--gold);"></i>
+                    <strong>@item.Customer?.FirstName @item.Customer?.LastName</strong>
+                </td>
+                <td>
+                    <span class="room-badge suite">@item.Room?.RoomNumber</span>
+                    <small style="color:var(--text-light);">@item.Room?.RoomType</small>
+                </td>
+                <td><i class="bi bi-arrow-down-circle text-muted"></i> @item.CheckInDate.ToString("dd MMM yyyy")</td>
+                <td><i class="bi bi-arrow-up-circle text-muted"></i> @item.CheckOutDate.ToString("dd MMM yyyy")</td>
+                <td>
+                    <strong style="color:var(--navy);font-family:'Playfair Display',serif;font-size:1.05rem;">
+                        @item.TotalPrice.ToString("C0")
+                    </strong>
+                </td>
+                <td>
+                    @if (item.IsCancelled)
+                    {
+                        <span class="room-badge" style="background:#fee2e2;color:#991b1b;">
+                            <i class="bi bi-x-circle-fill"></i> Iptal
+                        </span>
+                    }
+                    else
+                    {
+                        <span class="room-badge" style="background:#dcfce7;color:#15803d;">
+                            <i class="bi bi-check-circle-fill"></i> Aktif
+                        </span>
+                    }
+                </td>
+                <td style="text-align:right;">
+                    <a asp-action="Edit" asp-route-id="@item.ReservationId" class="btn-action-warn">
+                        <i class="bi bi-pencil"></i> Duzenle
+                    </a>
+                    <a asp-action="Delete" asp-route-id="@item.ReservationId" class="btn-action-del">
+                        <i class="bi bi-trash"></i> Sil
+                    </a>
+                </td>
+            </tr>
+        }
+    </tbody>
+</table>

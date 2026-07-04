@@ -1,0 +1,38 @@
+@model DpperProjectMVC.Models.ProjectModel
+
+@{
+    ViewData["Title"] = (Model != null && Model.ProjectId > 0) ? "Proje Guncelle" : "Yeni Proje";
+}
+
+<div class="topbar">
+    <div>
+        <h2 class="topbar-title">
+            <i class="bi bi-folder-plus" style="color: var(--pink);"></i>
+            @ViewData["Title"]
+        </h2>
+        <p class="topbar-subtitle">Proje bilgilerini doldurun</p>
+    </div>
+    <a class="btn btn-soft-secondary" href="/Project/Index">
+        <i class="bi bi-arrow-left"></i> Geri Don
+    </a>
+</div>
+
+<div class="card-soft form-soft" style="max-width: 600px;">
+    <form method="post">
+        <input type="hidden" asp-for="ProjectId" />
+
+        <div class="mb-3">
+            <label class="form-label"><i class="bi bi-folder"></i> Proje Adi</label>
+            <input type="text" class="form-control" asp-for="ProjectName" placeholder="Ornek: E-Ticaret Sitesi" />
+        </div>
+
+        <div class="mb-4">
+            <label class="form-label"><i class="bi bi-card-text"></i> Aciklama</label>
+            <textarea class="form-control" rows="4" asp-for="Description" placeholder="Proje hakkinda kisa aciklama..."></textarea>
+        </div>
+
+        <button type="submit" class="btn btn-soft-primary">
+            <i class="bi bi-check-lg"></i> Kaydet
+        </button>
+    </form>
+</div>

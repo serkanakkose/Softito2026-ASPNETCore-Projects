@@ -1,0 +1,66 @@
+@model List<Artwork>
+
+@{
+    ViewData["Title"] = "Eserler";
+}
+
+<div class="page-section">
+    <h2><i class="bi bi-image-fill"></i> Eserler</h2>
+    <a asp-action="Create" class="btn-gold"><i class="bi bi-plus-circle"></i> Yeni Eser</a>
+</div>
+
+<div class="card-elite mb-3">
+    <form method="get" class="d-flex gap-2">
+        <input type="text" name="searchString" value="@ViewBag.CurrentFilter"
+               class="form-control" placeholder="Eser adı ara..." />
+        <button class="btn-gold"><i class="bi bi-search"></i> Ara</button>
+    </form>
+</div>
+
+<table class="table-elite">
+    <thead>
+        <tr>
+            <th style="width:100px;">Görsel</th>
+            <th>Eser</th>
+            <th>Sanatçı</th>
+            <th>Akım</th>
+            <th>Yıl</th>
+            <th>Tahmini Değer</th>
+            <th style="text-align:right;">İşlemler</th>
+        </tr>
+    </thead>
+    <tbody>
+        @foreach (var item in Model)
+        {
+            <tr>
+                <td>
+                    <div class="artwork-thumb">
+                        @if (!string.IsNullOrEmpty(item.ImageUrl))
+                        {
+                            <img src="@item.ImageUrl" alt="@item.Title" />
+                        }
+                        else
+                        {
+                            <span class="placeholder"><i class="bi bi-palette"></i></span>
+                        }
+                    </div>
+                </td>
+                <td>
+                    <strong style="font-family:'Playfair Display',serif;color:var(--plum);font-size:1.05rem;">@item.Title</strong>
+                    @if (!string.IsNullOrEmpty(item.Medium))
+                    {
+                        <br /><small class="text-muted">@item.Medium</small>
+                    }
+                </td>
+                <td>@item.Artist?.FullName</td>
+                <td><span class="badge-cat">@item.Category?.Name</span></td>
+                <td>@item.Year</td>
+                <td><span class="price-tag">@item.EstimatedPrice.ToString("N0") ₺</span></td>
+                <td style="text-align:right;">
+                    <a asp-action="Edit" asp-route-id="@item.ArtworkId" class="btn-action btn-edit"><i class="bi bi-pencil"></i></a>
+                    <a asp-action="Delete" asp-route-id="@item.ArtworkId" class="btn-action btn-del"><i class="bi bi-trash"></i></a>
+                </td>
+            </tr>
+        }
+    </tbody>
+</table>

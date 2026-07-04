@@ -1,0 +1,20 @@
+@model Reservation
+@{
+    ViewData["Title"] = "Rezervasyon Sil";
+}
+
+<h2>Rezervasyon Sil</h2>
+
+<form method="post">
+    <input type="hidden" asp-for="ReservationId" />
+
+    <div class="alert alert-danger">
+        <p><b>@Model.Customer?.FirstName @Model.Customer?.LastName</b> — @Model.Room?.RoomNumber</p>
+        <p>@Model.CheckInDate.ToShortDateString() → @Model.CheckOutDate.ToShortDateString()</p>
+        <p>Toplam: @Model.TotalPrice.ToString("C")</p>
+        Silinsin mi?
+    </div>
+
+    <button class="btn btn-danger">Sil</button>
+    <a asp-action="Index" class="btn btn-secondary">İptal</a>
+</form>

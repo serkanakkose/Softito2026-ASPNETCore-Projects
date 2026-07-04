@@ -1,0 +1,66 @@
+@{
+    ViewData["Title"] = "Raporlar";
+}
+
+<h2><i class="bi bi-file-earmark-bar-graph"></i> Raporlar</h2>
+
+<div class="row g-3 mb-4">
+    <div class="col-md-3">
+        <div class="card-stat" style="--c:#2563eb;">
+            <div class="lbl">Toplam Rezervasyon</div>
+            <div class="num">@ViewBag.ReservationCount</div>
+        </div>
+    </div>
+    <div class="col-md-3">
+        <div class="card-stat" style="--c:#f97316;">
+            <div class="lbl">Oda Sayısı</div>
+            <div class="num">@ViewBag.RoomCount</div>
+        </div>
+    </div>
+    <div class="col-md-3">
+        <div class="card-stat" style="--c:#059669;">
+            <div class="lbl">Kullanıcı Sayısı</div>
+            <div class="num">@ViewBag.UserCount</div>
+        </div>
+    </div>
+    <div class="col-md-3">
+        <div class="card-stat" style="--c:#d97706;">
+            <div class="lbl">Toplam Gelir</div>
+            <div class="num" style="font-size:1.5rem;">@(((decimal)ViewBag.TotalRevenue).ToString("C"))</div>
+        </div>
+    </div>
+</div>
+
+<div class="row g-3">
+    <div class="col-md-6">
+        <div class="card-stat" style="--c:#059669; text-align:center;">
+            <i class="bi bi-file-earmark-excel-fill" style="font-size:4rem; color:#059669;"></i>
+            <h4 class="mt-2 fw-bold">Excel Raporu</h4>
+            <p class="text-muted">Tüm rezervasyonları detaylı Excel formatında indir.</p>
+            <a asp-action="ReservationsExcel" class="btn btn-success btn-lg">
+                <i class="bi bi-download"></i> Excel İndir (.xlsx)
+            </a>
+        </div>
+    </div>
+    <div class="col-md-6">
+        <div class="card-stat" style="--c:#dc2626; text-align:center;">
+            <i class="bi bi-file-earmark-pdf-fill" style="font-size:4rem; color:#dc2626;"></i>
+            <h4 class="mt-2 fw-bold">PDF Raporu</h4>
+            <p class="text-muted">Tüm rezervasyonları yazdırılabilir PDF olarak indir.</p>
+            <a asp-action="ReservationsPdf" class="btn btn-danger btn-lg">
+                <i class="bi bi-download"></i> PDF İndir (.pdf)
+            </a>
+        </div>
+    </div>
+</div>
+
+<div class="alert alert-info mt-4">
+    <i class="bi bi-info-circle"></i>
+    <strong>Cross-cutting concerns aktif:</strong>
+    <ul class="mb-0 mt-2 small">
+        <li><strong>Logging</strong>: Tüm rapor çıktıları Serilog ile <code>Logs/app-YYYYMMDD.log</code>'a kaydediliyor.</li>
+        <li><strong>Cache</strong>: Anasayfa şubeler 5 dk memory cache, response cache 60 sn.</li>
+        <li><strong>Auth</strong>: Bu sayfa <code>[Authorize(Roles = "Admin")]</code> ile korumalı.</li>
+        <li><strong>Export</strong>: PDF (QuestPDF Community), Excel (ClosedXML).</li>
+    </ul>
+</div>

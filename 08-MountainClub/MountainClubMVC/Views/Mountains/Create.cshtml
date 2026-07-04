@@ -1,0 +1,59 @@
+@model MountainClubMVC.Models.Mountains
+
+@{
+    ViewData["Title"] = "Yeni Dag";
+}
+
+<div class="page-card form-mountain" style="max-width: 700px; margin: 0 auto;">
+    <div class="page-header">
+        <div>
+            <h2><i class="bi bi-triangle-fill"></i> Yeni Dag Ekle</h2>
+            <p>Tirmanilacak yeni bir zirve kaydet</p>
+        </div>
+        <a href="/Mountains/Index" class="btn-mountain">
+            <i class="bi bi-arrow-left"></i> Geri Don
+        </a>
+    </div>
+
+    <form asp-action="Create" method="post">
+        <div asp-validation-summary="ModelOnly" class="text-danger mb-3"></div>
+
+        <div class="mb-3">
+            <label class="form-label"><i class="bi bi-triangle"></i> Dag Adi</label>
+            <input asp-for="MountainName" class="form-control" placeholder="Ornek: Agri Dagi" />
+            <span asp-validation-for="MountainName" class="text-danger small"></span>
+        </div>
+
+        <div class="mb-3">
+            <label class="form-label"><i class="bi bi-globe"></i> Ulke</label>
+            <input asp-for="Country" class="form-control" placeholder="Ornek: Turkiye" />
+            <span asp-validation-for="Country" class="text-danger small"></span>
+        </div>
+
+        <div class="mb-3">
+            <label class="form-label"><i class="bi bi-arrow-up"></i> Yukseklik (m)</label>
+            <input asp-for="Height" class="form-control" type="number" placeholder="Ornek: 5137" />
+            <span asp-validation-for="Height" class="text-danger small"></span>
+        </div>
+
+        <div class="mb-4">
+            <label class="form-label"><i class="bi bi-bar-chart-fill"></i> Zorluk Seviyesi</label>
+            <select asp-for="DifficultyLevel" class="form-control">
+                <option value="">-- Sec --</option>
+                <option value="Orta">Orta</option>
+                <option value="Zor">Zor</option>
+                <option value="Cok Zor">Cok Zor</option>
+                <option value="Asiri Zor">Asiri Zor</option>
+            </select>
+            <span asp-validation-for="DifficultyLevel" class="text-danger small"></span>
+        </div>
+
+        <button type="submit" class="btn-sunset">
+            <i class="bi bi-check-lg"></i> Kaydet
+        </button>
+    </form>
+</div>
+
+@section Scripts {
+    @{ await Html.RenderPartialAsync("_ValidationScriptsPartial"); }
+}

@@ -1,0 +1,523 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>@ViewData["Title"] - Pati Klinik</title>
+
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet" />
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.css" rel="stylesheet" />
+
+    <style>
+        :root {
+            --primary:    #ec4899;
+            --pink:       #f9a8d4;
+            --rose:       #fb7185;
+            --orange:     #fb923c;
+            --peach:      #ffd9c0;
+            --warm:       #fff5ee;
+            --cream:      #fef9f3;
+            --teal:       #14b8a6;
+            --sky:        #38bdf8;
+            --text-dark:  #4a1d3f;
+            --text:       #6b4e60;
+            --text-light: #b08aa4;
+            --border:     #f5d5e8;
+            --shadow:     0 6px 20px rgba(236, 72, 153, 0.10);
+            --shadow-lg:  0 15px 40px rgba(236, 72, 153, 0.18);
+        }
+
+        * { box-sizing: border-box; }
+
+        body {
+            background: var(--cream);
+            color: var(--text);
+            font-family: 'Segoe UI', system-ui, sans-serif;
+            margin: 0;
+            min-height: 100vh;
+        }
+
+        /* === HEADER (Floating Header) === */
+        .pet-header {
+            background: white;
+            box-shadow: 0 4px 20px rgba(236, 72, 153, 0.08);
+            padding: 1rem 0;
+            position: sticky;
+            top: 0;
+            z-index: 100;
+            border-bottom: 3px solid var(--peach);
+        }
+
+        .pet-header-inner {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 2rem;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 1rem;
+        }
+
+        .pet-brand {
+            display: flex;
+            align-items: center;
+            gap: 0.7rem;
+            color: var(--text-dark);
+            text-decoration: none;
+            font-size: 1.3rem;
+            font-weight: 800;
+        }
+
+        .pet-brand-icon {
+            width: 48px;
+            height: 48px;
+            background: linear-gradient(135deg, var(--primary), var(--rose));
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            font-size: 1.5rem;
+            box-shadow: 0 4px 15px rgba(236, 72, 153, 0.3);
+        }
+
+        .pet-brand .sub {
+            display: block;
+            font-size: 0.7rem;
+            color: var(--primary);
+            letter-spacing: 2px;
+            text-transform: uppercase;
+            font-weight: 600;
+        }
+
+        .pet-menu {
+            list-style: none;
+            padding: 0;
+            margin: 0;
+            display: flex;
+            gap: 0.3rem;
+        }
+
+        .pet-menu a {
+            color: var(--text);
+            text-decoration: none;
+            padding: 0.6rem 1.2rem;
+            border-radius: 30px;
+            font-weight: 600;
+            transition: all 0.2s;
+            display: inline-flex;
+            align-items: center;
+            gap: 0.5rem;
+        }
+
+        .pet-menu a:hover {
+            background: var(--peach);
+            color: var(--text-dark);
+        }
+
+        .pet-menu a.active {
+            background: linear-gradient(135deg, var(--primary), var(--rose));
+            color: white;
+        }
+
+        /* === MAIN === */
+        .pet-main {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 2rem;
+        }
+
+        /* === HERO === */
+        .pet-hero {
+            position: relative;
+            min-height: 440px;
+            border-radius: 32px;
+            overflow: hidden;
+            margin-bottom: 2rem;
+            box-shadow: var(--shadow-lg);
+            display: flex;
+            align-items: center;
+        }
+
+        .pet-hero-slides { position: absolute; inset: 0; z-index: 0; }
+
+        .pet-hero-slide {
+            position: absolute;
+            inset: 0;
+            background-size: cover;
+            background-position: center;
+            opacity: 0;
+            transition: opacity 2s ease-in-out;
+        }
+
+        .pet-hero-slide.active {
+            opacity: 1;
+            animation: zoom-pet 8s ease-out forwards;
+        }
+
+        @@keyframes zoom-pet {
+            from { transform: scale(1); }
+            to   { transform: scale(1.08); }
+        }
+
+        .pet-hero-overlay {
+            position: absolute;
+            inset: 0;
+            background: linear-gradient(135deg,
+                rgba(74, 29, 63, 0.6) 0%,
+                rgba(236, 72, 153, 0.4) 50%,
+                rgba(251, 146, 60, 0.3) 100%);
+            z-index: 1;
+        }
+
+        .pet-hero-content {
+            position: relative;
+            z-index: 2;
+            padding: 3.5rem 3rem;
+            color: white;
+            max-width: 60%;
+        }
+
+        .pet-hero-tag {
+            background: white;
+            color: var(--primary);
+            padding: 0.4rem 1rem;
+            border-radius: 30px;
+            font-size: 0.75rem;
+            font-weight: 700;
+            letter-spacing: 1.5px;
+            text-transform: uppercase;
+            display: inline-block;
+            margin-bottom: 1rem;
+            box-shadow: 0 4px 15px rgba(236, 72, 153, 0.3);
+        }
+
+        .pet-hero-content h1 {
+            font-size: 2.8rem;
+            font-weight: 800;
+            margin: 0 0 1rem;
+            text-shadow: 0 2px 20px rgba(0, 0, 0, 0.3);
+            line-height: 1.1;
+        }
+
+        .pet-hero-content h1 span { color: var(--peach); }
+
+        .pet-hero-content p {
+            font-size: 1.1rem;
+            opacity: 0.95;
+            margin-bottom: 2rem;
+            text-shadow: 0 2px 10px rgba(0, 0, 0, 0.2);
+        }
+
+        /* === BUTTONS === */
+        .btn-pet {
+            background: linear-gradient(135deg, var(--primary), var(--rose));
+            color: white;
+            border: none;
+            border-radius: 30px;
+            padding: 0.7rem 1.6rem;
+            font-weight: 600;
+            text-decoration: none;
+            display: inline-flex;
+            align-items: center;
+            gap: 0.5rem;
+            transition: all 0.2s;
+            cursor: pointer;
+            box-shadow: 0 4px 15px rgba(236, 72, 153, 0.25);
+        }
+
+        .btn-pet:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 8px 25px rgba(236, 72, 153, 0.4);
+            color: white;
+        }
+
+        .btn-pet-ghost {
+            background: rgba(255, 255, 255, 0.2);
+            color: white;
+            border: 2px solid rgba(255, 255, 255, 0.4);
+            border-radius: 30px;
+            padding: 0.65rem 1.5rem;
+            font-weight: 600;
+            text-decoration: none;
+            display: inline-flex;
+            align-items: center;
+            gap: 0.5rem;
+            backdrop-filter: blur(10px);
+        }
+
+        .btn-pet-ghost:hover { background: rgba(255, 255, 255, 0.3); color: white; }
+
+        .btn-warm {
+            background: #fff3e0;
+            color: #c2410c;
+            border: none;
+            border-radius: 20px;
+            padding: 0.4rem 1rem;
+            font-size: 0.85rem;
+            font-weight: 600;
+            text-decoration: none;
+            display: inline-flex;
+            align-items: center;
+            gap: 0.3rem;
+        }
+
+        .btn-warm:hover { background: #ffe0b2; color: #9a3412; }
+
+        .btn-danger-soft {
+            background: #ffe4e6;
+            color: #be123c;
+            border: none;
+            border-radius: 20px;
+            padding: 0.4rem 1rem;
+            font-size: 0.85rem;
+            font-weight: 600;
+            text-decoration: none;
+            display: inline-flex;
+            align-items: center;
+            gap: 0.3rem;
+        }
+
+        .btn-danger-soft:hover { background: #fecdd3; color: #9f1239; }
+
+        /* === CARDS === */
+        .pet-card {
+            background: white;
+            border-radius: 24px;
+            padding: 2rem;
+            box-shadow: var(--shadow);
+            border: 1px solid var(--border);
+        }
+
+        .pet-card-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 1.5rem;
+            padding-bottom: 1rem;
+            border-bottom: 2px solid var(--peach);
+        }
+
+        .pet-card-header h2 {
+            margin: 0;
+            color: var(--text-dark);
+            font-weight: 700;
+            display: flex;
+            align-items: center;
+            gap: 0.6rem;
+        }
+
+        .pet-card-header h2 i { color: var(--primary); }
+
+        /* === TABLE === */
+        .pet-table {
+            width: 100%;
+            background: white;
+            border-radius: 20px;
+            overflow: hidden;
+            box-shadow: var(--shadow);
+            border-collapse: separate;
+            border-spacing: 0;
+        }
+
+        .pet-table thead {
+            background: linear-gradient(135deg, var(--primary), var(--rose));
+        }
+
+        .pet-table thead th {
+            color: white;
+            padding: 1rem 1.2rem;
+            font-weight: 600;
+            font-size: 0.8rem;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            text-align: left;
+        }
+
+        .pet-table tbody td {
+            padding: 1rem 1.2rem;
+            border-bottom: 1px solid var(--border);
+            color: var(--text);
+        }
+
+        .pet-table tbody tr:hover {
+            background: var(--warm);
+        }
+
+        .pet-table tbody tr:last-child td {
+            border-bottom: none;
+        }
+
+        /* === STATS === */
+        .pet-stat {
+            background: white;
+            border-radius: 20px;
+            padding: 1.5rem;
+            box-shadow: var(--shadow);
+            border: 1px solid var(--border);
+            position: relative;
+            overflow: hidden;
+        }
+
+        .pet-stat .icon {
+            width: 56px;
+            height: 56px;
+            border-radius: 16px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            font-size: 1.5rem;
+            margin-bottom: 0.8rem;
+            background: var(--g, linear-gradient(135deg, var(--primary), var(--rose)));
+        }
+
+        .pet-stat.pink   { --g: linear-gradient(135deg, var(--primary), var(--rose)); }
+        .pet-stat.orange { --g: linear-gradient(135deg, var(--orange), #f59e0b); }
+        .pet-stat.teal   { --g: linear-gradient(135deg, var(--teal), #06b6d4); }
+        .pet-stat.sky    { --g: linear-gradient(135deg, var(--sky), #0ea5e9); }
+
+        .pet-stat h3 {
+            font-size: 1.8rem;
+            font-weight: 800;
+            margin: 0;
+            color: var(--text-dark);
+        }
+
+        .pet-stat .label {
+            color: var(--text-light);
+            font-size: 0.85rem;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            font-weight: 600;
+        }
+
+        /* === FORM === */
+        .pet-form .form-label {
+            color: var(--text-dark);
+            font-weight: 600;
+            margin-bottom: 0.4rem;
+            display: flex;
+            align-items: center;
+            gap: 0.4rem;
+        }
+
+        .pet-form .form-label i { color: var(--primary); }
+
+        .pet-form .form-control,
+        .pet-form .form-select {
+            border-radius: 14px;
+            border: 2px solid var(--border);
+            padding: 0.7rem 1rem;
+            background: var(--warm);
+            transition: all 0.2s;
+        }
+
+        .pet-form .form-control:focus,
+        .pet-form .form-select:focus {
+            background: white;
+            border-color: var(--primary);
+            box-shadow: 0 0 0 4px rgba(236, 72, 153, 0.1);
+        }
+
+        /* === PAGE HEADER === */
+        .pet-page-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 1.5rem;
+            flex-wrap: wrap;
+            gap: 1rem;
+        }
+
+        .pet-page-header h2 {
+            margin: 0;
+            color: var(--text-dark);
+            font-weight: 800;
+            display: flex;
+            align-items: center;
+            gap: 0.8rem;
+        }
+
+        .pet-page-header h2 i { color: var(--primary); }
+
+        /* === ALERTS === */
+        .alert {
+            border-radius: 14px;
+            border: none;
+            padding: 1rem 1.2rem;
+            font-weight: 500;
+        }
+
+        .alert-success {
+            background: #d1fae5;
+            color: #047857;
+            border-left: 4px solid var(--teal);
+        }
+
+        .alert-danger {
+            background: #ffe4e6;
+            color: #be123c;
+            border-left: 4px solid var(--rose);
+        }
+
+        @@media (max-width: 768px) {
+            .pet-hero-content { max-width: 100%; padding: 2rem 1.5rem; }
+            .pet-hero-content h1 { font-size: 1.8rem; }
+        }
+    </style>
+</head>
+<body>
+
+<!-- HEADER -->
+<header class="pet-header">
+    <div class="pet-header-inner">
+        <a class="pet-brand" href="/">
+            <div class="pet-brand-icon"><i class="bi bi-heart-pulse-fill"></i></div>
+            <div>
+                Pati Klinik
+                <small class="sub">Veteriner Sistemi</small>
+            </div>
+        </a>
+
+        <ul class="pet-menu">
+            <li><a href="/"><i class="bi bi-house-heart-fill"></i> Anasayfa</a></li>
+            <li><a href="/Sahipler/Index"><i class="bi bi-people-fill"></i> Sahipler</a></li>
+            <li><a href="/Hayvanlar/Index"><i class="bi bi-emoji-smile-fill"></i> Hayvanlar</a></li>
+            <li><a href="/Muayeneler/Index"><i class="bi bi-clipboard2-pulse-fill"></i> Muayeneler</a></li>
+            <li><a href="/Raporlar/Index"><i class="bi bi-bar-chart-fill"></i> Raporlar</a></li>
+            <li><a href="/Pdf/Index"><i class="bi bi-file-earmark-pdf-fill"></i> PDF</a></li>
+            @if (User.Identity!.IsAuthenticated)
+            {
+                <li style="color:white;padding:0.5rem 1rem;">
+                    <i class="bi bi-person-circle"></i> @User.Identity.Name
+                </li>
+                <li>
+                    <form asp-page="/Account/Logout" method="post" style="display:inline;">
+                        @Html.AntiForgeryToken()
+                        <button type="submit" style="background:none;border:0;color:white;padding:0.5rem 1rem;">
+                            <i class="bi bi-box-arrow-right"></i> Cikis
+                        </button>
+                    </form>
+                </li>
+            }
+            else
+            {
+                <li><a href="/Account/Login"><i class="bi bi-box-arrow-in-right"></i> Giris</a></li>
+                <li><a href="/Account/Register"><i class="bi bi-person-plus-fill"></i> Kayit</a></li>
+            }
+        </ul>
+    </div>
+</header>
+
+<!-- MAIN -->
+<main class="pet-main">
+    @RenderBody()
+</main>
+
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+@await RenderSectionAsync("Scripts", required: false)
+
+</body>
+</html>

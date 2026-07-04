@@ -1,0 +1,46 @@
+@model Satis
+@{ ViewData["Title"] = "Satış Düzenle"; }
+
+<div class="page-head"><h2><i class="bi bi-pencil-square"></i> Satış Düzenle</h2></div>
+
+<div class="ecz-card form-ecz">
+    <form asp-action="Edit" method="post">
+        @Html.AntiForgeryToken()
+        <input type="hidden" asp-for="Id" />
+        <div class="row">
+            <div class="col-md-6 mb-3">
+                <label asp-for="IlacId" class="form-label"></label>
+                <select asp-for="IlacId" class="form-select">
+                    @foreach (var i in (List<Ilac>)ViewBag.Ilaclar)
+                    {
+                        <option value="@i.Id">@i.Ad</option>
+                    }
+                </select>
+            </div>
+            <div class="col-md-6 mb-3">
+                <label asp-for="MusteriId" class="form-label"></label>
+                <select asp-for="MusteriId" class="form-select">
+                    @foreach (var m in (List<Musteri>)ViewBag.Musteriler)
+                    {
+                        <option value="@m.Id">@m.AdSoyad</option>
+                    }
+                </select>
+            </div>
+            <div class="col-md-4 mb-3">
+                <label asp-for="Adet" class="form-label"></label>
+                <input asp-for="Adet" type="number" class="form-control" />
+            </div>
+            <div class="col-md-4 mb-3">
+                <label asp-for="ToplamTutar" class="form-label"></label>
+                <input asp-for="ToplamTutar" type="number" step="0.01" class="form-control" />
+            </div>
+            <div class="col-md-4 mb-3">
+                <label asp-for="SatisTarihi" class="form-label"></label>
+                <input asp-for="SatisTarihi" type="datetime-local" class="form-control"
+                       value="@Model.SatisTarihi.ToString("yyyy-MM-ddTHH:mm")" />
+            </div>
+        </div>
+        <button type="submit" class="btn-ecz-primary"><i class="bi bi-check-circle"></i> Güncelle</button>
+        <a asp-action="Index" class="btn btn-outline-secondary">Geri</a>
+    </form>
+</div>

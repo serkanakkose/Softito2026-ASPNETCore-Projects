@@ -1,0 +1,33 @@
+@model DpperProjectMVC.Models.StatusModel
+
+@{
+    ViewData["Title"] = (Model != null && Model.StatusId > 0) ? "Durum Guncelle" : "Yeni Durum";
+}
+
+<div class="topbar">
+    <div>
+        <h2 class="topbar-title">
+            <i class="bi bi-flag-fill" style="color: var(--yellow);"></i>
+            @ViewData["Title"]
+        </h2>
+        <p class="topbar-subtitle">Durum bilgisini doldurun</p>
+    </div>
+    <a class="btn btn-soft-secondary" href="/Status/Index">
+        <i class="bi bi-arrow-left"></i> Geri Don
+    </a>
+</div>
+
+<div class="card-soft form-soft" style="max-width: 600px;">
+    <form method="post">
+        <input type="hidden" asp-for="StatusId" />
+
+        <div class="mb-4">
+            <label class="form-label"><i class="bi bi-flag"></i> Durum Adi</label>
+            <input type="text" class="form-control" asp-for="StatusName" placeholder="Ornek: Devam Ediyor" />
+        </div>
+
+        <button type="submit" class="btn btn-soft-primary">
+            <i class="bi bi-check-lg"></i> Kaydet
+        </button>
+    </form>
+</div>

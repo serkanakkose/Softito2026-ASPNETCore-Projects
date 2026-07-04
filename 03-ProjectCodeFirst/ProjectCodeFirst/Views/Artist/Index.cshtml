@@ -1,0 +1,56 @@
+@model List<Artist>
+
+@{
+    ViewData["Title"] = "Sanatçılar";
+}
+
+<div class="page-section">
+    <h2><i class="bi bi-person-vcard-fill"></i> Sanatçılar</h2>
+    <a asp-action="Create" class="btn-gold"><i class="bi bi-plus-circle"></i> Yeni Sanatçı</a>
+</div>
+
+<div class="card-elite mb-3">
+    <form method="get" class="d-flex gap-2">
+        <input type="text" name="searchString" value="@ViewBag.CurrentFilter"
+               class="form-control" placeholder="Sanatçı adı ara..." />
+        <button class="btn-gold"><i class="bi bi-search"></i> Ara</button>
+    </form>
+</div>
+
+<table class="table-elite">
+    <thead>
+        <tr>
+            <th>ID</th>
+            <th>Ad Soyad</th>
+            <th>Milliyet</th>
+            <th>Doğum Yılı</th>
+            <th>Eser Sayısı</th>
+            <th style="text-align:right;">İşlemler</th>
+        </tr>
+    </thead>
+    <tbody>
+        @foreach (var item in Model)
+        {
+            <tr>
+                <td><strong>#@item.ArtistId</strong></td>
+                <td><strong style="font-family:'Playfair Display',serif;color:var(--plum);">@item.FullName</strong>
+                    @if (!string.IsNullOrEmpty(item.Bio))
+                    {
+                        <br /><small class="text-muted">@item.Bio</small>
+                    }
+                </td>
+                <td>@item.Nationality</td>
+                <td>@item.BirthYear</td>
+                <td>
+                    <span style="background:var(--gold);color:var(--plum);padding:0.3rem 0.8rem;border-radius:4px;font-size:0.85rem;font-weight:800;">
+                        <i class="bi bi-image"></i> @item.Artworks.Count
+                    </span>
+                </td>
+                <td style="text-align:right;">
+                    <a asp-action="Edit" asp-route-id="@item.ArtistId" class="btn-action btn-edit"><i class="bi bi-pencil"></i> Düzenle</a>
+                    <a asp-action="Delete" asp-route-id="@item.ArtistId" class="btn-action btn-del"><i class="bi bi-trash"></i> Sil</a>
+                </td>
+            </tr>
+        }
+    </tbody>
+</table>

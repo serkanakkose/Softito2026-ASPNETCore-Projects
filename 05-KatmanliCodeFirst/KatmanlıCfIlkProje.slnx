@@ -1,0 +1,5 @@
+<Solution>
+  <Project Path="KatmanlıCfIlkProje.Data/KatmanlıCfIlkProje.Data.csproj" />
+  <Project Path="KatmanlıCfIlkProje.Model/KatmanlıCfIlkProje.Model.csproj" />
+  <Project Path="KatmanlıCfIlkProje/KatmanlıCfIlkProje.csproj" />
+</Solution>

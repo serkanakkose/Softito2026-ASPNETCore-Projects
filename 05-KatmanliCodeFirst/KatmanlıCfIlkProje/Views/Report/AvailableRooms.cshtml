@@ -1,0 +1,28 @@
+@model List<Room>
+@{
+    ViewData["Title"] = "Müsait Odalar";
+}
+
+<h2>Müsait Odalar</h2>
+
+<table class="table table-bordered">
+    <thead class="table-dark">
+        <tr>
+            <th>Oda No</th>
+            <th>Tür</th>
+            <th>Gecelik Ücret</th>
+        </tr>
+    </thead>
+    <tbody>
+        @foreach (var r in Model)
+        {
+            <tr>
+                <td>@r.RoomNumber</td>
+                <td>@r.RoomType</td>
+                <td>@r.PricePerNight.ToString("C")</td>
+            </tr>
+        }
+    </tbody>
+</table>
+
+<a asp-action="Index" class="btn btn-secondary">Geri</a>

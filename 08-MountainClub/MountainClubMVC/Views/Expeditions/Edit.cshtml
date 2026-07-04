@@ -1,0 +1,55 @@
+@model MountainClubMVC.Models.Expeditions
+
+@{
+    ViewData["Title"] = "Kesif Duzenle";
+}
+
+<div class="page-card form-mountain" style="max-width: 700px; margin: 0 auto;">
+    <div class="page-header">
+        <div>
+            <h2><i class="bi bi-pencil-square"></i> Kesif Duzenle</h2>
+            <p>Kesif bilgilerini guncelle</p>
+        </div>
+        <a href="/Expeditions/Index" class="btn-mountain">
+            <i class="bi bi-arrow-left"></i> Geri Don
+        </a>
+    </div>
+
+    <form asp-action="Edit" method="post">
+        <div asp-validation-summary="ModelOnly" class="text-danger mb-3"></div>
+
+        <input type="hidden" asp-for="ExpeditionId" />
+
+        <div class="mb-3">
+            <label class="form-label"><i class="bi bi-flag"></i> Kesif Adi</label>
+            <input asp-for="ExpeditionName" class="form-control" />
+            <span asp-validation-for="ExpeditionName" class="text-danger small"></span>
+        </div>
+
+        <div class="mb-3">
+            <label class="form-label"><i class="bi bi-calendar3"></i> Tarih</label>
+            <input asp-for="ExpeditionDate" class="form-control" type="date" />
+            <span asp-validation-for="ExpeditionDate" class="text-danger small"></span>
+        </div>
+
+        <div class="mb-3">
+            <label class="form-label"><i class="bi bi-geo-alt"></i> Bolge</label>
+            <input asp-for="Region" class="form-control" />
+            <span asp-validation-for="Region" class="text-danger small"></span>
+        </div>
+
+        <div class="mb-4">
+            <label class="form-label"><i class="bi bi-people-fill"></i> Katilimci Sayisi</label>
+            <input asp-for="ParticipantCount" class="form-control" type="number" />
+            <span asp-validation-for="ParticipantCount" class="text-danger small"></span>
+        </div>
+
+        <button type="submit" class="btn-sunset">
+            <i class="bi bi-check-lg"></i> Guncelle
+        </button>
+    </form>
+</div>
+
+@section Scripts {
+    @{ await Html.RenderPartialAsync("_ValidationScriptsPartial"); }
+}

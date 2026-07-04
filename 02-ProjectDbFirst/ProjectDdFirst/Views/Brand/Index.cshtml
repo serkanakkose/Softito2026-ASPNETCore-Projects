@@ -1,0 +1,59 @@
+@model List<ProjectDdFirst.Models.Brand>
+
+@{
+    ViewData["Title"] = "Markalar";
+}
+
+<div class="page-section">
+    <h2><i class="bi bi-award-fill"></i> Marka Listesi</h2>
+    <a asp-action="Create" class="btn-burn">
+        <i class="bi bi-plus-circle"></i> Yeni Marka
+    </a>
+</div>
+
+<div class="card-elite mb-3">
+    <form method="get" class="d-flex gap-2">
+        <input type="text" name="searchString" value="@ViewBag.CurrentFilter"
+               class="form-control" placeholder="Marka adi ara..." />
+        <button class="btn-burn"><i class="bi bi-search"></i> Ara</button>
+    </form>
+</div>
+
+<table class="table-elite">
+    <thead>
+        <tr>
+            <th>ID</th>
+            <th style="width:120px;">Logo</th>
+            <th>Marka Adi</th>
+            <th>Arac Sayisi</th>
+            <th style="text-align:right;">Islemler</th>
+        </tr>
+    </thead>
+    <tbody>
+        @foreach (var item in Model)
+        {
+            <tr>
+                <td><strong>#@item.BrandId</strong></td>
+                <td>
+                    <partial name="_BrandLogo" model="@item.BrandName" view-data='new ViewDataDictionary(ViewData) { ["size"] = "lg" }' />
+                </td>
+                <td>
+                    <strong style="font-size:1.05rem;color:var(--text-dark);">@item.BrandName</strong>
+                </td>
+                <td>
+                    <span style="background:var(--burn);color:white;padding:0.3rem 0.8rem;border-radius:4px;font-size:0.85rem;font-weight:700;">
+                        <i class="bi bi-car-front-fill"></i> @item.Cars.Count
+                    </span>
+                </td>
+                <td style="text-align:right;">
+                    <a asp-action="Edit" asp-route-id="@item.BrandId" class="btn-action btn-edit">
+                        <i class="bi bi-pencil"></i> Duzenle
+                    </a>
+                    <a asp-action="Delete" asp-route-id="@item.BrandId" class="btn-action btn-del">
+                        <i class="bi bi-trash"></i> Sil
+                    </a>
+                </td>
+            </tr>
+        }
+    </tbody>
+</table>

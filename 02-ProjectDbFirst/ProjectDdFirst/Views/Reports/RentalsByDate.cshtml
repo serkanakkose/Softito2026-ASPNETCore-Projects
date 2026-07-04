@@ -1,0 +1,40 @@
+﻿@model List<Rental>
+
+<h2>Tarih Aralığına Göre Kiralamalar</h2>
+
+<table class="table table-striped">
+
+    <tr>
+        <th>Müşteri</th>
+        <th>Araç</th>
+        <th>Başlangıç</th>
+        <th>Bitiş</th>
+        <th>Tutar</th>
+    </tr>
+
+    @foreach (var item in Model)
+    {
+        <tr>
+            <td>
+                @item.Customer.FirstName
+                @item.Customer.LastName
+            </td>
+
+            <td>
+                @item.Car.Model
+            </td>
+
+            <td>@item.StartDate</td>
+            <td>@item.EndDate</td>
+
+            <td>@item.TotalPrice ₺</td>
+        </tr>
+    }
+
+</table>
+
+<a asp-controller="Reports"
+   asp-action="Index"
+   class="btn btn-secondary mt-3">
+    ← Geri Dön
+</a>

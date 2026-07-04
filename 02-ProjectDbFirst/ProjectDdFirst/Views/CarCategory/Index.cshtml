@@ -1,0 +1,50 @@
+@model List<ProjectDdFirst.Models.CarCategory>
+
+@{
+    ViewData["Title"] = "Kategoriler";
+}
+
+<div class="page-section">
+    <h2><i class="bi bi-tags-fill"></i> Kategori Listesi</h2>
+    <a asp-action="Create" class="btn-burn">
+        <i class="bi bi-plus-circle"></i> Yeni Kategori
+    </a>
+</div>
+
+<div class="card-elite mb-3">
+    <form method="get" class="d-flex gap-2">
+        <input type="text" name="searchString" value="@ViewBag.CurrentFilter"
+               class="form-control" placeholder="Kategori ara..." />
+        <button class="btn-burn"><i class="bi bi-search"></i> Ara</button>
+    </form>
+</div>
+
+<table class="table-elite">
+    <thead>
+        <tr>
+            <th>ID</th>
+            <th>Kategori Adi</th>
+            <th style="text-align:right;">Islemler</th>
+        </tr>
+    </thead>
+    <tbody>
+        @foreach (var item in Model)
+        {
+            <tr>
+                <td><strong>#@item.CategoryId</strong></td>
+                <td>
+                    <i class="bi bi-tag-fill" style="color:var(--burn);"></i>
+                    <strong style="margin-left:0.5rem;">@item.CategoryName</strong>
+                </td>
+                <td style="text-align:right;">
+                    <a asp-action="Edit" asp-route-id="@item.CategoryId" class="btn-action btn-edit">
+                        <i class="bi bi-pencil"></i> Duzenle
+                    </a>
+                    <a asp-action="Delete" asp-route-id="@item.CategoryId" class="btn-action btn-del">
+                        <i class="bi bi-trash"></i> Sil
+                    </a>
+                </td>
+            </tr>
+        }
+    </tbody>
+</table>

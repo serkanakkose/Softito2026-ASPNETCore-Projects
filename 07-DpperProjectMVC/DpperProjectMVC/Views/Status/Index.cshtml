@@ -1,0 +1,50 @@
+@model IEnumerable<DpperProjectMVC.Models.StatusModel>
+
+@{
+    ViewData["Title"] = "Durumlar";
+}
+
+<div class="topbar">
+    <div>
+        <h2 class="topbar-title"><i class="bi bi-flag-fill" style="color: var(--yellow);"></i> Durumlar</h2>
+        <p class="topbar-subtitle">Gorev durum tiplerini yonet</p>
+    </div>
+    <a class="btn btn-soft-primary" href="/Status/EY">
+        <i class="bi bi-plus-circle"></i> Yeni Durum
+    </a>
+</div>
+
+<div class="card-soft p-0">
+    <table class="table table-soft mb-0">
+        <thead>
+            <tr>
+                <th>ID</th>
+                <th>Durum Adi</th>
+                <th style="width: 180px;">Islemler</th>
+            </tr>
+        </thead>
+        <tbody>
+            @foreach (var item in Model)
+            {
+                var statusClass = item.StatusName?.ToLower().Replace(" ", "-");
+                <tr>
+                    <td><strong>#@item.StatusId</strong></td>
+                    <td>
+                        <span class="badge-soft @statusClass">
+                            <i class="bi bi-flag"></i> @item.StatusName
+                        </span>
+                    </td>
+                    <td>
+                        <a class="btn btn-soft-warning" href="/Status/EY/@item.StatusId">
+                            <i class="bi bi-pencil"></i> Duzenle
+                        </a>
+                        <a class="btn btn-soft-danger" href="/Status/Delete/@item.StatusId"
+                           onclick="return confirm('Silmek istediginize emin misiniz?')">
+                            <i class="bi bi-trash"></i> Sil
+                        </a>
+                    </td>
+                </tr>
+            }
+        </tbody>
+    </table>
+</div>

@@ -1,0 +1,42 @@
+@page
+@model RazorProject.Pages.Account.RegisterModel
+@{
+    ViewData["Title"] = "Kayıt";
+    Layout = "_AccountLayout";
+}
+<div class="account-box">
+    <div class="text-center mb-4">
+        <i class="bi bi-person-plus" style="font-size: 3rem; color: #059669;"></i>
+        <h2 class="mt-2">Kayıt Ol</h2>
+        <p class="text-muted">Yeni bir VetTrack hesabı oluştur</p>
+    </div>
+    <form method="post">
+        <div asp-validation-summary="ModelOnly" class="alert alert-danger py-2"></div>
+        <div class="mb-3">
+            <label asp-for="Input.FullName" class="form-label"><i class="bi bi-person"></i> Ad Soyad</label>
+            <input asp-for="Input.FullName" class="form-control" />
+            <span asp-validation-for="Input.FullName" class="text-danger"></span>
+        </div>
+        <div class="mb-3">
+            <label asp-for="Input.Email" class="form-label"><i class="bi bi-envelope"></i> Email</label>
+            <input asp-for="Input.Email" class="form-control" />
+            <span asp-validation-for="Input.Email" class="text-danger"></span>
+        </div>
+        <div class="mb-3">
+            <label asp-for="Input.Password" class="form-label"><i class="bi bi-lock"></i> Parola</label>
+            <input asp-for="Input.Password" class="form-control" />
+            <span asp-validation-for="Input.Password" class="text-danger"></span>
+        </div>
+        <div class="mb-3">
+            <label asp-for="Input.ConfirmPassword" class="form-label"><i class="bi bi-lock-fill"></i> Parola Tekrar</label>
+            <input asp-for="Input.ConfirmPassword" class="form-control" />
+            <span asp-validation-for="Input.ConfirmPassword" class="text-danger"></span>
+        </div>
+        <button type="submit" class="btn btn-success w-100 py-2">
+            <i class="bi bi-check-circle"></i> Kayıt Ol
+        </button>
+        <p class="text-center mt-3 mb-0">
+            Zaten hesabın var mı? <a asp-page="Login" class="text-decoration-none">Giriş Yap</a>
+        </p>
+    </form>
+</div>

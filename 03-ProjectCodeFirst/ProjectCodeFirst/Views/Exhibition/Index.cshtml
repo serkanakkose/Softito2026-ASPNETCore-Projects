@@ -1,0 +1,70 @@
+@model List<Exhibition>
+
+@{ ViewData["Title"] = "Sergiler"; }
+
+<div class="page-section">
+    <h2><i class="bi bi-easel-fill"></i> Sergiler</h2>
+    <a asp-action="Create" class="btn-gold"><i class="bi bi-plus-circle"></i> Yeni Sergi</a>
+</div>
+
+<div class="card-elite mb-3">
+    <form method="get" class="d-flex gap-2">
+        <input type="text" name="searchString" value="@ViewBag.CurrentFilter"
+               class="form-control" placeholder="Sergi başlığı veya mekan..." />
+        <button class="btn-gold"><i class="bi bi-search"></i> Ara</button>
+    </form>
+</div>
+
+<table class="table-elite">
+    <thead>
+        <tr>
+            <th>Sergi</th>
+            <th>Sanatçı</th>
+            <th>Mekan</th>
+            <th>Tarih Aralığı</th>
+            <th>Durum</th>
+            <th style="text-align:right;">İşlemler</th>
+        </tr>
+    </thead>
+    <tbody>
+        @{
+            var today = DateOnly.FromDateTime(DateTime.Today);
+        }
+        @foreach (var item in Model)
+        {
+            <tr>
+                <td>
+                    <strong style="font-family:'Playfair Display',serif;color:var(--plum);">@item.Title</strong>
+                    @if (!string.IsNullOrEmpty(item.Description))
+                    {
+                        <br /><small class="text-muted">@item.Description</small>
+                    }
+                </td>
+                <td>@item.Artist?.FullName</td>
+                <td><i class="bi bi-geo-alt-fill" style="color:var(--gold);"></i> @item.VenueName</td>
+                <td>
+                    @item.StartDate.ToString("dd MMM yyyy")<br />
+                    <small class="text-muted">→ @item.EndDate.ToString("dd MMM yyyy")</small>
+                </td>
+                <td>
+                    @if (item.EndDate < today)
+                    {
+                        <span class="badge bg-secondary">Kapandı</span>
+                    }
+                    else if (item.StartDate > today)
+                    {
+                        <span class="badge" style="background:var(--gold);color:var(--plum);">Yaklaşan</span>
+                    }
+                    else
+                    {
+                        <span class="badge" style="background:var(--amethyst);">Devam Ediyor</span>
+                    }
+                </td>
+                <td style="text-align:right;">
+                    <a asp-action="Edit" asp-route-id="@item.ExhibitionId" class="btn-action btn-edit"><i class="bi bi-pencil"></i></a>
+                    <a asp-action="Delete" asp-route-id="@item.ExhibitionId" class="btn-action btn-del"><i class="bi bi-trash"></i></a>
+                </td>
+            </tr>
+        }
+    </tbody>
+</table>

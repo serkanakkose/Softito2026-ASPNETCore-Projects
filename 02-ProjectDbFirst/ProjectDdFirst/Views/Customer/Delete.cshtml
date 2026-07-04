@@ -1,0 +1,14 @@
+﻿@model ProjectDdFirst.Models.Customer
+
+<h2>Müşteri Sil</h2>
+
+<form method="post">
+
+    <input type="hidden" asp-for="CustomerId" />
+
+    <div class="alert alert-danger">
+        <b>@Model.FirstName @Model.LastName</b> silinsin mi?
+    </div>
+
+    <button class="btn btn-danger">Sil</button>
+</form>

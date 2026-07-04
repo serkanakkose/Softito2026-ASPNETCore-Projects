@@ -1,0 +1,25 @@
+@model Uretici
+@{ ViewData["Title"] = "Üretici Düzenle"; }
+
+<div class="page-head"><h2><i class="bi bi-pencil-square"></i> Üretici Düzenle</h2></div>
+
+<div class="ecz-card form-ecz">
+    <form asp-action="Edit" method="post">
+        @Html.AntiForgeryToken()
+        <input type="hidden" asp-for="Id" />
+        <div class="mb-3">
+            <label asp-for="Ad" class="form-label"></label>
+            <input asp-for="Ad" class="form-control" />
+        </div>
+        <div class="mb-3">
+            <label asp-for="Ulke" class="form-label"></label>
+            <input asp-for="Ulke" class="form-control" />
+        </div>
+        <div class="mb-3">
+            <label asp-for="Telefon" class="form-label"></label>
+            <input asp-for="Telefon" class="form-control" />
+        </div>
+        <button type="submit" class="btn-ecz-primary"><i class="bi bi-check-circle"></i> Güncelle</button>
+        <a asp-action="Index" class="btn btn-outline-secondary">Geri</a>
+    </form>
+</div>

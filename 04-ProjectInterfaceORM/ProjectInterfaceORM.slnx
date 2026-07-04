@@ -1,0 +1,5 @@
+<Solution>
+  <Project Path="ProjectInterfaceORM.Data/ProjectInterfaceORM.Data.csproj" />
+  <Project Path="ProjectInterfaceORM.Models/ProjectInterfaceORM.Models.csproj" />
+  <Project Path="ProjectInterfaceORM/ProjectInterfaceORM.csproj" />
+</Solution>

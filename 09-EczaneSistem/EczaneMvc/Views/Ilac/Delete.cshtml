@@ -1,0 +1,24 @@
+@model Ilac
+@{ ViewData["Title"] = "İlaç Sil"; }
+
+<div class="page-head"><h2 style="color:var(--danger);"><i class="bi bi-exclamation-triangle-fill"></i> İlaç Sil</h2></div>
+
+<div class="ecz-card">
+    <p>Bu ilacı silmek istediğinize emin misiniz?</p>
+    <dl>
+        <dt>Ad</dt><dd><strong>@Model.Ad</strong></dd>
+        <dt>Barkod</dt><dd><code>@Model.Barkod</code></dd>
+        <dt>Kategori</dt><dd><span class="badge-cat">@Model.KategoriAd</span></dd>
+        <dt>Üretici</dt><dd>@Model.UreticiAd</dd>
+        <dt>Fiyat</dt><dd>@Model.Fiyat.ToString("N2")₺</dd>
+        <dt>Stok</dt><dd>@Model.StokAdedi</dd>
+    </dl>
+    <form asp-action="Delete" method="post">
+        @Html.AntiForgeryToken()
+        <input type="hidden" name="id" value="@Model.Id" />
+        <button type="submit" class="btn-action btn-del" style="padding:0.6rem 1.2rem;font-size:0.9rem;">
+            <i class="bi bi-trash"></i> Evet, Sil
+        </button>
+        <a asp-action="Index" class="btn btn-outline-secondary">İptal</a>
+    </form>
+</div>

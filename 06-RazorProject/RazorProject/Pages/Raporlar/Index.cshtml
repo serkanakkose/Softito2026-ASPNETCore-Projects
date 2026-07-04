@@ -1,0 +1,98 @@
+@page
+@model RazorProject.Pages.Raporlar.IndexModel
+@{
+    ViewData["Title"] = "Raporlar";
+}
+
+<div class="pet-page-header">
+    <h2><i class="bi bi-bar-chart-fill"></i> Raporlar</h2>
+</div>
+
+<p style="color:var(--text-light);margin-bottom:2rem;">Klinikteki butun verilerin analizleri ve istatistikleri</p>
+
+<!-- OZET STATLAR -->
+<div class="row g-3 mb-4">
+    <div class="col-md-3 col-sm-6">
+        <div class="pet-stat pink">
+            <div class="icon"><i class="bi bi-people-fill"></i></div>
+            <h3>@Model.SahipSayisi</h3>
+            <div class="label">Hayvan Sahibi</div>
+        </div>
+    </div>
+    <div class="col-md-3 col-sm-6">
+        <div class="pet-stat orange">
+            <div class="icon"><i class="bi bi-emoji-smile-fill"></i></div>
+            <h3>@Model.HayvanSayisi</h3>
+            <div class="label">Kayitli Hayvan</div>
+        </div>
+    </div>
+    <div class="col-md-3 col-sm-6">
+        <div class="pet-stat teal">
+            <div class="icon"><i class="bi bi-clipboard2-pulse-fill"></i></div>
+            <h3>@Model.MuayeneSayisi</h3>
+            <div class="label">Muayene Kaydi</div>
+        </div>
+    </div>
+    <div class="col-md-3 col-sm-6">
+        <div class="pet-stat sky">
+            <div class="icon"><i class="bi bi-collection-fill"></i></div>
+            <h3>@Model.TurSayisi</h3>
+            <div class="label">Farkli Tur</div>
+        </div>
+    </div>
+</div>
+
+<!-- RAPOR LINKLERI -->
+<div class="row g-4">
+    <div class="col-md-6 col-lg-3">
+        <a href="/Raporlar/TurDagilimi" style="text-decoration:none;">
+            <div class="pet-card" style="cursor:pointer;transition:all 0.25s;border-top:5px solid var(--primary);"
+                 onmouseover="this.style.transform='translateY(-6px)'" onmouseout="this.style.transform='translateY(0)'">
+                <div style="width:64px;height:64px;background:linear-gradient(135deg,var(--primary),var(--rose));border-radius:18px;display:flex;align-items:center;justify-content:center;color:white;font-size:1.8rem;margin-bottom:1rem;">
+                    <i class="bi bi-pie-chart-fill"></i>
+                </div>
+                <h4 style="color:var(--text-dark);font-weight:700;margin:0 0 0.3rem;">Tur Dagilimi</h4>
+                <p style="color:var(--text-light);margin:0;font-size:0.85rem;">Hayvan turlerinin yuzde dagilimi</p>
+            </div>
+        </a>
+    </div>
+
+    <div class="col-md-6 col-lg-3">
+        <a href="/Raporlar/EnCokMuayene" style="text-decoration:none;">
+            <div class="pet-card" style="cursor:pointer;transition:all 0.25s;border-top:5px solid var(--orange);"
+                 onmouseover="this.style.transform='translateY(-6px)'" onmouseout="this.style.transform='translateY(0)'">
+                <div style="width:64px;height:64px;background:linear-gradient(135deg,var(--orange),#f59e0b);border-radius:18px;display:flex;align-items:center;justify-content:center;color:white;font-size:1.8rem;margin-bottom:1rem;">
+                    <i class="bi bi-trophy-fill"></i>
+                </div>
+                <h4 style="color:var(--text-dark);font-weight:700;margin:0 0 0.3rem;">En Cok Muayene</h4>
+                <p style="color:var(--text-light);margin:0;font-size:0.85rem;">En cok muayene olan 10 hayvan</p>
+            </div>
+        </a>
+    </div>
+
+    <div class="col-md-6 col-lg-3">
+        <a href="/Raporlar/AylikMuayene" style="text-decoration:none;">
+            <div class="pet-card" style="cursor:pointer;transition:all 0.25s;border-top:5px solid var(--teal);"
+                 onmouseover="this.style.transform='translateY(-6px)'" onmouseout="this.style.transform='translateY(0)'">
+                <div style="width:64px;height:64px;background:linear-gradient(135deg,var(--teal),#06b6d4);border-radius:18px;display:flex;align-items:center;justify-content:center;color:white;font-size:1.8rem;margin-bottom:1rem;">
+                    <i class="bi bi-graph-up-arrow"></i>
+                </div>
+                <h4 style="color:var(--text-dark);font-weight:700;margin:0 0 0.3rem;">Aylik Trend</h4>
+                <p style="color:var(--text-light);margin:0;font-size:0.85rem;">Son 12 ayin muayene yogunlugu</p>
+            </div>
+        </a>
+    </div>
+
+    <div class="col-md-6 col-lg-3">
+        <a href="/Raporlar/SahipBazli" style="text-decoration:none;">
+            <div class="pet-card" style="cursor:pointer;transition:all 0.25s;border-top:5px solid var(--sky);"
+                 onmouseover="this.style.transform='translateY(-6px)'" onmouseout="this.style.transform='translateY(0)'">
+                <div style="width:64px;height:64px;background:linear-gradient(135deg,var(--sky),#0ea5e9);border-radius:18px;display:flex;align-items:center;justify-content:center;color:white;font-size:1.8rem;margin-bottom:1rem;">
+                    <i class="bi bi-person-lines-fill"></i>
+                </div>
+                <h4 style="color:var(--text-dark);font-weight:700;margin:0 0 0.3rem;">Sahip Bazli</h4>
+                <p style="color:var(--text-light);margin:0;font-size:0.85rem;">Sahip basina hayvan sayilari</p>
+            </div>
+        </a>
+    </div>
+</div>

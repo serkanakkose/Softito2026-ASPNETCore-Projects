@@ -1,0 +1,107 @@
+@{
+    ViewData["Title"] = "Dashboard";
+}
+
+<div class="page-head">
+    <h2><i class="bi bi-speedometer2"></i> Eczane Yönetim Paneli</h2>
+    <div>
+        <a asp-controller="Pdf" asp-action="Index" class="btn-ecz-primary">
+            <i class="bi bi-file-earmark-pdf-fill"></i> PDF Raporlar
+        </a>
+    </div>
+</div>
+
+<div class="row g-3 mb-4">
+    <div class="col-md-2 col-sm-6">
+        <div class="stat-card">
+            <div class="icon"><i class="bi bi-capsule"></i></div>
+            <h3>@ViewBag.IlacCount</h3>
+            <div class="label">İlaç</div>
+        </div>
+    </div>
+    <div class="col-md-2 col-sm-6">
+        <div class="stat-card info">
+            <div class="icon" style="background:#dbeafe;color:#1e40af;"><i class="bi bi-tag"></i></div>
+            <h3>@ViewBag.KategoriCount</h3>
+            <div class="label">Kategori</div>
+        </div>
+    </div>
+    <div class="col-md-2 col-sm-6">
+        <div class="stat-card warn">
+            <div class="icon" style="background:#fef3c7;color:#b45309;"><i class="bi bi-building"></i></div>
+            <h3>@ViewBag.UreticiCount</h3>
+            <div class="label">Üretici</div>
+        </div>
+    </div>
+    <div class="col-md-2 col-sm-6">
+        <div class="stat-card ok">
+            <div class="icon" style="background:#d1fae5;color:#065f46;"><i class="bi bi-people"></i></div>
+            <h3>@ViewBag.MusteriCount</h3>
+            <div class="label">Müşteri</div>
+        </div>
+    </div>
+    <div class="col-md-2 col-sm-6">
+        <div class="stat-card crit">
+            <div class="icon" style="background:#fee2e2;color:#991b1b;"><i class="bi bi-cash-coin"></i></div>
+            <h3>@ViewBag.SatisCount</h3>
+            <div class="label">Satış</div>
+        </div>
+    </div>
+    <div class="col-md-2 col-sm-6">
+        <div class="stat-card">
+            <div class="icon"><i class="bi bi-graph-up-arrow"></i></div>
+            <h3>@(((decimal)ViewBag.ToplamGelir).ToString("N0"))₺</h3>
+            <div class="label">Toplam Gelir</div>
+        </div>
+    </div>
+</div>
+
+<div class="row g-4">
+    <div class="col-md-6">
+        <div class="ecz-card">
+            <h4 style="color:var(--text-dark);font-weight:800;"><i class="bi bi-exclamation-triangle-fill text-warning"></i> Düşük Stok İlaçlar</h4>
+            <p class="text-muted small">Stok adedi 100'ün altındaki 5 ilaç</p>
+            <table class="ecz-table" style="margin-top:1rem;">
+                <thead>
+                    <tr><th>İlaç</th><th>Kategori</th><th>Stok</th></tr>
+                </thead>
+                <tbody>
+                    @foreach (var i in (List<Ilac>)ViewBag.DusukStok)
+                    {
+                        <tr>
+                            <td><strong>@i.Ad</strong></td>
+                            <td><span class="badge-cat">@i.KategoriAd</span></td>
+                            <td>
+                                @if (i.StokAdedi < 50) { <span class="badge-danger">@i.StokAdedi</span> }
+                                else { <span class="badge-warning">@i.StokAdedi</span> }
+                            </td>
+                        </tr>
+                    }
+                </tbody>
+            </table>
+        </div>
+    </div>
+
+    <div class="col-md-6">
+        <div class="ecz-card">
+            <h4 style="color:var(--text-dark);font-weight:800;"><i class="bi bi-clock-history text-primary"></i> Son Satışlar</h4>
+            <p class="text-muted small">En son yapılan 5 satış</p>
+            <table class="ecz-table" style="margin-top:1rem;">
+                <thead>
+                    <tr><th>Tarih</th><th>İlaç</th><th>Müşteri</th><th>Tutar</th></tr>
+                </thead>
+                <tbody>
+                    @foreach (var s in (List<Satis>)ViewBag.SonSatislar)
+                    {
+                        <tr>
+                            <td>@s.SatisTarihi.ToString("dd MMM")</td>
+                            <td>@s.IlacAd</td>
+                            <td>@s.MusteriAd</td>
+                            <td><strong style="color:var(--primary-dark);">@s.ToplamTutar.ToString("N0")₺</strong></td>
+                        </tr>
+                    }
+                </tbody>
+            </table>
+        </div>
+    </div>
+</div>

@@ -1,0 +1,62 @@
+@model List<Customer>
+@{
+    ViewData["Title"] = "Misafirler";
+}
+
+<div class="luxe-page-header">
+    <div>
+        <h2><i class="bi bi-person-fill"></i> Otel Misafirleri</h2>
+        <small>Tum kayitli misafir bilgileri</small>
+    </div>
+    <a asp-action="Create" class="btn-gold">
+        <i class="bi bi-person-plus-fill"></i> Yeni Misafir
+    </a>
+</div>
+
+<div class="luxe-card mb-3">
+    <form method="get" class="d-flex gap-2 luxe-form">
+        <input type="text" name="searchString" value="@ViewBag.CurrentFilter"
+               class="form-control" placeholder="Ad, soyad veya email ara..." />
+        <button class="btn-gold"><i class="bi bi-search"></i> Ara</button>
+    </form>
+</div>
+
+<table class="luxe-table">
+    <thead>
+        <tr>
+            <th>ID</th>
+            <th>Ad Soyad</th>
+            <th>TC No</th>
+            <th>Telefon</th>
+            <th>Email</th>
+            <th style="text-align:right;">Islemler</th>
+        </tr>
+    </thead>
+    <tbody>
+        @foreach (var item in Model)
+        {
+            <tr>
+                <td><strong style="color:var(--gold);">#@item.CustomerId</strong></td>
+                <td>
+                    <div style="display:inline-flex;align-items:center;gap:0.6rem;">
+                        <div style="width:36px;height:36px;background:var(--navy);color:var(--gold);border-radius:50%;display:flex;align-items:center;justify-content:center;font-weight:700;font-family:'Playfair Display',serif;">
+                            @item.FirstName?[0]
+                        </div>
+                        <strong>@item.FirstName @item.LastName</strong>
+                    </div>
+                </td>
+                <td><span style="font-family:monospace;color:var(--text-light);">@item.IdentityNumber</span></td>
+                <td><i class="bi bi-telephone-fill" style="color:var(--gold);"></i> @item.phoneNumber</td>
+                <td><i class="bi bi-envelope-fill" style="color:var(--gold);"></i> @item.Email</td>
+                <td style="text-align:right;">
+                    <a asp-action="Edit" asp-route-id="@item.CustomerId" class="btn-action-warn">
+                        <i class="bi bi-pencil"></i> Duzenle
+                    </a>
+                    <a asp-action="Delete" asp-route-id="@item.CustomerId" class="btn-action-del">
+                        <i class="bi bi-trash"></i> Sil
+                    </a>
+                </td>
+            </tr>
+        }
+    </tbody>
+</table>

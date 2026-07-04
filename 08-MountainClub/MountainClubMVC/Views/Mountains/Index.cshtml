@@ -1,0 +1,65 @@
+@model IEnumerable<MountainClubMVC.Models.Mountains>
+
+@{
+    ViewData["Title"] = "Mountains";
+}
+
+<div class="page-card">
+    <div class="page-header">
+        <div>
+            <h2><i class="bi bi-triangle-fill"></i> Daglar</h2>
+            <p>Tirmanilacak zirveler veritabani</p>
+        </div>
+        <a href="/Mountains/Create" class="btn-sunset">
+            <i class="bi bi-plus-circle-fill"></i> Yeni Dag Ekle
+        </a>
+    </div>
+
+    <div class="table-responsive">
+        <table class="data-table">
+            <thead>
+                <tr>
+                    <th>ID</th>
+                    <th>Dag Adi</th>
+                    <th>Ulke</th>
+                    <th>Yukseklik</th>
+                    <th>Zorluk</th>
+                    <th style="text-align: right;">Islemler</th>
+                </tr>
+            </thead>
+            <tbody>
+                @foreach (var m in Model)
+                {
+                    var difficultyClass = m.DifficultyLevel?.ToLower().Replace(" ", "-");
+                    <tr>
+                        <td><strong>#@m.MountainId</strong></td>
+                        <td>
+                            <span class="icon-circle blue" style="width:36px;height:36px;font-size:0.9rem;">
+                                <i class="bi bi-triangle-fill"></i>
+                            </span>
+                            <strong style="margin-left: 0.5rem;">@m.MountainName</strong>
+                        </td>
+                        <td><i class="bi bi-globe-europe-africa text-muted"></i> @m.Country</td>
+                        <td>
+                            <strong style="color: var(--deep-blue);">@m.Height m</strong>
+                        </td>
+                        <td>
+                            <span class="difficulty-badge @difficultyClass">
+                                <i class="bi bi-bar-chart-fill"></i> @m.DifficultyLevel
+                            </span>
+                        </td>
+                        <td style="text-align: right;">
+                            <a href="/Mountains/Edit/@m.MountainId" class="btn-action-edit">
+                                <i class="bi bi-pencil"></i> Duzenle
+                            </a>
+                            <a href="/Mountains/Delete/@m.MountainId" class="btn-action-delete"
+                               onclick="return confirm('Bu dagi silmek istediginize emin misiniz?')">
+                                <i class="bi bi-trash"></i> Sil
+                            </a>
+                        </td>
+                    </tr>
+                }
+            </tbody>
+        </table>
+    </div>
+</div>

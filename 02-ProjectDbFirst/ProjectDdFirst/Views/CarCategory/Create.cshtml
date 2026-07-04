@@ -1,0 +1,18 @@
+﻿@model ProjectDdFirst.Models.CarCategory
+
+<h2>Yeni Kategori Ekle</h2>
+
+<form method="post">
+
+    <div class="mb-3">
+        <label>Kategori Adı</label>
+
+        <input asp-for="CategoryName"
+               class="form-control" />
+    </div>
+
+    <button class="btn btn-success">
+        Kaydet
+    </button>
+
+</form>

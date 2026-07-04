@@ -1,0 +1,49 @@
+@model List<Reservation>
+@{
+    ViewData["Title"] = "Rezervasyon Detayları";
+}
+
+<h2>Tüm Rezervasyon Detayları</h2>
+
+<table class="table table-bordered">
+    <thead class="table-dark">
+        <tr>
+            <th>ID</th>
+            <th>Müşteri</th>
+            <th>TC</th>
+            <th>Oda</th>
+            <th>Tür</th>
+            <th>Giriş</th>
+            <th>Çıkış</th>
+            <th>Toplam</th>
+            <th>Durum</th>
+        </tr>
+    </thead>
+    <tbody>
+        @foreach (var r in Model)
+        {
+            <tr>
+                <td>@r.ReservationId</td>
+                <td>@r.Customer?.FirstName @r.Customer?.LastName</td>
+                <td>@r.Customer?.IdentityNumber</td>
+                <td>@r.Room?.RoomNumber</td>
+                <td>@r.Room?.RoomType</td>
+                <td>@r.CheckInDate.ToShortDateString()</td>
+                <td>@r.CheckOutDate.ToShortDateString()</td>
+                <td>@r.TotalPrice.ToString("C")</td>
+                <td>
+                    @if (r.IsCancelled)
+                    {
+                        <span class="badge bg-secondary">İptal</span>
+                    }
+                    else
+                    {
+                        <span class="badge bg-success">Aktif</span>
+                    }
+                </td>
+            </tr>
+        }
+    </tbody>
+</table>
+
+<a asp-action="Index" class="btn btn-secondary">Geri</a>

@@ -1,0 +1,72 @@
+@{
+    ViewData["Title"] = "Atik Tipleri ve Puanlar";
+    Layout = "~/Views/Shared/_Layout.cshtml";
+}
+
+<div class="eco-card">
+    <div class="eco-card-header">
+        <h2><i class="bi bi-tag-fill"></i> Atik Tipleri ve Puan Sistemi</h2>
+        <button class="btn-eco-primary" id="btnAddWasteType">
+            <i class="bi bi-plus-circle"></i> Yeni Atik Tipi
+        </button>
+    </div>
+
+    <table class="eco-table">
+        <thead>
+            <tr>
+                <th>Tip ID</th>
+                <th>Atik Malzeme Adi</th>
+                <th>Kilo Basina Puan</th>
+                <th style="text-align:right;">Islemler</th>
+            </tr>
+        </thead>
+        <tbody id="table_data"></tbody>
+    </table>
+</div>
+
+<!-- MODAL -->
+<div class="modal fade" id="WasteTypeModal" tabindex="-1" aria-hidden="true">
+    <div class="modal-dialog">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h5 class="modal-title" id="wasteTypeHeading">Yeni Atik Tipi</h5>
+                <button type="button" class="btn-close" data-bs-dismiss="modal"></button>
+            </div>
+            <div class="modal-body">
+                <form id="wasteTypeForm">
+                    <div class="form-group mb-3" id="divTypeId">
+                        <label class="form-label">Tip ID</label>
+                        <input type="text" class="form-control" id="TypeId" disabled />
+                    </div>
+                    <div class="form-group mb-3">
+                        <label class="form-label"><i class="bi bi-recycle"></i> Atik Malzeme Adi</label>
+                        <input type="text" placeholder="Ornek: Plastik, Pil, Cam" class="form-control" id="TypeName" autocomplete="off" />
+                    </div>
+                    <div class="form-group mb-3">
+                        <label class="form-label"><i class="bi bi-stars"></i> Kilo Basina Puan</label>
+                        <input type="number" placeholder="Ornek: 15" class="form-control" id="PointPerKg" autocomplete="off" />
+                    </div>
+                </form>
+            </div>
+            <div class="modal-footer border-top-0">
+                <button class="btn-eco-primary" onclick="AddWasteType();" id="AddWasteType">
+                    <i class="bi bi-check-lg"></i> Kaydet
+                </button>
+                <button class="btn-eco-primary" onclick="UpdateWasteType();" style="display:none" id="btnUpdate">
+                    <i class="bi bi-arrow-clockwise"></i> Guncelle
+                </button>
+                <button class="btn btn-secondary" data-bs-dismiss="modal">Kapat</button>
+            </div>
+        </div>
+    </div>
+</div>
+
+<div>
+    <input type="hidden" id="urlWasteTypeData" value="@Url.Action("WasteTypeList", "WasteType")" />
+    <input type="hidden" id="urlAddWasteType" value="@Url.Action("AddWasteType", "WasteType")" />
+</div>
+
+@section Scripts {
+    <script src="~/lib/jquery/dist/jquery.min.js"></script>
+    <script src="~/js/wasteType.js"></script>
+}

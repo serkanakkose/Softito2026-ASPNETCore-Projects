@@ -1,0 +1,62 @@
+@model IEnumerable<MountainClubMVC.Models.Climbers>
+
+@{
+    ViewData["Title"] = "Climbers";
+}
+
+<div class="page-card">
+    <div class="page-header">
+        <div>
+            <h2><i class="bi bi-people-fill"></i> Dagcilar</h2>
+            <p>Toplulugumuzun usta tirmanicilari</p>
+        </div>
+        <a href="/Climbers/Create" class="btn-sunset">
+            <i class="bi bi-person-plus-fill"></i> Yeni Dagci Ekle
+        </a>
+    </div>
+
+    <div class="table-responsive">
+        <table class="data-table">
+            <thead>
+                <tr>
+                    <th>ID</th>
+                    <th>Ad Soyad</th>
+                    <th>Deneyim</th>
+                    <th>Telefon</th>
+                    <th>Sehir</th>
+                    <th style="text-align: right;">Islemler</th>
+                </tr>
+            </thead>
+            <tbody>
+                @foreach (var c in Model)
+                {
+                    <tr>
+                        <td><strong>#@c.ClimberId</strong></td>
+                        <td>
+                            <span class="icon-circle green" style="width:36px;height:36px;font-size:0.9rem;">
+                                <i class="bi bi-person-fill"></i>
+                            </span>
+                            <strong style="margin-left: 0.5rem;">@c.FullName</strong>
+                        </td>
+                        <td>
+                            <span class="difficulty-badge zor">
+                                <i class="bi bi-stars"></i> @c.ExperienceYear yil
+                            </span>
+                        </td>
+                        <td><i class="bi bi-telephone text-muted"></i> @c.Phone</td>
+                        <td><i class="bi bi-geo-alt text-muted"></i> @c.City</td>
+                        <td style="text-align: right;">
+                            <a href="/Climbers/Edit/@c.ClimberId" class="btn-action-edit">
+                                <i class="bi bi-pencil"></i> Duzenle
+                            </a>
+                            <a href="/Climbers/Delete/@c.ClimberId" class="btn-action-delete"
+                               onclick="return confirm('Bu dagciyi silmek istediginize emin misiniz?')">
+                                <i class="bi bi-trash"></i> Sil
+                            </a>
+                        </td>
+                    </tr>
+                }
+            </tbody>
+        </table>
+    </div>
+</div>

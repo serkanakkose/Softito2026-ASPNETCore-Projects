@@ -1,0 +1,30 @@
+@{ ViewData["Title"] = "Akım Bazlı Eserler"; }
+
+<div class="page-section">
+    <h2><i class="bi bi-tags-fill"></i> Akım Bazlı Eser Dağılımı</h2>
+    <a asp-action="Index" class="btn-ghost" style="color:var(--plum);border-color:var(--amethyst);"><i class="bi bi-arrow-left"></i> Raporlar</a>
+</div>
+
+<table class="table-elite">
+    <thead>
+        <tr>
+            <th>Akım</th>
+            <th>Eser Sayısı</th>
+            <th>Ortalama Değer</th>
+        </tr>
+    </thead>
+    <tbody>
+        @foreach (var item in ViewBag.Values)
+        {
+            <tr>
+                <td><strong style="font-family:'Playfair Display',serif;color:var(--plum);font-size:1.05rem;">@item.CategoryName</strong></td>
+                <td>
+                    <span style="background:var(--amethyst);color:white;padding:0.3rem 0.9rem;border-radius:4px;font-weight:700;">
+                        <i class="bi bi-image"></i> @item.ArtworkCount
+                    </span>
+                </td>
+                <td><span class="price-tag">@((decimal)item.AvgPrice).ToString("N0") ₺</span></td>
+            </tr>
+        }
+    </tbody>
+</table>

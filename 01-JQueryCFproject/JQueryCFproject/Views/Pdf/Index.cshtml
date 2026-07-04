@@ -1,0 +1,24 @@
+@{
+    ViewData["Title"] = "PDF Ciktilari";
+}
+
+<div class="eco-card">
+    <div class="eco-card-header">
+        <h2><i class="bi bi-file-earmark-pdf-fill"></i> PDF Rapor Ciktilari</h2>
+    </div>
+
+    <p class="text-muted">Asagidaki rapor turlerini PDF olarak indirebilirsiniz.</p>
+
+    <div class="row g-3 mt-3">
+        <div class="col-md-6">
+            <div class="eco-card" style="text-align:center;">
+                <i class="bi bi-clipboard-data-fill" style="font-size:3rem;color:var(--leaf);"></i>
+                <h4 style="margin-top:1rem;color:var(--text-dark);">Atik Kayitlari</h4>
+                <p class="text-muted small">Tum atik teslim kayitlarinin PDF ciktisi</p>
+                <a asp-action="DisposalLogsPdf" class="btn-eco-primary">
+                    <i class="bi bi-download"></i> PDF Indir
+                </a>
+            </div>
+        </div>
+    </div>
+</div>

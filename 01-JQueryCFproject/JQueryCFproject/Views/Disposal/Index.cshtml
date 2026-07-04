@@ -1,0 +1,83 @@
+@{
+    ViewData["Title"] = "EcoSmart - Atik Kayitlari";
+    Layout = "~/Views/Shared/_Layout.cshtml";
+}
+
+<div class="eco-card">
+    <div class="eco-card-header">
+        <h2><i class="bi bi-clipboard-data-fill"></i> Atik Birakma Kayitlari</h2>
+        <button class="btn-eco-primary" id="btnAddDisposal">
+            <i class="bi bi-plus-circle"></i> Yeni Kayit
+        </button>
+    </div>
+
+    <table class="eco-table">
+        <thead>
+            <tr>
+                <th>Kayit ID</th>
+                <th>Uye Adi</th>
+                <th>Atik Tipi</th>
+                <th>Agirlik (Kg)</th>
+                <th>Merkez</th>
+                <th style="text-align:right;">Islemler</th>
+            </tr>
+        </thead>
+        <tbody id="table_data">
+        </tbody>
+    </table>
+</div>
+
+<!-- MODAL -->
+<div class="modal fade" id="DisposalModal" tabindex="-1" aria-hidden="true">
+    <div class="modal-dialog">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h5 class="modal-title" id="disposalHeading">Yeni Atik Birakma Kaydi</h5>
+                <button type="button" class="btn-close" data-bs-dismiss="modal"></button>
+            </div>
+            <div class="modal-body">
+                <form id="disposalForm">
+                    <div class="form-group mb-3" id="divLogId">
+                        <label class="form-label">Kayit ID</label>
+                        <input type="text" class="form-control" id="LogId" disabled />
+                    </div>
+                    <div class="form-group mb-3">
+                        <label class="form-label"><i class="bi bi-person"></i> Uye Adi</label>
+                        <input type="text" placeholder="Uye adini girin" class="form-control" id="MemberName" autocomplete="off" />
+                    </div>
+                    <div class="form-group mb-3">
+                        <label class="form-label"><i class="bi bi-recycle"></i> Atik Tipi</label>
+                        <input type="text" placeholder="Ornek: Plastik, Kagit, Cam" class="form-control" id="WasteType" autocomplete="off" />
+                    </div>
+                    <div class="form-group mb-3">
+                        <label class="form-label"><i class="bi bi-speedometer2"></i> Agirlik (kg)</label>
+                        <input type="number" step="0.1" placeholder="Kac kilogram?" class="form-control" id="Weight" autocomplete="off" />
+                    </div>
+                    <div class="form-group mb-3">
+                        <label class="form-label"><i class="bi bi-building"></i> Geri Donusum Merkezi</label>
+                        <input type="text" placeholder="Merkez adini girin" class="form-control" id="CenterName" autocomplete="off" />
+                    </div>
+                </form>
+            </div>
+            <div class="modal-footer border-top-0">
+                <button class="btn-eco-primary" onclick="AddDisposal();" id="AddDisposal">
+                    <i class="bi bi-check-lg"></i> Kaydet
+                </button>
+                <button class="btn-eco-primary" onclick="UpdateDisposal();" style="display:none" id="btnUpdate">
+                    <i class="bi bi-arrow-clockwise"></i> Guncelle
+                </button>
+                <button class="btn btn-secondary" data-bs-dismiss="modal">Kapat</button>
+            </div>
+        </div>
+    </div>
+</div>
+
+<div>
+    <input type="hidden" id="urlDisposalData" value="@Url.Action("DisposalList", "Disposal")" />
+    <input type="hidden" id="urlAddDisposal" value="@Url.Action("AddDisposal", "Disposal")" />
+</div>
+
+@section Scripts {
+    <script src="~/lib/jquery/dist/jquery.min.js"></script>
+    <script src="~/js/disposal.js"></script>
+}

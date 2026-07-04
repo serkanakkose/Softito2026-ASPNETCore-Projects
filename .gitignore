@@ -1,0 +1,114 @@
+# =========================================================
+#  Softito 2026 ASP.NET Core Projects — .gitignore
+# =========================================================
+
+# ---- Visual Studio / .NET build output ----
+[Bb]in/
+[Oo]bj/
+[Oo]ut/
+[Dd]ebug/
+[Rr]elease/
+x64/
+x86/
+[Aa][Rr][Mm]/
+[Aa][Rr][Mm]64/
+bld/
+[Ll]og/
+[Ll]ogs/
+
+# ---- Visual Studio user-specific files ----
+*.suo
+*.user
+*.userosscache
+*.sln.docstates
+*.userprefs
+*.pidb
+*.svclog
+*.scc
+
+# ---- Visual Studio cache/options ----
+.vs/
+.vscode/
+*.vspscc
+*.vssscc
+
+# ---- Rider / JetBrains ----
+.idea/
+*.iml
+
+# ---- Roslyn/MSBuild cache ----
+project.lock.json
+project.fragment.lock.json
+artifacts/
+*.binlog
+
+# ---- Test / coverage ----
+[Tt]est[Rr]esult*/
+[Bb]uild[Ll]og.*
+*.VisualState.xml
+TestResult.xml
+nunit-*.xml
+*.trx
+*.coverage
+*.coveragexml
+coverage*.json
+coverage*.xml
+coverage*.info
+
+# ---- NuGet ----
+*.nupkg
+*.snupkg
+**/packages/*
+!**/packages/build/
+*.nuget.props
+*.nuget.targets
+
+# ---- Sensitive configs ----
+appsettings.Development.json
+appsettings.*.Local.json
+*.secret.json
+secrets.json
+
+# ---- OS junk ----
+Thumbs.db
+ehthumbs.db
+Desktop.ini
+.DS_Store
+$RECYCLE.BIN/
+
+# ---- Logs ----
+*.log
+*.tlog
+*.tmp
+*.temp
+
+# ---- Publish output ----
+[Pp]ublish/
+publish/
+*.[Pp]ublish.xml
+*.azurePubxml
+
+# ---- Backup / swap ----
+*.bak
+*.cache
+*.swp
+
+# ---- Node (build-time tooling) ----
+node_modules/
+npm-debug.log*
+
+# ---- Documentation build tools scratch ----
+scratchpad/
+*.pyc
+__pycache__/
+
+# ---- EXCLUDED from this portfolio repo ----
+# AracKirala: not authored by repo owner
+AracKirala/
+# Personal notes & exam preparation material
+Kendi Notlarım/
+SINAV-*.md
+# Standalone scratch/experimental projects
+projectloginn/
+db-scripts/
+

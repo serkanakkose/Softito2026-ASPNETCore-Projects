@@ -1,0 +1,77 @@
+@{
+    ViewData["Title"] = "Dashboard";
+}
+
+<h2 class="mb-4"><i class="bi bi-speedometer2"></i> Admin Dashboard</h2>
+
+<div class="row g-3">
+    <div class="col-md-4">
+        <div class="card-stat" style="--c:#2563eb;">
+            <div class="lbl"><i class="bi bi-building"></i> Şubeler</div>
+            <div class="num">@ViewBag.BranchCount</div>
+        </div>
+    </div>
+    <div class="col-md-4">
+        <div class="card-stat" style="--c:#f97316;">
+            <div class="lbl"><i class="bi bi-door-open"></i> Odalar</div>
+            <div class="num">@ViewBag.RoomCount</div>
+        </div>
+    </div>
+    <div class="col-md-4">
+        <div class="card-stat" style="--c:#7c3aed;">
+            <div class="lbl"><i class="bi bi-stars"></i> Özellikler</div>
+            <div class="num">@ViewBag.AmenityCount</div>
+        </div>
+    </div>
+    <div class="col-md-4">
+        <div class="card-stat" style="--c:#059669;">
+            <div class="lbl"><i class="bi bi-people"></i> Kullanıcılar</div>
+            <div class="num">@ViewBag.UserCount</div>
+        </div>
+    </div>
+    <div class="col-md-4">
+        <div class="card-stat" style="--c:#0891b2;">
+            <div class="lbl"><i class="bi bi-calendar-check"></i> Toplam Rezervasyon</div>
+            <div class="num">@ViewBag.ReservationCount</div>
+        </div>
+    </div>
+    <div class="col-md-4">
+        <div class="card-stat" style="--c:#d97706;">
+            <div class="lbl"><i class="bi bi-hourglass-split"></i> Onay Bekleyen</div>
+            <div class="num">@ViewBag.PendingReservations</div>
+        </div>
+    </div>
+</div>
+
+<div class="row mt-4 g-3">
+    <div class="col-md-6">
+        <div class="card-stat" style="--c:#0f172a;">
+            <h5 class="fw-bold"><i class="bi bi-lightning-fill"></i> Hızlı İşlemler</h5>
+            <div class="d-flex flex-wrap gap-2 mt-3">
+                <a asp-controller="Branch" asp-action="Create" class="btn btn-primary btn-sm">
+                    <i class="bi bi-plus"></i> Şube
+                </a>
+                <a asp-controller="WorkspaceRoom" asp-action="Create" class="btn btn-warning btn-sm">
+                    <i class="bi bi-plus"></i> Oda
+                </a>
+                <a asp-controller="Amenity" asp-action="Create" class="btn btn-info btn-sm">
+                    <i class="bi bi-plus"></i> Özellik
+                </a>
+                <a asp-controller="Reports" asp-action="Index" class="btn btn-dark btn-sm">
+                    <i class="bi bi-file-earmark-bar-graph"></i> Raporlar
+                </a>
+            </div>
+        </div>
+    </div>
+    <div class="col-md-6">
+        <div class="card-stat" style="--c:#dc2626;">
+            <h5 class="fw-bold"><i class="bi bi-info-circle"></i> Sistem Bilgileri</h5>
+            <ul class="small text-muted mb-0 mt-2">
+                <li>Loglar: <code>Logs/app-YYYYMMDD.log</code> dosyasına yazılıyor</li>
+                <li>Cache: Memory cache + Response cache aktif</li>
+                <li>Auth: ASP.NET Identity (Admin / User rolleri)</li>
+                <li>Export: PDF (QuestPDF) + Excel (ClosedXML)</li>
+            </ul>
+        </div>
+    </div>
+</div>

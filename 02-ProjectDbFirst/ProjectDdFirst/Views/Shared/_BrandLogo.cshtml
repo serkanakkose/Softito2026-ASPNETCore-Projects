@@ -1,0 +1,34 @@
+@model string
+@*
+    Marka logosu gostericidir.
+    Kullanim:
+        <partial name="_BrandLogo" model="@item.BrandName" />
+        <partial name="_BrandLogo" model="@item.BrandName"
+                 view-data='new ViewDataDictionary(ViewData) { ["size"] = "lg" }' />
+
+    size: "sm" | "lg" (varsayilan: orta boy)
+    onerror ile resim yuklenemezse harf rozetine duser.
+*@
+
+@{
+    var brandName = Model ?? "";
+    var logoUrl   = BrandLogoHelper.GetLogoUrl(brandName);
+    var color     = BrandLogoHelper.GetBrandColor(brandName);
+    var initial   = BrandLogoHelper.GetInitial(brandName);
+
+    var size = ViewData["size"] as string;
+    var sizeClass = size switch
+    {
+        "lg" => " lg",
+        "sm" => " sm",
+        _    => ""
+    };
+}
+
+<span class="brand-logo@(sizeClass)">
+    <img src="@logoUrl" alt="@brandName logo"
+         onerror="this.style.display='none';this.nextElementSibling.style.display='inline-flex';" />
+    <span class="brand-logo-fallback"
+          style="display:none;background:@color;"
+          title="@brandName">@initial</span>
+</span>

@@ -1,0 +1,48 @@
+﻿@page
+@model RazorProject.Pages.Hayvanlar.EditModel
+
+<h2>Hayvan Düzenle</h2>
+
+@if (!string.IsNullOrEmpty(Model.errorMessage))
+{
+    <div class="alert alert-danger">@Model.errorMessage</div>
+}
+
+@if (!string.IsNullOrEmpty(Model.successMessage))
+{
+    <div class="alert alert-success">@Model.successMessage</div>
+}
+
+<form method="post">
+
+    <input type="hidden" name="Id" value="@Model.hayvanbilgi.Id" />
+
+    <div class="mb-3">
+        <label>Sahip ID</label>
+        <input class="form-control" name="SahipId" value="@Model.hayvanbilgi.SahipId" />
+    </div>
+
+    <div class="mb-3">
+        <label>Hayvan Adı</label>
+        <input class="form-control" name="HayvanAdi" value="@Model.hayvanbilgi.HayvanAdi" />
+    </div>
+
+    <div class="mb-3">
+        <label>Tür</label>
+        <input class="form-control" name="Tur" value="@Model.hayvanbilgi.Tur" />
+    </div>
+
+    <div class="mb-3">
+        <label>Cins</label>
+        <input class="form-control" name="Cins" value="@Model.hayvanbilgi.Cins" />
+    </div>
+
+    <div class="mb-3">
+        <label>Yaş</label>
+        <input class="form-control" name="Yas" type="number" value="@Model.hayvanbilgi.Yas" />
+    </div>
+
+    <button class="btn btn-primary">Güncelle</button>
+    <a class="btn btn-secondary" href="/Hayvanlar/Index">Geri</a>
+
+</form>

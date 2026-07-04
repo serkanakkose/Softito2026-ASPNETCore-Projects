@@ -1,0 +1,22 @@
+@model Musteri
+@{ ViewData["Title"] = "Müşteri Sil"; }
+
+<div class="page-head"><h2 style="color:var(--danger);"><i class="bi bi-exclamation-triangle-fill"></i> Müşteri Sil</h2></div>
+
+<div class="ecz-card">
+    <p>Bu müşteriyi silmek istediğinize emin misiniz?</p>
+    <dl>
+        <dt>Ad Soyad</dt><dd><strong>@Model.AdSoyad</strong></dd>
+        <dt>Telefon</dt><dd>@Model.Telefon</dd>
+        <dt>Email</dt><dd>@Model.Email</dd>
+        <dt>Doğum Tarihi</dt><dd>@Model.DogumTarihi.ToString("dd.MM.yyyy")</dd>
+    </dl>
+    <form asp-action="Delete" method="post">
+        @Html.AntiForgeryToken()
+        <input type="hidden" name="id" value="@Model.Id" />
+        <button type="submit" class="btn-action btn-del" style="padding:0.6rem 1.2rem;font-size:0.9rem;">
+            <i class="bi bi-trash"></i> Evet, Sil
+        </button>
+        <a asp-action="Index" class="btn btn-outline-secondary">İptal</a>
+    </form>
+</div>

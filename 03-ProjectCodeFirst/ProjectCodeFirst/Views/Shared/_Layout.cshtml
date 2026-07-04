@@ -1,0 +1,432 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>@ViewData["Title"] - Artistica Gallery</title>
+
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" />
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.css" rel="stylesheet" />
+    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@700;900&family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+
+    <style>
+        :root {
+            --plum:      #1a0f1f;
+            --royal:     #2d1b3d;
+            --violet:    #4c2a5b;
+            --amethyst:  #6d3d8e;
+            --gold:      #d4a952;
+            --gold-light:#f2d787;
+            --cream:     #f8f4ea;
+            --parchment: #efe6d4;
+            --ink:       #1a0f1f;
+            --text:      #4a4055;
+            --text-muted:#8a8298;
+            --border:    #2a1a35;
+            --shadow:    0 8px 25px rgba(45, 27, 61, 0.12);
+            --shadow-lg: 0 20px 50px rgba(45, 27, 61, 0.28);
+        }
+
+        * { box-sizing: border-box; }
+
+        body {
+            background: var(--cream);
+            color: var(--text);
+            font-family: 'Inter', 'Segoe UI', system-ui, sans-serif;
+            margin: 0;
+            min-height: 100vh;
+        }
+
+        h1, h2, h3, h4, h5 { font-family: 'Playfair Display', Georgia, serif; }
+
+        .app { display: flex; min-height: 100vh; }
+
+        /* === SIDEBAR === */
+        .sidebar {
+            width: 245px;
+            background: linear-gradient(180deg, var(--plum), var(--royal));
+            color: white;
+            padding: 1.5rem 0;
+            position: fixed;
+            height: 100vh;
+            overflow-y: auto;
+            box-shadow: 4px 0 20px rgba(0, 0, 0, 0.2);
+        }
+
+        .sidebar-brand {
+            display: flex; align-items: center; gap: 0.8rem;
+            padding: 0 1.5rem 1.5rem;
+            color: white; text-decoration: none;
+            border-bottom: 1px solid rgba(212, 169, 82, 0.25);
+            margin-bottom: 1rem;
+        }
+
+        .sidebar-brand .logo {
+            width: 46px; height: 46px;
+            background: linear-gradient(135deg, var(--gold), #b78832);
+            border-radius: 12px;
+            display: flex; align-items: center; justify-content: center;
+            font-size: 1.5rem; color: var(--plum);
+            box-shadow: 0 4px 15px rgba(212, 169, 82, 0.35);
+        }
+
+        .sidebar-brand .name {
+            font-family: 'Playfair Display', serif;
+            font-size: 1.35rem; font-weight: 900;
+            letter-spacing: 0.5px;
+        }
+
+        .sidebar-brand .sub {
+            display: block;
+            font-size: 0.65rem; color: var(--gold);
+            letter-spacing: 3px; text-transform: uppercase;
+            font-weight: 600;
+        }
+
+        .sidebar-section {
+            font-size: 0.65rem; color: rgba(212, 169, 82, 0.6);
+            letter-spacing: 2.5px; text-transform: uppercase;
+            padding: 1.2rem 1.5rem 0.5rem;
+            font-weight: 700;
+        }
+
+        .nav-list { list-style: none; padding: 0; margin: 0; }
+
+        .nav-list a {
+            display: flex; align-items: center; gap: 0.8rem;
+            padding: 0.85rem 1.5rem;
+            color: rgba(255, 255, 255, 0.72);
+            text-decoration: none; font-weight: 500;
+            transition: all 0.2s;
+            border-left: 3px solid transparent;
+        }
+
+        .nav-list a:hover {
+            background: var(--violet);
+            color: white;
+            border-left-color: var(--gold);
+        }
+
+        .nav-list a i { font-size: 1.1rem; width: 20px; color: var(--gold); }
+
+        /* === MAIN === */
+        .main { flex: 1; margin-left: 245px; padding: 0; }
+
+        .topbar {
+            background: white;
+            padding: 1rem 2rem;
+            box-shadow: 0 2px 10px rgba(45, 27, 61, 0.05);
+            display: flex; justify-content: space-between; align-items: center;
+            position: sticky; top: 0; z-index: 100;
+            border-bottom: 3px solid var(--gold);
+        }
+
+        .topbar-left h4 {
+            margin: 0; color: var(--plum);
+            font-weight: 800; font-size: 1.3rem;
+        }
+        .topbar-left small { color: var(--text-muted); font-size: 0.8rem; letter-spacing: 1px; }
+
+        .content { padding: 2rem; }
+
+        /* === HERO === */
+        .hero {
+            position: relative;
+            min-height: 460px;
+            border-radius: 20px;
+            overflow: hidden;
+            margin-bottom: 2rem;
+            box-shadow: var(--shadow-lg);
+            display: flex; align-items: center;
+            background: linear-gradient(120deg, var(--plum) 0%, var(--violet) 100%);
+        }
+
+        .hero-slides { position: absolute; inset: 0; z-index: 0; }
+        .hero-slide {
+            position: absolute; inset: 0;
+            background-size: cover; background-position: center;
+            opacity: 0; transition: opacity 1.8s ease-in-out;
+        }
+        .hero-slide.active {
+            opacity: 0.35;
+            animation: kenburns 10s ease-out forwards;
+        }
+        @@keyframes kenburns { from { transform: scale(1); } to { transform: scale(1.08); } }
+
+        .hero-overlay {
+            position: absolute; inset: 0;
+            background: linear-gradient(90deg,
+                rgba(26, 15, 31, 0.95) 0%,
+                rgba(45, 27, 61, 0.65) 45%,
+                rgba(45, 27, 61, 0.15) 100%);
+            z-index: 1;
+        }
+
+        .hero-content {
+            position: relative; z-index: 2;
+            padding: 4rem 3.5rem;
+            max-width: 60%; color: white;
+        }
+
+        .hero .tag {
+            background: var(--gold); color: var(--plum);
+            padding: 0.45rem 1.1rem; border-radius: 4px;
+            font-size: 0.7rem; font-weight: 800;
+            letter-spacing: 3px; text-transform: uppercase;
+            display: inline-block; margin-bottom: 1.5rem;
+        }
+
+        .hero h1 {
+            font-size: 3.2rem; font-weight: 900;
+            margin: 0 0 1rem; line-height: 1.1;
+            text-shadow: 0 2px 20px rgba(0, 0, 0, 0.5);
+            font-family: 'Playfair Display', serif;
+        }
+        .hero h1 span { color: var(--gold); font-style: italic; }
+
+        .hero p { font-size: 1.1rem; opacity: 0.9; margin-bottom: 2rem; max-width: 500px; }
+
+        .hero-stats {
+            position: absolute; bottom: 2rem; right: 2rem;
+            z-index: 3; display: flex; gap: 2.2rem; color: white;
+        }
+        .hero-stat { text-align: center; }
+        .hero-stat h3 { font-size: 2.1rem; font-weight: 900; margin: 0; color: var(--gold); font-family: 'Playfair Display', serif; }
+        .hero-stat span { font-size: 0.68rem; letter-spacing: 2.5px; text-transform: uppercase; opacity: 0.85; }
+
+        .btn-gold {
+            background: linear-gradient(135deg, var(--gold), #b78832);
+            color: var(--plum); border: none;
+            padding: 0.9rem 1.8rem; border-radius: 6px;
+            font-weight: 800; text-decoration: none;
+            display: inline-flex; align-items: center; gap: 0.5rem;
+            transition: all 0.2s;
+            text-transform: uppercase; letter-spacing: 1.2px;
+            font-size: 0.85rem;
+            box-shadow: 0 4px 14px rgba(212, 169, 82, 0.35);
+        }
+        .btn-gold:hover {
+            color: var(--plum);
+            transform: translateY(-2px);
+            box-shadow: 0 8px 22px rgba(212, 169, 82, 0.5);
+        }
+
+        .btn-ghost {
+            background: rgba(255, 255, 255, 0.08);
+            color: white; border: 2px solid rgba(212, 169, 82, 0.6);
+            padding: 0.85rem 1.8rem; border-radius: 6px;
+            font-weight: 700; text-decoration: none;
+            display: inline-flex; align-items: center; gap: 0.5rem;
+            text-transform: uppercase; letter-spacing: 1.2px;
+            font-size: 0.85rem;
+        }
+        .btn-ghost:hover { background: rgba(212, 169, 82, 0.15); color: white; }
+
+        /* === STAT CARDS === */
+        .stat-card {
+            background: white;
+            border-radius: 14px;
+            padding: 1.5rem;
+            box-shadow: var(--shadow);
+            border-left: 4px solid var(--amethyst);
+            transition: all 0.3s;
+        }
+        .stat-card:hover { transform: translateY(-4px); }
+        .stat-card.artworks    { border-left-color: var(--amethyst); }
+        .stat-card.artists     { border-left-color: var(--gold); }
+        .stat-card.categories  { border-left-color: #059669; }
+        .stat-card.exhibitions { border-left-color: #dc2626; }
+        .stat-card.sales       { border-left-color: #2563eb; }
+        .stat-card.revenue     { border-left-color: #7c3aed; }
+
+        .stat-card .icon {
+            width: 52px; height: 52px;
+            border-radius: 12px;
+            display: flex; align-items: center; justify-content: center;
+            font-size: 1.6rem; color: white; margin-bottom: 0.8rem;
+        }
+        .stat-card.artworks    .icon { background: var(--amethyst); }
+        .stat-card.artists     .icon { background: var(--gold); color: var(--plum); }
+        .stat-card.categories  .icon { background: #059669; }
+        .stat-card.exhibitions .icon { background: #dc2626; }
+        .stat-card.sales       .icon { background: #2563eb; }
+        .stat-card.revenue     .icon { background: #7c3aed; }
+
+        .stat-card h3 { font-size: 1.9rem; font-weight: 900; margin: 0; color: var(--plum); font-family: 'Playfair Display', serif; }
+        .stat-card .label { color: var(--text-muted); font-size: 0.72rem; text-transform: uppercase; letter-spacing: 1.8px; font-weight: 700; }
+
+        /* === CARDS === */
+        .card-elite {
+            background: white; border-radius: 14px;
+            padding: 1.8rem; box-shadow: var(--shadow);
+            border-top: 4px solid var(--gold);
+        }
+        .card-elite-header {
+            display: flex; justify-content: space-between; align-items: center;
+            margin-bottom: 1.4rem; padding-bottom: 1rem;
+            border-bottom: 1px solid #ececec;
+        }
+        .card-elite-header h4 {
+            margin: 0; font-weight: 700; color: var(--plum);
+            display: flex; align-items: center; gap: 0.6rem;
+            font-family: 'Playfair Display', serif;
+        }
+        .card-elite-header h4 i { color: var(--gold); }
+
+        /* === TABLES === */
+        .table-elite {
+            width: 100%; background: white;
+            border-radius: 14px; overflow: hidden;
+            box-shadow: var(--shadow);
+            border-collapse: separate; border-spacing: 0;
+        }
+        .table-elite thead { background: linear-gradient(90deg, var(--plum), var(--royal)); }
+        .table-elite thead th {
+            color: var(--gold); padding: 1rem 1.2rem;
+            font-weight: 700; font-size: 0.72rem;
+            text-transform: uppercase; letter-spacing: 2px;
+            text-align: left;
+        }
+        .table-elite tbody td {
+            padding: 1rem 1.2rem;
+            border-bottom: 1px solid #eee;
+            color: var(--text); vertical-align: middle;
+        }
+        .table-elite tbody tr:hover { background: var(--parchment); }
+        .table-elite tbody tr:last-child td { border-bottom: none; }
+
+        /* === BUTTONS === */
+        .btn-action {
+            padding: 0.4rem 0.8rem; border-radius: 6px;
+            font-size: 0.78rem; font-weight: 700;
+            text-decoration: none; display: inline-flex;
+            align-items: center; gap: 0.3rem; border: none;
+        }
+        .btn-edit { background: #fef3e2; color: #b45309; }
+        .btn-edit:hover { background: #fed7aa; color: #78350f; }
+        .btn-del { background: #fee2e2; color: #dc2626; }
+        .btn-del:hover { background: #fecaca; color: #991b1b; }
+
+        /* === PAGE HEADER === */
+        .page-section {
+            display: flex; justify-content: space-between; align-items: center;
+            margin-bottom: 1.5rem;
+        }
+        .page-section h2 {
+            font-weight: 800; color: var(--plum);
+            margin: 0; display: flex; align-items: center; gap: 0.8rem;
+            font-size: 1.7rem; font-family: 'Playfair Display', serif;
+        }
+        .page-section h2 i { color: var(--gold); }
+
+        /* === FORM === */
+        .form-elite .form-label {
+            color: var(--plum); font-weight: 700;
+            margin-bottom: 0.5rem; font-size: 0.82rem;
+            text-transform: uppercase; letter-spacing: 1.2px;
+        }
+        .form-elite .form-control,
+        .form-elite .form-select {
+            border: 2px solid #e0e0e0;
+            border-radius: 8px;
+            padding: 0.7rem 1rem;
+            transition: all 0.2s;
+        }
+        .form-elite .form-control:focus,
+        .form-elite .form-select:focus {
+            border-color: var(--amethyst);
+            box-shadow: 0 0 0 4px rgba(109, 61, 142, 0.12);
+        }
+
+        /* === PRICE === */
+        .price-tag {
+            color: var(--amethyst);
+            font-weight: 800; font-size: 1.05rem;
+            font-family: 'Playfair Display', serif;
+        }
+
+        /* === ARTWORK THUMB === */
+        .artwork-thumb {
+            width: 74px; height: 54px;
+            background: var(--parchment);
+            border-radius: 8px; overflow: hidden;
+            display: inline-flex; align-items: center; justify-content: center;
+            border: 1px solid #e5e5e5;
+            box-shadow: 0 1px 3px rgba(0,0,0,0.06);
+            flex-shrink: 0;
+        }
+        .artwork-thumb img { max-width: 100%; max-height: 100%; object-fit: cover; }
+        .artwork-thumb .placeholder {
+            color: var(--amethyst); font-size: 1.4rem;
+        }
+
+        /* === BADGE === */
+        .badge-cat {
+            background: var(--parchment); color: var(--plum);
+            padding: 0.25rem 0.7rem; border-radius: 20px;
+            font-size: 0.75rem; font-weight: 600;
+            display: inline-block;
+        }
+
+        @@media (max-width: 768px) {
+            .sidebar { transform: translateX(-100%); }
+            .main { margin-left: 0; }
+            .hero-content { max-width: 100%; padding: 2rem 1.5rem; }
+            .hero h1 { font-size: 2rem; }
+            .hero-stats { display: none; }
+        }
+    </style>
+</head>
+<body>
+
+<div class="app">
+
+    <aside class="sidebar">
+        <a class="sidebar-brand" asp-controller="Home" asp-action="Index">
+            <div class="logo"><i class="bi bi-palette-fill"></i></div>
+            <div>
+                <div class="name">Artistica</div>
+                <small class="sub">Art Gallery</small>
+            </div>
+        </a>
+
+        <div class="sidebar-section">Menü</div>
+        <ul class="nav-list">
+            <li><a asp-controller="Home" asp-action="Index"><i class="bi bi-speedometer2"></i> Dashboard</a></li>
+            <li><a asp-controller="Artwork" asp-action="Index"><i class="bi bi-image-fill"></i> Eserler</a></li>
+            <li><a asp-controller="Artist" asp-action="Index"><i class="bi bi-person-vcard-fill"></i> Sanatçılar</a></li>
+            <li><a asp-controller="Category" asp-action="Index"><i class="bi bi-tags-fill"></i> Akımlar</a></li>
+            <li><a asp-controller="Exhibition" asp-action="Index"><i class="bi bi-easel-fill"></i> Sergiler</a></li>
+            <li><a asp-controller="Sale" asp-action="Index"><i class="bi bi-cash-coin"></i> Satışlar</a></li>
+        </ul>
+
+        <div class="sidebar-section">Analiz</div>
+        <ul class="nav-list">
+            <li><a asp-controller="Reports" asp-action="Index"><i class="bi bi-bar-chart-fill"></i> Raporlar</a></li>
+        </ul>
+    </aside>
+
+    <main class="main">
+        <div class="topbar">
+            <div class="topbar-left">
+                <h4>@ViewData["Title"]</h4>
+                <small>ARTISTICA GALLERY — YÖNETİM PANELİ</small>
+            </div>
+            <div>
+                <i class="bi bi-bell" style="font-size: 1.3rem; color: var(--text-muted); margin-right: 1rem;"></i>
+                <i class="bi bi-person-circle" style="font-size: 1.8rem; color: var(--plum);"></i>
+            </div>
+        </div>
+
+        <div class="content">
+            @RenderBody()
+        </div>
+    </main>
+
+</div>
+
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+@RenderSection("Scripts", required: false)
+
+</body>
+</html>

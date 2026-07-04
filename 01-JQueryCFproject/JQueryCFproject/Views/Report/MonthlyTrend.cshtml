@@ -1,0 +1,85 @@
+@{
+    ViewData["Title"] = "Aylik Trend";
+    var data = (dynamic)ViewBag.Data;
+    double maxWeight = (double)ViewBag.MaxWeight;
+    string[] monthNames = { "", "Oca", "Sub", "Mar", "Nis", "May", "Haz", "Tem", "Agu", "Eyl", "Eki", "Kas", "Ara" };
+}
+
+<div class="d-flex justify-content-between align-items-center mb-4">
+    <div>
+        <h2 style="margin:0;color:var(--text-dark);font-weight:800;">
+            <i class="bi bi-graph-up-arrow" style="color:var(--sky);"></i> Aylik Trend
+        </h2>
+        <p style="margin:0;color:var(--text-light);">Son 12 ayin geri donusum aktivitesi</p>
+    </div>
+    <a asp-action="Index" class="btn-eco-primary" style="background:linear-gradient(135deg,var(--earth),#8d6e63);">
+        <i class="bi bi-arrow-left"></i> Raporlar
+    </a>
+</div>
+
+<!-- BAR CHART -->
+<div class="eco-card mb-4">
+    <h4 style="color:var(--text-dark);margin:0 0 1.5rem;font-weight:700;">
+        <i class="bi bi-bar-chart-line-fill" style="color:var(--sky);"></i> Atik Agirligi (kg)
+    </h4>
+
+    @if (((IEnumerable<dynamic>)data).Any())
+    {
+        <div style="display:flex;align-items:flex-end;gap:0.5rem;height:240px;border-bottom:2px solid var(--border);padding-bottom:0.5rem;">
+            @foreach (var row in data)
+            {
+                double pct = maxWeight > 0 ? ((double)row.TotalWeight / maxWeight) * 100 : 0;
+                <div style="flex:1;display:flex;flex-direction:column;align-items:center;gap:0.4rem;height:100%;justify-content:flex-end;">
+                    <small style="font-weight:700;color:var(--text-dark);font-size:0.78rem;">@(((double)row.TotalWeight).ToString("N0"))kg</small>
+                    <div style="width:100%;background:linear-gradient(180deg,var(--sky),var(--leaf));border-radius:8px 8px 0 0;height:@(pct.ToString("F1"))%;min-height:4px;transition:height 0.8s;position:relative;"
+                         title="@row.LogCount kayit">
+                    </div>
+                    <small style="color:var(--text-light);font-size:0.72rem;letter-spacing:1px;">@(monthNames[row.Month])</small>
+                </div>
+            }
+        </div>
+    }
+    else
+    {
+        <p style="color:var(--text-light);text-align:center;padding:2rem;">Son 12 ayda kayit bulunamadi.</p>
+    }
+</div>
+
+<!-- TABLO -->
+<div class="eco-card">
+    <h4 style="color:var(--text-dark);margin:0 0 1rem;font-weight:700;">
+        <i class="bi bi-table" style="color:var(--leaf);"></i> Detaylar
+    </h4>
+    <table class="eco-table">
+        <thead>
+            <tr>
+                <th>Donem</th>
+                <th>Kayit</th>
+                <th>Toplam Atik</th>
+                <th>Ortalama</th>
+            </tr>
+        </thead>
+        <tbody>
+            @foreach (var row in data)
+            {
+                double avg = row.LogCount > 0 ? (double)row.TotalWeight / (int)row.LogCount : 0;
+                <tr>
+                    <td>
+                        <strong style="color:var(--text-dark);">@(monthNames[row.Month]) @row.Year</strong>
+                    </td>
+                    <td>
+                        <span class="eco-badge">@row.LogCount kayit</span>
+                    </td>
+                    <td>
+                        <strong style="color:var(--leaf);font-size:1.05rem;">
+                            @(((double)row.TotalWeight).ToString("N1")) kg
+                        </strong>
+                    </td>
+                    <td>
+                        <small style="color:var(--text-light);">@(avg.ToString("N2")) kg/kayit</small>
+                    </td>
+                </tr>
+            }
+        </tbody>
+    </table>
+</div>

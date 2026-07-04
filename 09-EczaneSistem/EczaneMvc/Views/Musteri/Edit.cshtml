@@ -1,0 +1,32 @@
+@model Musteri
+@{ ViewData["Title"] = "Müşteri Düzenle"; }
+
+<div class="page-head"><h2><i class="bi bi-pencil-square"></i> Müşteri Düzenle</h2></div>
+
+<div class="ecz-card form-ecz">
+    <form asp-action="Edit" method="post">
+        @Html.AntiForgeryToken()
+        <input type="hidden" asp-for="Id" />
+        <div class="mb-3">
+            <label asp-for="AdSoyad" class="form-label"></label>
+            <input asp-for="AdSoyad" class="form-control" />
+        </div>
+        <div class="row">
+            <div class="col-md-6 mb-3">
+                <label asp-for="Telefon" class="form-label"></label>
+                <input asp-for="Telefon" class="form-control" />
+            </div>
+            <div class="col-md-6 mb-3">
+                <label asp-for="Email" class="form-label"></label>
+                <input asp-for="Email" type="email" class="form-control" />
+            </div>
+        </div>
+        <div class="mb-3">
+            <label asp-for="DogumTarihi" class="form-label"></label>
+            <input asp-for="DogumTarihi" type="date" class="form-control"
+                   value="@Model.DogumTarihi.ToString("yyyy-MM-dd")" />
+        </div>
+        <button type="submit" class="btn-ecz-primary"><i class="bi bi-check-circle"></i> Güncelle</button>
+        <a asp-action="Index" class="btn btn-outline-secondary">Geri</a>
+    </form>
+</div>

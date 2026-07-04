@@ -1,0 +1,82 @@
+@page
+@model RazorProject.Pages.Raporlar.EnCokMuayeneModel
+@{
+    ViewData["Title"] = "En Cok Muayene Olan Hayvanlar";
+    int rank = 1;
+}
+
+<div class="pet-page-header">
+    <h2><i class="bi bi-trophy-fill"></i> En Cok Muayene Olan Hayvanlar</h2>
+    <a href="/Raporlar/Index" class="btn-pet" style="background:linear-gradient(135deg,#9ca3af,#6b7280);">
+        <i class="bi bi-arrow-left"></i> Raporlar
+    </a>
+</div>
+
+<div class="pet-card">
+    @if (Model.Liste.Count == 0)
+    {
+        <p style="color:var(--text-light);text-align:center;padding:2rem;">Muayene kaydi bulunamadi.</p>
+    }
+    else
+    {
+        <table class="pet-table">
+            <thead>
+                <tr>
+                    <th style="width:80px;">Sira</th>
+                    <th>Hayvan</th>
+                    <th>Tur / Cins</th>
+                    <th>Sahip</th>
+                    <th>Muayene Sayisi</th>
+                    <th>Son Muayene</th>
+                </tr>
+            </thead>
+            <tbody>
+                @foreach (var row in Model.Liste)
+                {
+                    string medal = rank == 1 ? "🥇" : rank == 2 ? "🥈" : rank == 3 ? "🥉" : "";
+                    <tr>
+                        <td>
+                            <div style="display:inline-flex;align-items:center;gap:0.4rem;font-weight:800;color:var(--text-dark);">
+                                @if (!string.IsNullOrEmpty(medal))
+                                {
+                                    <span style="font-size:1.4rem;">@medal</span>
+                                }
+                                <span>@rank</span>
+                            </div>
+                        </td>
+                        <td>
+                            <div style="display:inline-flex;align-items:center;gap:0.6rem;">
+                                <div style="width:36px;height:36px;background:linear-gradient(135deg,var(--primary),var(--rose));color:white;border-radius:50%;display:flex;align-items:center;justify-content:center;font-weight:700;">
+                                    <i class="bi bi-heart-fill"></i>
+                                </div>
+                                <strong style="color:var(--text-dark);">@row.HayvanAdi</strong>
+                            </div>
+                        </td>
+                        <td>
+                            <span style="background:var(--peach);color:var(--text-dark);padding:0.25rem 0.7rem;border-radius:20px;font-weight:600;font-size:0.85rem;">
+                                @row.Tur
+                            </span>
+                            <small style="color:var(--text-light);display:block;margin-top:0.2rem;">@row.Cins</small>
+                        </td>
+                        <td>
+                            <i class="bi bi-person-fill" style="color:var(--primary);"></i>
+                            <strong>@row.SahipAdi</strong>
+                        </td>
+                        <td>
+                            <span style="background:linear-gradient(135deg,var(--orange),#f59e0b);color:white;padding:0.35rem 0.9rem;border-radius:20px;font-weight:700;font-size:0.95rem;">
+                                <i class="bi bi-clipboard2-pulse-fill"></i> @row.MuayeneSayisi
+                            </span>
+                        </td>
+                        <td>
+                            @if (row.SonMuayene.HasValue)
+                            {
+                                <small style="color:var(--text-light);"><i class="bi bi-calendar3"></i> @row.SonMuayene.Value.ToString("dd MMM yyyy")</small>
+                            }
+                        </td>
+                    </tr>
+                    rank++;
+                }
+            </tbody>
+        </table>
+    }
+</div>

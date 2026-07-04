@@ -1,0 +1,32 @@
+@model Branch
+@{
+    ViewData["Title"] = "Şube Düzenle";
+}
+
+<h2><i class="bi bi-pencil"></i> Şube Düzenle</h2>
+
+<div class="card-stat" style="--c:#f97316; max-width:600px;">
+    <form asp-action="Edit" method="post">
+        <input type="hidden" asp-for="Id" />
+        <div asp-validation-summary="ModelOnly" class="text-danger"></div>
+        <div class="mb-3">
+            <label asp-for="Name" class="form-label">Şube Adı</label>
+            <input asp-for="Name" class="form-control" />
+            <span asp-validation-for="Name" class="text-danger"></span>
+        </div>
+        <div class="mb-3">
+            <label asp-for="City" class="form-label">Şehir</label>
+            <input asp-for="City" class="form-control" />
+        </div>
+        <div class="mb-3">
+            <label asp-for="Address" class="form-label">Adres</label>
+            <textarea asp-for="Address" class="form-control" rows="2"></textarea>
+        </div>
+        <button type="submit" class="btn btn-warning">
+            <i class="bi bi-check"></i> Güncelle
+        </button>
+        <a asp-action="Index" class="btn btn-secondary">İptal</a>
+    </form>
+</div>
+
+@section Scripts { <partial name="_ValidationScriptsPartial" /> }

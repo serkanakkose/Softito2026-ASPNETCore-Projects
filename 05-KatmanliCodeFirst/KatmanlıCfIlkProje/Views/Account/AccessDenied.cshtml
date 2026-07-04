@@ -1,0 +1,9 @@
+@{ ViewData["Title"] = "Yetkisiz"; Layout = "_AccountLayout"; }
+<div class="account-box text-center">
+    <i class="bi bi-shield-x" style="font-size: 4rem; color: #dc2626;"></i>
+    <h2 class="mt-3">Erişim Yetkin Yok</h2>
+    <p class="text-muted">Bu sayfaya erişmek için gerekli yetkin bulunmuyor.</p>
+    <a asp-controller="Home" asp-action="Index" class="btn mt-2" style="background:#b45309;color:white;">
+        <i class="bi bi-house"></i> Anasayfaya Dön
+    </a>
+</div>

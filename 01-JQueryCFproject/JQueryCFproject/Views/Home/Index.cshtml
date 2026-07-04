@@ -1,0 +1,115 @@
+@{
+    ViewData["Title"] = "Anasayfa";
+}
+
+<!-- FULL-BLEED HERO -->
+<div class="eco-hero">
+    <div class="eco-hero-slides">
+        <div class="eco-hero-slide active" style="background-image: url('https://images.unsplash.com/photo-1542601906990-b4d3fb778b09?w=1920&q=85');"></div>
+        <div class="eco-hero-slide"        style="background-image: url('https://images.unsplash.com/photo-1532601224476-15c79f2f7a51?w=1920&q=85');"></div>
+        <div class="eco-hero-slide"        style="background-image: url('https://images.unsplash.com/photo-1497436072909-60f360e1d4b1?w=1920&q=85');"></div>
+        <div class="eco-hero-slide"        style="background-image: url('https://images.unsplash.com/photo-1559827260-dc66d52bef19?w=1920&q=85');"></div>
+    </div>
+
+    <div class="eco-hero-overlay"></div>
+
+    <div class="eco-hero-content">
+        <span class="eco-hero-tag"><i class="bi bi-tree-fill"></i> Green Future</span>
+        <h1>Sehrini <strong>Sifirla, Donustur, Yenile!</strong></h1>
+        <p>EcoSmart Cycle ile geri donusum surecini takip et, cevreye katkida bulun, puanlarini topla. Yarinin sehri, bugunden basliyor.</p>
+
+        <div style="display: flex; gap: 1rem; margin-top: 0.5rem;">
+            <a href="/Disposal/Index" class="btn-eco-primary">
+                <i class="bi bi-clipboard-data"></i> Atik Kayitlari
+            </a>
+            <a href="/RecycleCenter/Index" class="btn-eco-primary" style="background: rgba(255,255,255,0.2); backdrop-filter: blur(10px); border: 2px solid rgba(255,255,255,0.3);">
+                <i class="bi bi-building"></i> Merkezler
+            </a>
+        </div>
+    </div>
+</div>
+
+<!-- STAT CARDS -->
+<div class="row g-3 mb-4">
+    <div class="col-md-3 col-sm-6">
+        <div class="eco-stat green">
+            <div class="icon"><i class="bi bi-recycle"></i></div>
+            <h3>2.4t</h3>
+            <div class="label">Toplam Geri Donusum</div>
+        </div>
+    </div>
+    <div class="col-md-3 col-sm-6">
+        <div class="eco-stat sun">
+            <div class="icon"><i class="bi bi-stars"></i></div>
+            <h3>1850</h3>
+            <div class="label">Toplanan Puan</div>
+        </div>
+    </div>
+    <div class="col-md-3 col-sm-6">
+        <div class="eco-stat earth">
+            <div class="icon"><i class="bi bi-tree-fill"></i></div>
+            <h3>34</h3>
+            <div class="label">Kurtarilan Agac</div>
+        </div>
+    </div>
+    <div class="col-md-3 col-sm-6">
+        <div class="eco-stat sky">
+            <div class="icon"><i class="bi bi-droplet-fill"></i></div>
+            <h3>980 lt</h3>
+            <div class="label">Tasarruflu Su</div>
+        </div>
+    </div>
+</div>
+
+<!-- 3 MODULE QUICK LINKS -->
+<div class="row g-4">
+    <div class="col-md-4">
+        <a href="/Disposal/Index" style="text-decoration:none;">
+            <div class="eco-card text-center" style="cursor: pointer; transition: all 0.2s;" onmouseover="this.style.transform='translateY(-4px)'" onmouseout="this.style.transform='translateY(0)'">
+                <div style="width:80px;height:80px;background:linear-gradient(135deg,var(--leaf),var(--moss));border-radius:20px;display:flex;align-items:center;justify-content:center;color:white;font-size:2rem;margin:0 auto 1rem;">
+                    <i class="bi bi-clipboard-data-fill"></i>
+                </div>
+                <h4 style="color:var(--text-dark);font-weight:700;">Atik Kayitlari</h4>
+                <p style="color:var(--text-light);margin:0;">Geri donusum islemlerini kaydet ve takip et</p>
+            </div>
+        </a>
+    </div>
+
+    <div class="col-md-4">
+        <a href="/RecycleCenter/Index" style="text-decoration:none;">
+            <div class="eco-card text-center" style="cursor: pointer; transition: all 0.2s;" onmouseover="this.style.transform='translateY(-4px)'" onmouseout="this.style.transform='translateY(0)'">
+                <div style="width:80px;height:80px;background:linear-gradient(135deg,var(--earth),#8d6e63);border-radius:20px;display:flex;align-items:center;justify-content:center;color:white;font-size:2rem;margin:0 auto 1rem;">
+                    <i class="bi bi-building-fill"></i>
+                </div>
+                <h4 style="color:var(--text-dark);font-weight:700;">Geri Donusum Merkezleri</h4>
+                <p style="color:var(--text-light);margin:0;">Sehir genelindeki tum merkezleri yonet</p>
+            </div>
+        </a>
+    </div>
+
+    <div class="col-md-4">
+        <a href="/WasteType/Index" style="text-decoration:none;">
+            <div class="eco-card text-center" style="cursor: pointer; transition: all 0.2s;" onmouseover="this.style.transform='translateY(-4px)'" onmouseout="this.style.transform='translateY(0)'">
+                <div style="width:80px;height:80px;background:linear-gradient(135deg,var(--sun),#ffa726);border-radius:20px;display:flex;align-items:center;justify-content:center;color:white;font-size:2rem;margin:0 auto 1rem;">
+                    <i class="bi bi-tag-fill"></i>
+                </div>
+                <h4 style="color:var(--text-dark);font-weight:700;">Atik Tipleri</h4>
+                <p style="color:var(--text-light);margin:0;">Atik turleri ve puan tablosu yonetimi</p>
+            </div>
+        </a>
+    </div>
+</div>
+
+@section Scripts {
+    <script>
+        (function () {
+            const slides = document.querySelectorAll('.eco-hero-slide');
+            let i = 0;
+            setInterval(function () {
+                slides[i].classList.remove('active');
+                i = (i + 1) % slides.length;
+                slides[i].classList.add('active');
+            }, 5000);
+        })();
+    </script>
+}

@@ -1,0 +1,42 @@
+@model Artwork
+
+@{ ViewData["Title"] = "Eser Sil"; }
+
+<div class="page-section">
+    <h2 style="color:#dc2626;"><i class="bi bi-exclamation-triangle-fill"></i> Eser Sil</h2>
+</div>
+
+<div class="card-elite">
+    <div class="row">
+        <div class="col-md-4">
+            <div class="artwork-thumb" style="width:100%;height:220px;">
+                @if (!string.IsNullOrEmpty(Model.ImageUrl))
+                {
+                    <img src="@Model.ImageUrl" alt="@Model.Title" />
+                }
+                else
+                {
+                    <span class="placeholder" style="font-size:3rem;"><i class="bi bi-palette"></i></span>
+                }
+            </div>
+        </div>
+        <div class="col-md-8">
+            <p>Bu eseri silmek istediğinize emin misiniz?</p>
+            <dl>
+                <dt>Eser Adı</dt><dd><strong style="font-family:'Playfair Display',serif;">@Model.Title</strong></dd>
+                <dt>Sanatçı</dt><dd>@Model.Artist?.FullName</dd>
+                <dt>Akım</dt><dd><span class="badge-cat">@Model.Category?.Name</span></dd>
+                <dt>Yıl / Teknik</dt><dd>@Model.Year · @Model.Medium</dd>
+                <dt>Tahmini Değer</dt><dd><span class="price-tag">@Model.EstimatedPrice.ToString("N0") ₺</span></dd>
+            </dl>
+
+            <form method="post">
+                <input type="hidden" asp-for="ArtworkId" />
+                <button type="submit" class="btn-action btn-del" style="padding:0.7rem 1.4rem;font-size:0.9rem;">
+                    <i class="bi bi-trash"></i> Evet, Sil
+                </button>
+                <a asp-action="Index" class="btn-ghost" style="color:var(--plum);border-color:var(--amethyst);">İptal</a>
+            </form>
+        </div>
+    </div>
+</div>

@@ -1,0 +1,36 @@
+@model Reservation
+@{
+    ViewData["Title"] = "Yeni Rezervasyon";
+}
+
+<h2>Yeni Rezervasyon</h2>
+
+<form method="post">
+    <div class="mb-2">
+        <label>Müşteri</label>
+        <select asp-for="CustomerId" asp-items="ViewBag.Customers" class="form-control"></select>
+    </div>
+
+    <div class="mb-2">
+        <label>Oda</label>
+        <select asp-for="RoomId" asp-items="ViewBag.Rooms" class="form-control"></select>
+    </div>
+
+    <div class="mb-2">
+        <label>Giriş Tarihi</label>
+        <input asp-for="CheckInDate" type="date" class="form-control" />
+    </div>
+
+    <div class="mb-2">
+        <label>Çıkış Tarihi</label>
+        <input asp-for="CheckOutDate" type="date" class="form-control" />
+    </div>
+
+    <div class="mb-2 form-check">
+        <input asp-for="IsCancelled" class="form-check-input" />
+        <label class="form-check-label">İptal mi?</label>
+    </div>
+
+    <button class="btn btn-success">Kaydet</button>
+    <a asp-action="Index" class="btn btn-secondary">İptal</a>
+</form>

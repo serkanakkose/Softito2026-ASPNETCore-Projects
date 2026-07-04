@@ -1,0 +1,48 @@
+@model WorkspaceRoom
+@{
+    ViewData["Title"] = Model.RoomName;
+}
+
+<a asp-action="Index" class="btn btn-outline-secondary btn-sm mb-3">
+    <i class="bi bi-arrow-left"></i> Listeye Dön
+</a>
+
+<div class="row g-4">
+    <div class="col-md-6">
+        @if (!string.IsNullOrEmpty(Model.ImageUrl))
+        {
+            <img src="@Model.ImageUrl" class="img-fluid rounded-3 shadow-sm" alt="@Model.RoomName" />
+        }
+        else
+        {
+            <div style="height:300px; background:#f1f5f9; border-radius:14px; display:flex; align-items:center; justify-content:center;">
+                <i class="bi bi-image" style="font-size:4rem; color:#94a3b8;"></i>
+            </div>
+        }
+    </div>
+    <div class="col-md-6">
+        <h2 class="fw-bold">@Model.RoomName</h2>
+        <p class="text-muted">
+            <i class="bi bi-building"></i> @Model.Branch.Name —
+            <i class="bi bi-geo-alt"></i> @Model.Branch.City
+        </p>
+        <hr />
+        <ul class="list-unstyled fs-5">
+            <li><strong>Kapasite:</strong> @Model.Capacity kişi</li>
+            <li><strong>Saatlik fiyat:</strong> <span class="text-primary fw-bold">@Model.PricePerHour.ToString("C")</span></li>
+            <li><strong>Adres:</strong> @Model.Branch.Address</li>
+        </ul>
+        <h6 class="mt-3">Donanım & Özellikler</h6>
+        <div class="mb-3">
+            @foreach (var ra in Model.RoomAmenities)
+            {
+                <span class="badge bg-primary me-1 p-2">
+                    <i class="bi @ra.Amenity.IconCss"></i> @ra.Amenity.Name
+                </span>
+            }
+        </div>
+        <a asp-controller="Reservation" asp-action="Create" asp-route-roomId="@Model.Id" class="btn btn-success btn-lg w-100">
+            <i class="bi bi-calendar-plus"></i> Bu Odayı Rezerve Et
+        </a>
+    </div>
+</div>

@@ -1,0 +1,4 @@
+<Solution>
+  <Project Path="MountainClubApi/MountainClubApi.csproj" />
+  <Project Path="MountainClubMVC/MountainClubMVC.csproj" />
+</Solution>

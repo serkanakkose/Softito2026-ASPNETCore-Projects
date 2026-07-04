@@ -1,0 +1,348 @@
+@{
+    ViewData["Title"] = "Anasayfa";
+    Layout = "~/Views/Shared/_Layout.cshtml";
+}
+
+<style>
+    .royal-stage { margin: -2.5rem -3rem; }
+
+    /* SECTION 1 - DIAGONAL HERO */
+    .royal-stage-hero {
+        position: relative;
+        min-height: 480px;
+        overflow: hidden;
+        clip-path: polygon(0 0, 100% 0, 100% calc(100% - 70px), 0 100%);
+    }
+
+    .royal-stage-hero-slides { position: absolute; inset: 0; z-index: 0; }
+
+    .royal-stage-hero-slide {
+        position: absolute;
+        inset: 0;
+        background-size: cover;
+        background-position: center;
+        opacity: 0;
+        transition: opacity 2s ease-in-out;
+    }
+
+    .royal-stage-hero-slide.active {
+        opacity: 1;
+        animation: stage-zoom 10s ease-out forwards;
+    }
+
+    @@keyframes stage-zoom {
+        from { transform: scale(1); }
+        to   { transform: scale(1.1); }
+    }
+
+    .royal-stage-hero-overlay {
+        position: absolute;
+        inset: 0;
+        background: linear-gradient(135deg,
+            rgba(10,25,41,0.85) 0%,
+            rgba(19,47,76,0.6) 60%,
+            rgba(10,25,41,0.4) 100%);
+        z-index: 1;
+    }
+
+    .royal-stage-hero-content {
+        position: relative;
+        z-index: 2;
+        padding: 4rem 3.5rem 6rem;
+        color: white;
+        max-width: 700px;
+        min-height: 480px;
+        display: flex;
+        flex-direction: column;
+        justify-content: center;
+    }
+
+    .stage-tag {
+        display: inline-flex;
+        align-items: center;
+        gap: 0.5rem;
+        color: var(--gold);
+        font-size: 0.75rem;
+        letter-spacing: 4px;
+        text-transform: uppercase;
+        font-weight: 600;
+        margin-bottom: 1.5rem;
+        border-bottom: 1px solid var(--gold);
+        padding-bottom: 0.5rem;
+        width: fit-content;
+    }
+
+    .royal-stage-hero h1 {
+        font-size: 3.2rem;
+        font-weight: 900;
+        margin: 0 0 1rem;
+        line-height: 1.05;
+        text-shadow: 0 2px 20px rgba(0,0,0,0.5);
+    }
+    .royal-stage-hero h1 em { font-style: italic; color: var(--gold); }
+
+    .royal-stage-hero p {
+        font-size: 1.05rem;
+        opacity: 0.95;
+        margin-bottom: 2rem;
+        text-shadow: 0 2px 10px rgba(0,0,0,0.3);
+        max-width: 480px;
+    }
+
+    /* SECTION 2 - DIAGONAL STATS (white) */
+    .royal-stage-stats {
+        background: white;
+        padding: 5rem 3.5rem 4rem;
+        margin-top: -70px;
+        position: relative;
+        clip-path: polygon(0 70px, 100% 0, 100% 100%, 0 100%);
+    }
+
+    .stage-section-title {
+        font-size: 2rem;
+        color: var(--navy);
+        margin: 0 0 0.4rem;
+    }
+    .stage-section-title em { color: var(--gold); font-style: italic; }
+
+    .stage-section-sub {
+        font-size: 0.75rem;
+        color: var(--text-light);
+        text-transform: uppercase;
+        letter-spacing: 4px;
+        margin-bottom: 2rem;
+    }
+
+    /* SECTION 3 - DIAGONAL MODULES (dark navy) */
+    .royal-stage-modules {
+        background:
+            linear-gradient(135deg, rgba(10,25,41,0.95), rgba(19,47,76,0.95)),
+            url('https://images.unsplash.com/photo-1582719508461-905c673771fd?w=1800&q=85') center/cover;
+        padding: 5rem 3.5rem;
+        margin-top: -70px;
+        position: relative;
+        clip-path: polygon(0 70px, 100% 0, 100% 100%, 0 100%);
+        color: white;
+    }
+
+    .royal-stage-modules .stage-section-title { color: white; }
+    .royal-stage-modules .stage-section-sub { color: var(--gold); }
+
+    .module-card {
+        background: rgba(255,255,255,0.04);
+        backdrop-filter: blur(10px);
+        padding: 1.8rem 1.6rem;
+        border: 1px solid rgba(201,164,92,0.25);
+        text-decoration: none;
+        color: white;
+        display: block;
+        transition: all 0.3s;
+        position: relative;
+        overflow: hidden;
+        min-height: 200px;
+    }
+
+    .module-card:hover {
+        background: rgba(201,164,92,0.12);
+        border-color: var(--gold);
+        color: white;
+        transform: translateY(-6px);
+    }
+
+    .module-card-icon {
+        width: 52px;
+        height: 52px;
+        background: var(--gold);
+        color: var(--navy);
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        font-size: 1.5rem;
+        margin-bottom: 1rem;
+    }
+
+    .module-card h4 {
+        font-size: 1.25rem;
+        margin: 0 0 0.4rem;
+        color: white;
+        font-weight: 700;
+    }
+
+    .module-card p {
+        font-size: 0.82rem;
+        color: rgba(255,255,255,0.7);
+        margin: 0;
+    }
+
+    .module-card .arrow {
+        position: absolute;
+        bottom: 1.2rem;
+        right: 1.4rem;
+        color: var(--gold);
+        font-size: 1.3rem;
+    }
+
+    /* SECTION 4 - WELCOME RIBBON */
+    .royal-stage-ribbon {
+        background: white;
+        padding: 4rem 3.5rem;
+        margin-top: -70px;
+        clip-path: polygon(0 70px, 100% 0, 100% 100%, 0 100%);
+        text-align: center;
+    }
+
+    .royal-stage-ribbon h3 {
+        font-size: 1.9rem;
+        color: var(--navy);
+        margin: 0 0 0.6rem;
+    }
+    .royal-stage-ribbon h3 em { color: var(--gold); font-style: italic; }
+
+    .royal-stage-ribbon p {
+        color: var(--text-light);
+        letter-spacing: 1px;
+        margin: 0;
+        font-size: 0.95rem;
+    }
+
+    .royal-stage-ribbon .ornament {
+        color: var(--gold);
+        font-size: 1.2rem;
+        margin-bottom: 0.8rem;
+        letter-spacing: 8px;
+    }
+
+    @@media (max-width: 992px) {
+        .royal-stage { margin: -1.5rem; }
+        .royal-stage-hero-content { padding: 3rem 1.5rem 5rem; min-height: auto; }
+        .royal-stage-hero h1 { font-size: 2.2rem; }
+        .royal-stage-stats,
+        .royal-stage-modules,
+        .royal-stage-ribbon { padding: 4rem 1.5rem; }
+    }
+</style>
+
+<div class="royal-stage">
+
+    <!-- SECTION 1: DIAGONAL HERO -->
+    <section class="royal-stage-hero">
+        <div class="royal-stage-hero-slides">
+            <div class="royal-stage-hero-slide active" style="background-image: url('https://images.unsplash.com/photo-1566073771259-6a8506099945?w=1920&q=85');"></div>
+            <div class="royal-stage-hero-slide"        style="background-image: url('https://images.unsplash.com/photo-1542314831-068cd1dbfeeb?w=1920&q=85');"></div>
+            <div class="royal-stage-hero-slide"        style="background-image: url('https://images.unsplash.com/photo-1571896349842-33c89424de2d?w=1920&q=85');"></div>
+            <div class="royal-stage-hero-slide"        style="background-image: url('https://images.unsplash.com/photo-1582719508461-905c673771fd?w=1920&q=85');"></div>
+        </div>
+        <div class="royal-stage-hero-overlay"></div>
+        <div class="royal-stage-hero-content">
+            <span class="stage-tag"><i class="bi bi-stars"></i> Five Star Luxury</span>
+            <h1>Konfor ve <em>Asalet</em><br/>Ayni Catida</h1>
+            <p>Grand Royal Hotel'de unutulmaz konaklama deneyimi. Premium hizmet, esiz manzara ve mukemmel ayrintilar.</p>
+            <div style="display: flex; gap: 1rem;">
+                <a href="/Reservation/Index" class="btn-gold">
+                    <i class="bi bi-calendar-check"></i> Rezervasyonlar
+                </a>
+                <a href="/Room/Index" class="btn-outline-gold">
+                    <i class="bi bi-door-open"></i> Odalari Gor
+                </a>
+            </div>
+        </div>
+    </section>
+
+    <!-- SECTION 2: STATS (white, diagonal top) -->
+    <section class="royal-stage-stats">
+        <h2 class="stage-section-title">Hotelimizin <em>rakamlari</em></h2>
+        <div class="stage-section-sub">— By the numbers —</div>
+        <div class="row g-3">
+            <div class="col-md-3 col-sm-6">
+                <div class="luxe-stat">
+                    <div class="icon"><i class="bi bi-person-fill"></i></div>
+                    <h3>10</h3>
+                    <div class="label">Toplam Misafir</div>
+                </div>
+            </div>
+            <div class="col-md-3 col-sm-6">
+                <div class="luxe-stat">
+                    <div class="icon"><i class="bi bi-door-open-fill"></i></div>
+                    <h3>10</h3>
+                    <div class="label">Oda Sayisi</div>
+                </div>
+            </div>
+            <div class="col-md-3 col-sm-6">
+                <div class="luxe-stat">
+                    <div class="icon"><i class="bi bi-calendar-check-fill"></i></div>
+                    <h3>10</h3>
+                    <div class="label">Rezervasyon</div>
+                </div>
+            </div>
+            <div class="col-md-3 col-sm-6">
+                <div class="luxe-stat">
+                    <div class="icon"><i class="bi bi-stars"></i></div>
+                    <h3>5&starf;</h3>
+                    <div class="label">Lyks Hizmet</div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- SECTION 3: MODULES (dark navy, diagonal top) -->
+    <section class="royal-stage-modules">
+        <h2 class="stage-section-title">Yonetim <em>Modulleri</em></h2>
+        <div class="stage-section-sub">— Management Suite —</div>
+        <div class="row g-3">
+            <div class="col-md-6 col-lg-3">
+                <a asp-controller="Customer" asp-action="Index" class="module-card">
+                    <div class="module-card-icon"><i class="bi bi-person-fill"></i></div>
+                    <h4>Misafirler</h4>
+                    <p>Otel misafir bilgileri ve TC kayitlari</p>
+                    <i class="bi bi-arrow-right arrow"></i>
+                </a>
+            </div>
+            <div class="col-md-6 col-lg-3">
+                <a asp-controller="Room" asp-action="Index" class="module-card">
+                    <div class="module-card-icon"><i class="bi bi-door-open-fill"></i></div>
+                    <h4>Odalar</h4>
+                    <p>Lyks oda envanteri yonetimi</p>
+                    <i class="bi bi-arrow-right arrow"></i>
+                </a>
+            </div>
+            <div class="col-md-6 col-lg-3">
+                <a asp-controller="Reservation" asp-action="Index" class="module-card">
+                    <div class="module-card-icon"><i class="bi bi-calendar-check-fill"></i></div>
+                    <h4>Rezervasyonlar</h4>
+                    <p>Aktif ve gecmis rezervasyon takibi</p>
+                    <i class="bi bi-arrow-right arrow"></i>
+                </a>
+            </div>
+            <div class="col-md-6 col-lg-3">
+                <a asp-controller="Report" asp-action="Index" class="module-card">
+                    <div class="module-card-icon"><i class="bi bi-bar-chart-fill"></i></div>
+                    <h4>Raporlar</h4>
+                    <p>Performans ve durum raporlamasi</p>
+                    <i class="bi bi-arrow-right arrow"></i>
+                </a>
+            </div>
+        </div>
+    </section>
+
+    <!-- SECTION 4: WELCOME RIBBON (white, diagonal top) -->
+    <section class="royal-stage-ribbon">
+        <div class="ornament">&starf; &diam; &starf;</div>
+        <h3>Ozel <em>Konaklama</em> Deneyimi</h3>
+        <p>Saraylarin asaletini, modern konforun rahatligini bir araya getirdik.</p>
+    </section>
+
+</div>
+
+@section Scripts {
+    <script>
+        (function () {
+            const slides = document.querySelectorAll('.royal-stage-hero-slide');
+            let i = 0;
+            setInterval(function () {
+                slides[i].classList.remove('active');
+                i = (i + 1) % slides.length;
+                slides[i].classList.add('active');
+            }, 5000);
+        })();
+    </script>
+}

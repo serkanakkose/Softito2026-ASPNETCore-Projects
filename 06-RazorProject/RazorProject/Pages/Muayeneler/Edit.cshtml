@@ -1,0 +1,52 @@
+﻿@page
+@model RazorProject.Pages.Muayeneler.EditModel
+
+<h2>Muayene Düzenle</h2>
+
+@if (!string.IsNullOrEmpty(Model.errorMessage))
+{
+    <div class="alert alert-danger">@Model.errorMessage</div>
+}
+
+@if (!string.IsNullOrEmpty(Model.successMessage))
+{
+    <div class="alert alert-success">@Model.successMessage</div>
+}
+
+<form method="post">
+
+    <input type="hidden" name="Id" value="@Model.muayenebilgi.Id" />
+
+    <div class="mb-3">
+        <label>Hayvan ID</label>
+        <input class="form-control"
+               name="HayvanId"
+               value="@Model.muayenebilgi.HayvanId" />
+    </div>
+
+    <div class="mb-3">
+        <label>Muayene Tarihi</label>
+        <input class="form-control"
+               type="date"
+               name="MuayeneTarihi"
+               value="@Model.muayenebilgi.MuayeneTarihi.ToString("yyyy-MM-dd")" />
+    </div>
+
+    <div class="mb-3">
+        <label>Şikayet</label>
+        <input class="form-control"
+               name="Sikayet"
+               value="@Model.muayenebilgi.Sikayet" />
+    </div>
+
+    <div class="mb-3">
+        <label>Tedavi</label>
+        <input class="form-control"
+               name="Tedavi"
+               value="@Model.muayenebilgi.Tedavi" />
+    </div>
+
+    <button class="btn btn-primary">Güncelle</button>
+    <a class="btn btn-secondary" href="/Muayeneler/Index">Geri</a>
+
+</form>

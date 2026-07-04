@@ -1,0 +1,62 @@
+@model IEnumerable<WorkspaceRoom>
+@{
+    ViewData["Title"] = "Odalar";
+}
+
+<div class="d-flex justify-content-between align-items-center mb-3">
+    <h2><i class="bi bi-door-open"></i> Çalışma Odaları</h2>
+    <a asp-action="Create" class="btn btn-warning">
+        <i class="bi bi-plus-circle"></i> Yeni Oda
+    </a>
+</div>
+
+<div class="row g-3">
+    @foreach (var r in Model)
+    {
+        <div class="col-md-4">
+            <div class="card-stat" style="--c:#f97316; padding:0; overflow:hidden;">
+                @if (!string.IsNullOrEmpty(r.ImageUrl))
+                {
+                    <img src="@r.ImageUrl" alt="@r.RoomName" style="width:100%; height:160px; object-fit:cover;" />
+                }
+                else
+                {
+                    <div style="height:160px; background:#f1f5f9; display:flex; align-items:center; justify-content:center;">
+                        <i class="bi bi-image" style="font-size:2.5rem; color:#94a3b8;"></i>
+                    </div>
+                }
+                <div style="padding:1rem;">
+                    <h5 class="fw-bold">@r.RoomName</h5>
+                    <p class="small text-muted mb-1">
+                        <i class="bi bi-building"></i> @r.Branch?.Name
+                    </p>
+                    <p class="small mb-2">
+                        <i class="bi bi-people"></i> @r.Capacity kişi •
+                        <i class="bi bi-cash"></i> @r.PricePerHour.ToString("C")/saat
+                    </p>
+                    <div class="mb-2">
+                        @foreach (var ra in r.RoomAmenities)
+                        {
+                            <span class="badge bg-light text-dark me-1">
+                                <i class="bi @ra.Amenity.IconCss"></i> @ra.Amenity.Name
+                            </span>
+                        }
+                    </div>
+                    <a asp-action="Edit" asp-route-id="@r.Id" class="btn btn-sm btn-warning">
+                        <i class="bi bi-pencil"></i> Düzenle
+                    </a>
+                    <form asp-action="Delete" asp-route-id="@r.Id" method="post" class="d-inline" onsubmit="return confirm('Bu oda silinsin mi?');">
+                        @Html.AntiForgeryToken()
+                        <button type="submit" class="btn btn-sm btn-danger">
+                            <i class="bi bi-trash"></i> Sil
+                        </button>
+                    </form>
+                </div>
+            </div>
+        </div>
+    }
+    @if (!Model.Any())
+    {
+        <div class="col-12"><div class="alert alert-info">Henüz oda yok.</div></div>
+    }
+</div>

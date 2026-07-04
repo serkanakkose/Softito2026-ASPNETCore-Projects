@@ -1,0 +1,30 @@
+﻿@model ProjectDdFirst.Models.Customer
+
+<h2>Müşteri Güncelle</h2>
+
+<form method="post">
+
+    <input type="hidden" asp-for="CustomerId" />
+
+    <div class="mb-2">
+        <label>Ad</label>
+        <input asp-for="FirstName" class="form-control" />
+    </div>
+
+    <div class="mb-2">
+        <label>Soyad</label>
+        <input asp-for="LastName" class="form-control" />
+    </div>
+
+    <div class="mb-2">
+        <label>Telefon</label>
+        <input asp-for="Phone" class="form-control" />
+    </div>
+
+    <div class="mb-2">
+        <label>Email</label>
+        <input asp-for="Email" class="form-control" />
+    </div>
+
+    <button class="btn btn-primary">Güncelle</button>
+</form>

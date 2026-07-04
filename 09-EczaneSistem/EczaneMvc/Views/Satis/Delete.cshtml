@@ -1,0 +1,23 @@
+@model Satis
+@{ ViewData["Title"] = "Satış Sil"; }
+
+<div class="page-head"><h2 style="color:var(--danger);"><i class="bi bi-exclamation-triangle-fill"></i> Satış Sil</h2></div>
+
+<div class="ecz-card">
+    <p>Bu satış kaydını silmek istediğinize emin misiniz?</p>
+    <dl>
+        <dt>Tarih</dt><dd>@Model.SatisTarihi.ToString("dd.MM.yyyy HH:mm")</dd>
+        <dt>İlaç</dt><dd><strong>@Model.IlacAd</strong></dd>
+        <dt>Müşteri</dt><dd>@Model.MusteriAd</dd>
+        <dt>Adet</dt><dd>@Model.Adet</dd>
+        <dt>Toplam</dt><dd><strong>@Model.ToplamTutar.ToString("N2")₺</strong></dd>
+    </dl>
+    <form asp-action="Delete" method="post">
+        @Html.AntiForgeryToken()
+        <input type="hidden" name="id" value="@Model.Id" />
+        <button type="submit" class="btn-action btn-del" style="padding:0.6rem 1.2rem;font-size:0.9rem;">
+            <i class="bi bi-trash"></i> Evet, Sil
+        </button>
+        <a asp-action="Index" class="btn btn-outline-secondary">İptal</a>
+    </form>
+</div>

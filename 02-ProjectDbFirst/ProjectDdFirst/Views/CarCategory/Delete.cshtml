@@ -1,0 +1,19 @@
+﻿@model ProjectDdFirst.Models.CarCategory
+
+<h2>Kategori Sil</h2>
+
+<form method="post">
+
+    <input type="hidden"
+           asp-for="CategoryId" />
+
+    <div class="alert alert-danger">
+        <strong>@Model.CategoryName</strong>
+        kategorisini silmek istediğinize emin misiniz?
+    </div>
+
+    <button class="btn btn-danger">
+        Sil
+    </button>
+
+</form>

@@ -1,0 +1,50 @@
+@{
+    ViewData["Title"] = "Hesabım";
+}
+
+<div class="bg-primary text-white p-4 rounded-3 mb-4">
+    <h2 class="fw-bold mb-1">Merhaba, @ViewBag.FullName 👋</h2>
+    <p class="mb-0 opacity-75">WorkspaceHub'a hoş geldin — keşfet, rezerve et, çalış.</p>
+</div>
+
+<div class="row g-3">
+    <div class="col-md-4">
+        <div class="bg-white p-3 rounded-3 shadow-sm border-start border-4 border-success">
+            <div class="text-muted small">Cüzdan Bakiyesi</div>
+            <div class="fs-3 fw-bold">@(((decimal)ViewBag.Balance).ToString("C"))</div>
+        </div>
+    </div>
+    <div class="col-md-4">
+        <div class="bg-white p-3 rounded-3 shadow-sm border-start border-4 border-primary">
+            <div class="text-muted small">Rezervasyonlarım</div>
+            <div class="fs-3 fw-bold">@ViewBag.MyReservationCount</div>
+        </div>
+    </div>
+    <div class="col-md-4">
+        <div class="bg-white p-3 rounded-3 shadow-sm border-start border-4 border-warning">
+            <div class="text-muted small">Sistemdeki Oda Sayısı</div>
+            <div class="fs-3 fw-bold">@ViewBag.RoomCount</div>
+        </div>
+    </div>
+</div>
+
+<div class="row g-3 mt-1">
+    <div class="col-md-6">
+        <div class="bg-white p-4 rounded-3 shadow-sm">
+            <h5 class="fw-bold"><i class="bi bi-grid-3x3"></i> Odaları Keşfet</h5>
+            <p class="text-muted small">Şubelere göre filtreleyebilir, donanım detaylarını inceleyebilirsin.</p>
+            <a asp-controller="Rooms" asp-action="Index" class="btn btn-primary">
+                <i class="bi bi-arrow-right"></i> Odalara Git
+            </a>
+        </div>
+    </div>
+    <div class="col-md-6">
+        <div class="bg-white p-4 rounded-3 shadow-sm">
+            <h5 class="fw-bold"><i class="bi bi-calendar-plus"></i> Hemen Rezervasyon</h5>
+            <p class="text-muted small">Tarih ve saat seç, dakikalar içinde rezerve et.</p>
+            <a asp-controller="Reservation" asp-action="Create" class="btn btn-success">
+                <i class="bi bi-plus-circle"></i> Rezervasyon Yap
+            </a>
+        </div>
+    </div>
+</div>

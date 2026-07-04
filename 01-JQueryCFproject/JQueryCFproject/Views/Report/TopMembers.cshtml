@@ -1,0 +1,65 @@
+@{
+    ViewData["Title"] = "En Aktif Uyeler";
+    var data = (dynamic)ViewBag.Data;
+    int rank = 1;
+}
+
+<div class="d-flex justify-content-between align-items-center mb-4">
+    <div>
+        <h2 style="margin:0;color:var(--text-dark);font-weight:800;">
+            <i class="bi bi-trophy-fill" style="color:var(--sun);"></i> En Aktif Uyeler
+        </h2>
+        <p style="margin:0;color:var(--text-light);">En cok atik getiren ilk 10 uye</p>
+    </div>
+    <a asp-action="Index" class="btn-eco-primary" style="background:linear-gradient(135deg,var(--earth),#8d6e63);">
+        <i class="bi bi-arrow-left"></i> Raporlar
+    </a>
+</div>
+
+<div class="eco-card">
+    <table class="eco-table">
+        <thead>
+            <tr>
+                <th style="width:80px;">Sira</th>
+                <th>Uye Adi</th>
+                <th>Kayit Sayisi</th>
+                <th>Toplam Atik</th>
+            </tr>
+        </thead>
+        <tbody>
+            @foreach (var row in data)
+            {
+                string medal = rank == 1 ? "🥇" : rank == 2 ? "🥈" : rank == 3 ? "🥉" : "";
+                string color = rank == 1 ? "#ffd700" : rank == 2 ? "#c0c0c0" : rank == 3 ? "#cd7f32" : "var(--text-light)";
+                <tr>
+                    <td>
+                        <div style="display:inline-flex;align-items:center;gap:0.4rem;font-weight:800;font-size:1.1rem;color:@color;">
+                            @if (!string.IsNullOrEmpty(medal))
+                            {
+                                <span style="font-size:1.4rem;">@medal</span>
+                            }
+                            @rank
+                        </div>
+                    </td>
+                    <td>
+                        <div style="display:inline-flex;align-items:center;gap:0.6rem;">
+                            <div style="width:36px;height:36px;background:linear-gradient(135deg,var(--leaf),var(--moss));color:white;border-radius:50%;display:flex;align-items:center;justify-content:center;font-weight:700;">
+                                @(((string)row.MemberName).Length > 0 ? ((string)row.MemberName)[0].ToString().ToUpper() : "?")
+                            </div>
+                            <strong style="color:var(--text-dark);">@row.MemberName</strong>
+                        </div>
+                    </td>
+                    <td>
+                        <span class="eco-badge">@row.LogCount kayit</span>
+                    </td>
+                    <td>
+                        <strong style="color:var(--leaf);font-size:1.1rem;">
+                            <i class="bi bi-bag-fill"></i> @(((double)row.TotalWeight).ToString("N1")) kg
+                        </strong>
+                    </td>
+                </tr>
+                rank++;
+            }
+        </tbody>
+    </table>
+</div>

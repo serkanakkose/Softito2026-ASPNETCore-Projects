@@ -1,0 +1,15 @@
+﻿@model ProjectDdFirst.Models.Rental
+
+<h2>Kiralama Sil</h2>
+
+<form method="post">
+
+    <input type="hidden" asp-for="RentalId" />
+
+    <div class="alert alert-danger">
+        @Model.Customer.FirstName @Model.Customer.LastName
+        - @Model.Car.Model kiralaması silinsin mi?
+    </div>
+
+    <button class="btn btn-danger">Sil</button>
+</form>

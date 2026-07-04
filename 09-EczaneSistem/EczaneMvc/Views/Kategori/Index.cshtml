@@ -1,0 +1,52 @@
+@model List<Kategori>
+@{ ViewData["Title"] = "Kategoriler"; }
+
+<div class="page-head">
+    <h2><i class="bi bi-tag-fill"></i> İlaç Kategorileri</h2>
+    <a asp-action="Create" class="btn-ecz-primary"><i class="bi bi-plus-circle"></i> Yeni Kategori</a>
+</div>
+
+<div class="search-box">
+    <form method="get" class="d-flex gap-2">
+        <input type="text" name="aramaKelimesi" value="@ViewBag.Arama" class="form-control"
+               placeholder="Kategori adı veya açıklamada ara..." />
+        <button class="btn btn-primary"><i class="bi bi-search"></i> Ara</button>
+        @if (!string.IsNullOrEmpty(ViewBag.Arama as string))
+        {
+            <a asp-action="Index" class="btn btn-outline-secondary"><i class="bi bi-x-lg"></i> Temizle</a>
+        }
+    </form>
+    @if (!string.IsNullOrEmpty(ViewBag.Arama as string))
+    {
+        <div class="mt-2 small text-muted">"<strong>@ViewBag.Arama</strong>" için @Model.Count sonuç</div>
+    }
+</div>
+
+<table class="ecz-table">
+    <thead>
+        <tr>
+            <th>ID</th>
+            <th>Adı</th>
+            <th>Açıklama</th>
+            <th style="text-align:right;">İşlemler</th>
+        </tr>
+    </thead>
+    <tbody>
+        @if (Model.Count == 0)
+        {
+            <tr><td colspan="4" class="text-center text-muted py-4">Kayıt bulunamadı</td></tr>
+        }
+        @foreach (var k in Model)
+        {
+            <tr>
+                <td>#@k.Id</td>
+                <td><strong style="color:var(--primary-dark);">@k.Ad</strong></td>
+                <td>@k.Aciklama</td>
+                <td style="text-align:right;">
+                    <a asp-action="Edit" asp-route-id="@k.Id" class="btn-action btn-edit"><i class="bi bi-pencil"></i> Düzenle</a>
+                    <a asp-action="Delete" asp-route-id="@k.Id" class="btn-action btn-del"><i class="bi bi-trash"></i> Sil</a>
+                </td>
+            </tr>
+        }
+    </tbody>
+</table>

@@ -1,0 +1,58 @@
+@model IEnumerable<DpperProjectMVC.Models.TaskModel>
+
+@{
+    ViewData["Title"] = "Gorevler";
+}
+
+<div class="topbar">
+    <div>
+        <h2 class="topbar-title"><i class="bi bi-check2-square" style="color: var(--primary);"></i> Gorevler</h2>
+        <p class="topbar-subtitle">Tum gorevlerin listesi</p>
+    </div>
+    <a class="btn btn-soft-primary" href="/Task/EY">
+        <i class="bi bi-plus-circle"></i> Yeni Gorev
+    </a>
+</div>
+
+<div class="card-soft p-0">
+    <table class="table table-soft mb-0">
+        <thead>
+            <tr>
+                <th>ID</th>
+                <th>Baslik</th>
+                <th>Aciklama</th>
+                <th>Kullanici</th>
+                <th>Proje</th>
+                <th>Durum</th>
+                <th style="width: 180px;">Islemler</th>
+            </tr>
+        </thead>
+        <tbody>
+            @foreach (var item in Model)
+            {
+                var statusClass = item.StatusName?.ToLower().Replace(" ", "-");
+                <tr>
+                    <td><strong>#@item.TaskId</strong></td>
+                    <td><strong>@item.TaskTitle</strong></td>
+                    <td class="text-muted">@item.TaskDescription</td>
+                    <td>
+                        <i class="bi bi-person-circle" style="color: var(--primary);"></i> @item.FullName
+                    </td>
+                    <td>
+                        <i class="bi bi-folder2" style="color: var(--pink);"></i> @item.ProjectName
+                    </td>
+                    <td><span class="badge-soft @statusClass">@item.StatusName</span></td>
+                    <td>
+                        <a class="btn btn-soft-warning" href="/Task/EY/@item.TaskId">
+                            <i class="bi bi-pencil"></i>
+                        </a>
+                        <a class="btn btn-soft-danger" href="/Task/Delete/@item.TaskId"
+                           onclick="return confirm('Silmek istediginize emin misiniz?')">
+                            <i class="bi bi-trash"></i>
+                        </a>
+                    </td>
+                </tr>
+            }
+        </tbody>
+    </table>
+</div>
