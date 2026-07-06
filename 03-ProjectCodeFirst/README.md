@@ -7,6 +7,12 @@
 ![EF Core](https://img.shields.io/badge/EF_Core-Code--First-5C2D91)
 ![Migrations](https://img.shields.io/badge/Migrations-Enabled-success)
 
+## 🖼️ Screenshots
+
+| Home | Artwork List |
+|---|---|
+| ![Home](./screenshots/home.png) | ![List](./screenshots/list.png) |
+
 ## 📌 What This Project Demonstrates
 
 - **EF Core Code-First** workflow — POCO classes + `DbContext` become the source of truth for the schema.

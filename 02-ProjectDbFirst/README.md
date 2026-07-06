@@ -6,6 +6,12 @@
 ![MVC](https://img.shields.io/badge/ASP.NET_Core-MVC-blue)
 ![EF Core](https://img.shields.io/badge/EF_Core-DB--First-5C2D91)
 
+## 🖼️ Screenshots
+
+| Home | Car List |
+|---|---|
+| ![Home](./screenshots/home.png) | ![List](./screenshots/list.png) |
+
 ## 📌 What This Project Demonstrates
 
 - **EF Core Database-First** workflow — `Scaffold-DbContext` generates entity classes and `DbContext` from an existing schema.

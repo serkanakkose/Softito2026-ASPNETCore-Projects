@@ -8,6 +8,12 @@
 ![EF Core](https://img.shields.io/badge/EF_Core-Code--First-5C2D91)
 ![HttpClient](https://img.shields.io/badge/Consumer-HttpClient-informational)
 
+## 🖼️ Screenshots
+
+| Login | Dashboard |
+|---|---|
+| ![Login](./screenshots/login.png) | ![Dashboard](./screenshots/dashboard.png) |
+
 ## 📌 What This Project Demonstrates
 
 - **Physical separation of API and UI** — two independent solutions, deployable independently.

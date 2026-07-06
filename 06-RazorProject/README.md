@@ -6,6 +6,12 @@
 ![Razor Pages](https://img.shields.io/badge/ASP.NET_Core-Razor_Pages-purple)
 ![ADO.NET](https://img.shields.io/badge/Data-ADO.NET_Raw-CC2927)
 
+## 🖼️ Screenshots
+
+| Login | Dashboard |
+|---|---|
+| ![Login](./screenshots/login.png) | ![Dashboard](./screenshots/dashboard.png) |
+
 ## 📌 What This Project Demonstrates
 
 - **Razor Pages** as an alternative to controller-based MVC — page + code-behind (`.cshtml` + `.cshtml.cs`).

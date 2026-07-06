@@ -9,6 +9,12 @@
 ![Stored Procedures](https://img.shields.io/badge/Data-Stored_Procedures-CC2927)
 ![QuestPDF](https://img.shields.io/badge/PDF-QuestPDF-4B9CD3)
 
+## 🖼️ Screenshots
+
+| Login | Dashboard |
+|---|---|
+| ![Login](./screenshots/login.png) | ![Dashboard](./screenshots/dashboard.png) |
+
 ## 📌 What This Project Demonstrates
 
 - **Dapper Web API + HttpClient MVC** — the "missing" combination that #07 (Dapper monolith) and #08 (EF Core split) didn't cover.

@@ -7,6 +7,12 @@
 ![Repository](https://img.shields.io/badge/Pattern-Repository-orange)
 ![Multi-Project](https://img.shields.io/badge/Solution-3_projects-informational)
 
+## 🖼️ Screenshots
+
+| Login | Dashboard |
+|---|---|
+| ![Login](./screenshots/login.png) | ![Dashboard](./screenshots/dashboard.png) |
+
 ## 📌 What This Project Demonstrates
 
 - **Repository / Interface** pattern — every entity has an `I{Entity}Repository` interface + concrete EF Core implementation.

@@ -111,4 +111,9 @@ SINAV-*.md
 # Standalone scratch/experimental projects
 projectloginn/
 db-scripts/
+# Screenshot automation tooling (Playwright + generator script) — repo-only tooling
+screenshot-tool/
 
+
+# Bitirme ayri bir repodur (kendi .git klasoru var)
+/Bitirme/

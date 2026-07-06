@@ -7,6 +7,12 @@
 ![N-Layer](https://img.shields.io/badge/Architecture-N--Layer-red)
 ![EF Core](https://img.shields.io/badge/EF_Core-Code--First-5C2D91)
 
+## 🖼️ Screenshots
+
+| Login | Dashboard |
+|---|---|
+| ![Login](./screenshots/login.png) | ![Dashboard](./screenshots/dashboard.png) |
+
 ## 📌 What This Project Demonstrates
 
 - **Physical N-Layer separation** — Data, Model, and UI are separate `.csproj` files with strict, one-way references (`UI → BLL/Data → Model`).

@@ -7,6 +7,12 @@
 ![Dapper](https://img.shields.io/badge/Dapper-Micro--ORM-orange)
 ![Stored Procedures](https://img.shields.io/badge/Data-Stored_Procedures-CC2927)
 
+## 🖼️ Screenshots
+
+| Login | Dashboard |
+|---|---|
+| ![Login](./screenshots/login.png) | ![Dashboard](./screenshots/dashboard.png) |
+
 ## 📌 What This Project Demonstrates
 
 - **Dapper** — thin object mapping without change-tracking overhead.

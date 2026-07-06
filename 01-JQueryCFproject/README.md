@@ -7,6 +7,12 @@
 ![EF Core](https://img.shields.io/badge/EF_Core-Code--First-5C2D91)
 ![jQuery](https://img.shields.io/badge/jQuery-AJAX-0769AD?logo=jquery&logoColor=white)
 
+## 🖼️ Screenshots
+
+| Login | Dashboard |
+|---|---|
+| ![Login](./screenshots/login.png) | ![Dashboard](./screenshots/dashboard.png) |
+
 ## 📌 What This Project Demonstrates
 
 - **AJAX-driven UI** — no full-page reloads; every list/insert/update/delete goes through `$.ajax`.
